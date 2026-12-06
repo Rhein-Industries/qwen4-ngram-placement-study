@@ -403,7 +403,7 @@ def main() -> int:
     ap.add_argument("--notes", default="")
     ap.add_argument("--prod-dir", default="data/qwen4_prod")
     ap.add_argument("--out-dir", default="results/qwen4_v2/node3_rtx5090_serve")
-    ap.add_argument("--mode", choices=["speed", "full"], default="speed")
+    ap.add_argument("--mode", choices=["speed", "quality", "full"], default="speed")
     ap.add_argument("--concs", default="4,8,16")
     ap.add_argument("--test-t02", action="store_true", help="Also run lossless T=0.2 single-stream benchmark")
     ap.add_argument("--stage-repo", default="")
@@ -421,26 +421,27 @@ def main() -> int:
 
     print(f"[bench:{args.tag}] model={model_name} mode={args.mode}", flush=True)
     speed: dict = {}
-    # Workload-segmented C=1 speed (reveals huge acceptance difference between GEC verbatim-copy vs JSON vs MT!)
-    speed["c1_gec_t0"] = bench_single_stream(args.url, model_name, gec12[:24], max_tokens=140, temperature=0.0)
-    speed["c1_json_t0"] = bench_single_stream(args.url, model_name, expl[:16], max_tokens=240, temperature=0.0)
-    speed["c1_mt_t0"] = bench_single_stream(args.url, model_name, mt66[:24], max_tokens=140, temperature=0.0)
-    if args.test_t02:
-        speed["c1_gec_t02"] = bench_single_stream(args.url, model_name, gec12[:24], max_tokens=140, temperature=0.2)
-        speed["c1_json_t02"] = bench_single_stream(args.url, model_name, expl[:16], max_tokens=240, temperature=0.2)
-        speed["c1_mt_t02"] = bench_single_stream(args.url, model_name, mt66[:24], max_tokens=140, temperature=0.2)
+    if args.mode in ("speed", "full"):
+        # Workload-segmented C=1 speed (reveals huge acceptance difference between GEC verbatim-copy vs JSON vs MT!)
+        speed["c1_gec_t0"] = bench_single_stream(args.url, model_name, gec12[:24], max_tokens=140, temperature=0.0)
+        speed["c1_json_t0"] = bench_single_stream(args.url, model_name, expl[:16], max_tokens=240, temperature=0.0)
+        speed["c1_mt_t0"] = bench_single_stream(args.url, model_name, mt66[:24], max_tokens=140, temperature=0.0)
+        if args.test_t02:
+            speed["c1_gec_t02"] = bench_single_stream(args.url, model_name, gec12[:24], max_tokens=140, temperature=0.2)
+            speed["c1_json_t02"] = bench_single_stream(args.url, model_name, expl[:16], max_tokens=240, temperature=0.2)
+            speed["c1_mt_t02"] = bench_single_stream(args.url, model_name, mt66[:24], max_tokens=140, temperature=0.2)
 
-    speed["prefix_4k"] = bench_prefix_4k_cache(args.url, model_name, gec12[:12])
+        speed["prefix_4k"] = bench_prefix_4k_cache(args.url, model_name, gec12[:12])
 
-    # Concurrency sweep on mixed European GEC+MT+JSON burst
-    mix_burst = (gec12[:24] + mt66[:24] + expl[:16])[:64]
-    speed["batch"] = {}
-    for c_str in args.concs.split(","):
-        c_str = c_str.strip()
-        if not c_str:
-            continue
-        c = int(c_str)
-        speed["batch"][f"c{c}"] = bench_concurrency(args.url, model_name, mix_burst, c, max_tokens=140, temperature=0.2)
+        # Concurrency sweep on mixed European GEC+MT+JSON burst
+        mix_burst = (gec12[:24] + mt66[:24] + expl[:16])[:64]
+        speed["batch"] = {}
+        for c_str in args.concs.split(","):
+            c_str = c_str.strip()
+            if not c_str:
+                continue
+            c = int(c_str)
+            speed["batch"][f"c{c}"] = bench_concurrency(args.url, model_name, mix_burst, c, max_tokens=140, temperature=0.2)
 
     result: dict = {
         "tag": args.tag,
@@ -450,20 +451,30 @@ def main() -> int:
         "speed": speed,
     }
 
-    if args.mode == "full":
+    if args.mode in ("quality", "full"):
         print(f"[bench:{args.tag}] Running full 1,036-row public test quality eval ...", flush=True)
         result["quality"] = eval_full_public_test_via_server(args.url, model_name, prod_dir, concurrency=16)
 
     out_path = out_dir / f"bench_{args.tag}.json"
     out_path.write_text(json.dumps(result, indent=2), encoding="utf-8")
-    print(
-        f"[bench:{args.tag}] DONE | C1 GEC={speed['c1_gec_t0']['decode_tok_s_weighted']} tok/s "
-        f"(tau={speed['c1_gec_t0']['spec_metrics'].get('accept_length_window', 0)}) | "
-        f"JSON={speed['c1_json_t0']['decode_tok_s_weighted']} | "
-        f"MT={speed['c1_mt_t0']['decode_tok_s_weighted']} | "
-        f"C16={speed['batch'].get('c16', {}).get('agg_tok_s', 0)} tok/s",
-        flush=True,
-    )
+    if speed:
+        print(
+            f"[bench:{args.tag}] DONE | C1 GEC={speed['c1_gec_t0']['decode_tok_s_weighted']} tok/s "
+            f"(tau={speed['c1_gec_t0']['spec_metrics'].get('accept_length_window', 0)}) | "
+            f"JSON={speed['c1_json_t0']['decode_tok_s_weighted']} | "
+            f"MT={speed['c1_mt_t0']['decode_tok_s_weighted']} | "
+            f"C16={speed['batch'].get('c16', {}).get('agg_tok_s', 0)} tok/s",
+            flush=True,
+        )
+    else:
+        q = result["quality"]
+        print(
+            f"[bench:{args.tag}] DONE (quality-only) | 12L GEC={q['gec_12l_test']['f05']} "
+            f"(P={q['gec_12l_test']['precision']} R={q['gec_12l_test']['recall']} OE={q['gec_12l_test']['clean_over_edit_rate']}) | "
+            f"JSON={q['gec_explained_test']['corrected_f05']} (valid={q['gec_explained_test']['valid_json_rate']}) | "
+            f"MT={q['mt_66p_test']['all_chrfpp']} | Ret={q['retention']['accuracy']}",
+            flush=True,
+        )
 
     if args.stage_repo:
         from scripts.study.qwen4_probe_and_train import maybe_upload_file

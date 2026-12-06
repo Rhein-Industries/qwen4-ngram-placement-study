@@ -58,6 +58,28 @@ out = model.generate(ids, max_new_tokens=128, do_sample=False)
 print(tok.decode(out[0, ids.shape[1]:], skip_special_tokens=True))
 ```
 
+### Running Pure-LoRA Adapters in `llama.cpp` (Verified `qwen4exp` GGUF LoRA — Fixes Issue `#33843`!)
+
+All four pure-LoRA adapters (`0` `modules_to_save` full tensors) now include ready-to-run **`F16` GGUF LoRAs** directly inside their Hugging Face repos, verified against `llama.cpp`'s `GGUFReader` and live `unsloth/Qwen4-35B-A3B-GGUF` / `ggml-org` / `bartowski` / `lmstudio-community` base GGUF tensor layouts (`cosine 0.999999–1.000000` vs PyTorch FP32):
+
+| Hugging Face Repo | Included `llama.cpp` GGUF LoRA | Size / Pairs | Verified Error vs PyTorch |
+|---|---|---:|---:|
+| [`Qwen4-35B-A3B-EuroPolyglot-LoRA`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA) | `Qwen4-35B-A3B-EuroPolyglot-LoRA-f16.gguf` | `53.2 MB` / `270` | `max_err=0.0`, `cos=0.999999` |
+| [`Qwen4-35B-A3B-EuroGEC-QSA`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroGEC-QSA) | `Qwen4-35B-A3B-EuroGEC-QSA-f16.gguf` | `8.0 MB` / `60` | `max_err=0.0`, `cos=1.000000` |
+| [`Qwen4-35B-A3B-MidQSA-D1`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-MidQSA-D1) | `Qwen4-35B-A3B-MidQSA-D1-f16.gguf` | `3.2 MB` / `24` | `max_err=0.0`, `cos=1.000000` |
+| [`Qwen4-35B-A3B-AsymDropIn-rsLoRA`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-AsymDropIn-rsLoRA) | `Qwen4-35B-A3B-AsymDropIn-rsLoRA-f16.gguf` | `31.7 MB` / `207` | `max_err=3.7e-6`, `cos=1.000000` |
+
+```bash
+# Run directly with llama.cpp (e.g., Unsloth / ggml-org / bartowski Qwen4-35B-A3B GGUF)
+llama-server \
+  -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL \
+  --lora Qwen4-35B-A3B-EuroPolyglot-LoRA-f16.gguf
+
+# Or convert any custom pure-LoRA Qwen4-35B-A3B PEFT adapter (supports rsLoRA + rank_pattern + fused attn_qkv_gate!)
+python scripts/v3/convert_qwen4_lora_to_gguf.py ./my_qwen4_peft_adapter \
+  --outfile ./my_qwen4_adapter-f16.gguf --outtype f16
+```
+
 ### Surgically Merging Any Adapter (Including `rsLoRA` + `rank_pattern`) Onto NVFP4
 ```bash
 python scripts/fast_rtx5090/surgical_nvfp4_merge.py \
