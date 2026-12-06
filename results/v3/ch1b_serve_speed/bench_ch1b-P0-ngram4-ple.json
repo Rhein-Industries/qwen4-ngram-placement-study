@@ -1,0 +1,131 @@
+{
+  "tag": "ch1b-P0-ngram4-ple",
+  "model": "P0_NVFP4",
+  "notes": "P0-NVFP4 + Patched SGLang NGRAM+PLE (draft=4, BF16 SSM)",
+  "hardware": {
+    "gpu_name": "NVIDIA GeForce RTX 5090",
+    "vram_used_gib": 30.97,
+    "vram_total_gib": 31.84,
+    "gpu_clock_mhz": 2865.0,
+    "power_w": 276.88,
+    "host_ram_total_gib": 2003.87,
+    "host_ram_used_gib": 331.15
+  },
+  "speed": {
+    "c1_gec_t0": {
+      "n": 24,
+      "errors": 0,
+      "temperature": 0.0,
+      "output_tokens": 510,
+      "decode_tok_s_weighted": 333.77,
+      "decode_tok_s_p50": 347.46,
+      "e2e_tok_s": 169.73,
+      "ttft_p50_ms": 62.92,
+      "ttft_p95_ms": 75.35,
+      "itl_p50_ms": 8.1,
+      "itl_p95_ms": 8.62,
+      "spec_metrics": {
+        "spec_accept_length_cum": 2.825,
+        "cache_hit_rate": 0.6337
+      }
+    },
+    "c1_json_t0": {
+      "n": 16,
+      "errors": 0,
+      "temperature": 0.0,
+      "output_tokens": 1883,
+      "decode_tok_s_weighted": 242.75,
+      "decode_tok_s_p50": 237.06,
+      "e2e_tok_s": 215.33,
+      "ttft_p50_ms": 64.09,
+      "ttft_p95_ms": 72.5,
+      "itl_p50_ms": 8.16,
+      "itl_p95_ms": 8.45,
+      "spec_metrics": {
+        "spec_accept_length_cum": 1.8,
+        "cache_hit_rate": 0.5664
+      }
+    },
+    "c1_mt_t0": {
+      "n": 24,
+      "errors": 0,
+      "temperature": 0.0,
+      "output_tokens": 915,
+      "decode_tok_s_weighted": 146.69,
+      "decode_tok_s_p50": 133.24,
+      "e2e_tok_s": 119.42,
+      "ttft_p50_ms": 66.1,
+      "ttft_p95_ms": 70.93,
+      "itl_p50_ms": 8.08,
+      "itl_p95_ms": 8.37,
+      "spec_metrics": {
+        "spec_accept_length_cum": 1.1,
+        "cache_hit_rate": 0.0
+      }
+    },
+    "prefix_4k": {
+      "prompt_tokens_measured": 7300,
+      "cold_ttft_ms": 437.89,
+      "warm_ttft_p50_ms": 76.01,
+      "warm_ttft_p95_ms": 281.86,
+      "warm_decode_tok_s_p50": 455.14,
+      "effective_prompt_tok_s": 96046.3
+    },
+    "batch": {
+      "c4": {
+        "concurrency": 4,
+        "n": 64,
+        "errors": 0,
+        "wall_s": 6.56,
+        "output_tokens": 3139,
+        "agg_tok_s": 478.53,
+        "req_s": 9.76,
+        "per_user_tok_s_p50": 162.95,
+        "per_user_tok_s_mean": 186.45,
+        "ttft_p50_ms": 77.96,
+        "ttft_p95_ms": 281.96,
+        "itl_p95_ms": 59.01,
+        "spec_metrics": {
+          "spec_accept_length_cum": 1.512,
+          "cache_hit_rate": 0.5664
+        }
+      },
+      "c8": {
+        "concurrency": 8,
+        "n": 64,
+        "errors": 0,
+        "wall_s": 5.0,
+        "output_tokens": 3063,
+        "agg_tok_s": 612.58,
+        "req_s": 12.8,
+        "per_user_tok_s_p50": 115.1,
+        "per_user_tok_s_mean": 130.37,
+        "ttft_p50_ms": 206.57,
+        "ttft_p95_ms": 334.54,
+        "itl_p95_ms": 61.47,
+        "spec_metrics": {
+          "spec_accept_length_cum": 1.901,
+          "cache_hit_rate": 0.5664
+        }
+      },
+      "c16": {
+        "concurrency": 16,
+        "n": 64,
+        "errors": 0,
+        "wall_s": 5.195,
+        "output_tokens": 3127,
+        "agg_tok_s": 601.88,
+        "req_s": 12.32,
+        "per_user_tok_s_p50": 114.75,
+        "per_user_tok_s_mean": 129.68,
+        "ttft_p50_ms": 749.69,
+        "ttft_p95_ms": 1203.33,
+        "itl_p95_ms": 68.27,
+        "spec_metrics": {
+          "spec_accept_length_cum": 3.336,
+          "cache_hit_rate": 0.5664
+        }
+      }
+    }
+  }
+}

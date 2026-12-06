@@ -1,0 +1,98 @@
+diff --git a/python/sglang/srt/models/qwen4_exp.py b/python/sglang/srt/models/qwen4_exp.py
+index 0aafdfd..d4c6cc9 100644
+--- a/python/sglang/srt/models/qwen4_exp.py
++++ b/python/sglang/srt/models/qwen4_exp.py
+@@ -274,7 +274,8 @@ def _prepare_ple_batch(
+     if forward_batch.tbo_parent_token_range is not None:
+         raise NotImplementedError("Qwen4 PLE is not compatible with two-batch overlap")
+     spec_algorithm = forward_batch.spec_algorithm
+-    if spec_algorithm is not None and spec_algorithm.is_ngram():
++    # Patched by RheinIndustries: allow NGRAM chain speculation to use exact PLE verify path
++    if False and spec_algorithm is not None and spec_algorithm.is_ngram():
+         raise NotImplementedError("Qwen4 PLE does not support NGRAM speculation")
+     if (
+         forward_batch.spec_info is not None
+@@ -1938,14 +1939,18 @@ class Qwen4ExpLayerExtensionMixin:
+         hidden_states: torch.Tensor,
+         forward_batch: ForwardBatch,
+         ple_batch: Optional[Union[_PLEBatch, _BreakablePLEBatch]],
++        captured_last_layer_outputs=None,
+     ) -> torch.Tensor:
+-        # The read runs inside prepare and reaches the PLE batch through the
+-        # layer for the duration of that call.
++        # Patched by RheinIndustries: forward capture_gathered for DFlash2/EAGLE3 aux_hidden_states
+         if self.ple is None:
+-            return self.attn_boundary.prepare(hidden_states, forward_batch)
++            return self.attn_boundary.prepare(
++                hidden_states, forward_batch, capture_gathered=captured_last_layer_outputs
++            )
+         self._ple_forward_batch, self._ple_batch = forward_batch, ple_batch
+         try:
+-            return self.attn_boundary.prepare(hidden_states, forward_batch)
++            return self.attn_boundary.prepare(
++                hidden_states, forward_batch, capture_gathered=captured_last_layer_outputs
++            )
+         finally:
+             self._ple_forward_batch = self._ple_batch = None
+ 
+@@ -2036,7 +2041,10 @@ class Qwen4ExpLinearDecoderLayer(
+         forward_batch = kwargs.get("forward_batch", None)
+ 
+         hidden_states = self._prepare_attn_stage(
+-            hidden_states, forward_batch, kwargs.get("ple_batch")
++            hidden_states,
++            forward_batch,
++            kwargs.get("ple_batch"),
++            kwargs.get("captured_last_layer_outputs"),
+         )
+ 
+         if not forward_batch.forward_mode.is_idle():
+@@ -2244,7 +2252,10 @@ class Qwen4ExpAttentionDecoderLayer(
+         **kwargs: Any,
+     ):
+         hidden_states = self._prepare_attn_stage(
+-            hidden_states, forward_batch, kwargs.get("ple_batch")
++            hidden_states,
++            forward_batch,
++            kwargs.get("ple_batch"),
++            kwargs.get("captured_last_layer_outputs"),
+         )
+ 
+         if not forward_batch.forward_mode.is_idle():
+@@ -2413,7 +2424,7 @@ class Qwen4ExpModel(Qwen3_5ForCausalLM):
+                     ple_batch=ple_batch,
+                     captured_last_layer_outputs=(
+                         aux_hidden_states
+-                        if getattr(layer, "_is_layer_to_capture", False)
++                        if (getattr(layer, "_is_layer_to_capture", False) or i in self.layers_to_capture)
+                         else None
+                     ),
+                 )
+@@ -2449,9 +2460,11 @@ class Qwen4ExpModel(Qwen3_5ForCausalLM):
+                 else None
+             )
+         if not forward_batch.forward_mode.is_idle():
++            if len(self.layers_to_capture) > 0 or len(aux_hidden_states) > 0:
++                return hidden_states, hc_hidden_states, aux_hidden_states
+             return hidden_states, hc_hidden_states
+ 
+-        if len(aux_hidden_states) == 0:
++        if len(self.layers_to_capture) == 0 and len(aux_hidden_states) == 0:
+             return hidden_states
+         return hidden_states, aux_hidden_states
+ 
+@@ -2509,6 +2522,14 @@ class Qwen4ExpVLModel(Qwen4ExpModel):
+         if isinstance(model_output, PPProxyTensors):
+             return model_output
+         if isinstance(model_output, tuple):
++            if len(model_output) == 3:
++                hidden_states, self.last_hc_hidden_states, aux_hidden_states = model_output
++                self.last_hc_hidden_states = self._captured_hc_hidden_states(
++                    self.last_hc_hidden_states,
++                    input_ids,
++                    forward_batch,
++                )
++                return hidden_states, aux_hidden_states
+             hidden_states, self.last_hc_hidden_states = model_output
+             self.last_hc_hidden_states = self._captured_hc_hidden_states(
+                 self.last_hc_hidden_states,

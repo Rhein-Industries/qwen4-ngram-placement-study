@@ -1,0 +1,217 @@
+{
+  "arm": "C2_P1_Uniform",
+  "arch_spec": "C2_P1_Uniform",
+  "trainable_params": 50868224,
+  "steps": 400,
+  "eff_bs": 32,
+  "micro_bs": 16,
+  "gc_mode": "skip_01",
+  "train_wall_s": 1267.1,
+  "sec_per_step": 3.168,
+  "final_loss": 0.3431,
+  "export": {
+    "spec_key": "C2_P1_Uniform",
+    "n_lora_modules": 170,
+    "n_full_modules": 86,
+    "use_rslora": false,
+    "size_mb": 97.02
+  },
+  "eval": {
+    "gec_12l_test": {
+      "n": 480,
+      "f05": 0.7021,
+      "precision": 0.7351,
+      "recall": 0.5952,
+      "tp": 222,
+      "fp": 80,
+      "fn": 151,
+      "clean_n": 180,
+      "over_edit_rate": 0.0889,
+      "exact_match": 0.6896
+    },
+    "gec_12l_by_lang": {
+      "cs": {
+        "n": 40,
+        "f05": 0.7447,
+        "precision": 0.7368,
+        "recall": 0.7778,
+        "tp": 28,
+        "fp": 10,
+        "fn": 8,
+        "clean_n": 15,
+        "over_edit_rate": 0.1333,
+        "exact_match": 0.75
+      },
+      "de": {
+        "n": 40,
+        "f05": 0.575,
+        "precision": 0.561,
+        "recall": 0.6389,
+        "tp": 23,
+        "fp": 18,
+        "fn": 13,
+        "clean_n": 15,
+        "over_edit_rate": 0.0667,
+        "exact_match": 0.675
+      },
+      "el": {
+        "n": 40,
+        "f05": 0.5639,
+        "precision": 0.5556,
+        "recall": 0.6,
+        "tp": 15,
+        "fp": 12,
+        "fn": 10,
+        "clean_n": 15,
+        "over_edit_rate": 0.2,
+        "exact_match": 0.625
+      },
+      "en": {
+        "n": 40,
+        "f05": 0.7143,
+        "precision": 0.8095,
+        "recall": 0.4857,
+        "tp": 17,
+        "fp": 4,
+        "fn": 18,
+        "clean_n": 15,
+        "over_edit_rate": 0.0667,
+        "exact_match": 0.65
+      },
+      "es": {
+        "n": 40,
+        "f05": 0.7955,
+        "precision": 0.8077,
+        "recall": 0.75,
+        "tp": 21,
+        "fp": 5,
+        "fn": 7,
+        "clean_n": 15,
+        "over_edit_rate": 0.2,
+        "exact_match": 0.8
+      },
+      "fr": {
+        "n": 40,
+        "f05": 0.8268,
+        "precision": 0.84,
+        "recall": 0.7778,
+        "tp": 21,
+        "fp": 4,
+        "fn": 6,
+        "clean_n": 15,
+        "over_edit_rate": 0.0,
+        "exact_match": 0.825
+      },
+      "it": {
+        "n": 40,
+        "f05": 0.8529,
+        "precision": 0.9062,
+        "recall": 0.6905,
+        "tp": 29,
+        "fp": 3,
+        "fn": 13,
+        "clean_n": 15,
+        "over_edit_rate": 0.0,
+        "exact_match": 0.725
+      },
+      "nl": {
+        "n": 40,
+        "f05": 0.625,
+        "precision": 0.7692,
+        "recall": 0.3571,
+        "tp": 10,
+        "fp": 3,
+        "fn": 18,
+        "clean_n": 15,
+        "over_edit_rate": 0.0,
+        "exact_match": 0.6
+      },
+      "pl": {
+        "n": 40,
+        "f05": 0.7391,
+        "precision": 0.8095,
+        "recall": 0.5484,
+        "tp": 17,
+        "fp": 4,
+        "fn": 14,
+        "clean_n": 15,
+        "over_edit_rate": 0.1333,
+        "exact_match": 0.65
+      },
+      "pt": {
+        "n": 40,
+        "f05": 0.85,
+        "precision": 0.9444,
+        "recall": 0.6071,
+        "tp": 17,
+        "fp": 1,
+        "fn": 11,
+        "clean_n": 15,
+        "over_edit_rate": 0.0,
+        "exact_match": 0.775
+      },
+      "sv": {
+        "n": 40,
+        "f05": 0.6818,
+        "precision": 0.75,
+        "recall": 0.5,
+        "tp": 15,
+        "fp": 5,
+        "fn": 15,
+        "clean_n": 15,
+        "over_edit_rate": 0.0667,
+        "exact_match": 0.7
+      },
+      "uk": {
+        "n": 40,
+        "f05": 0.4206,
+        "precision": 0.45,
+        "recall": 0.3333,
+        "tp": 9,
+        "fp": 11,
+        "fn": 18,
+        "clean_n": 15,
+        "over_edit_rate": 0.2,
+        "exact_match": 0.5
+      }
+    },
+    "gec_explained_test": {
+      "n": 120,
+      "valid_json_rate": 0.95,
+      "corrected_f05": 0.7256,
+      "corrected_precision": 0.8209,
+      "corrected_recall": 0.4955,
+      "corrected_over_edit_rate": 0.0278,
+      "clean_empty_edits_rate": 0.9444,
+      "err_explained_rate": 0.6786
+    },
+    "mt_66p_all": 61.94,
+    "mt_66p_xy": 60.75,
+    "mt_66p_enx": 68.15,
+    "mt_by_tgt_lang": {
+      "cs": 57.97,
+      "de": 62.61,
+      "el": 54.16,
+      "en": 66.17,
+      "es": 67.64,
+      "fr": 65.93,
+      "it": 67.4,
+      "nl": 54.84,
+      "pl": 55.58,
+      "pt": 64.91,
+      "sv": 62.25,
+      "uk": 63.48
+    },
+    "retention": {
+      "n": 40,
+      "accuracy": 0.975,
+      "by_category": {
+        "code": 0.9,
+        "fact": 1.0,
+        "logic": 1.0,
+        "math": 1.0
+      }
+    },
+    "eval_sec": 326.4
+  }
+}

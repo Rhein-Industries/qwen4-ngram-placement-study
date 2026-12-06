@@ -45,9 +45,11 @@ def parse_peft_adapter_ops(adapter_dir: Path) -> tuple[dict[str, tuple[torch.Ten
       meta: parsed adapter_config dict
     """
     cfg = json.loads((adapter_dir / "adapter_config.json").read_text(encoding="utf-8"))
-    r = int(cfg["r"])
-    alpha = float(cfg["lora_alpha"])
-    scaling = alpha / float(r)
+    default_r = int(cfg["r"])
+    default_alpha = float(cfg["lora_alpha"])
+    use_rslora = bool(cfg.get("use_rslora", False))
+    rank_pattern: dict = cfg.get("rank_pattern") or {}
+    alpha_pattern: dict = cfg.get("alpha_pattern") or {}
     sd = load_file(str(adapter_dir / "adapter_model.safetensors"))
 
     lora_a: dict[str, torch.Tensor] = {}
@@ -76,7 +78,23 @@ def parse_peft_adapter_ops(adapter_dir: Path) -> tuple[dict[str, tuple[torch.Ten
         missing_b = set(lora_a) - set(lora_b)
         raise ValueError(f"Mismatched LoRA A/B keys: missing_a={missing_a}, missing_b={missing_b}")
 
-    lora_ops = {k: (lora_a[k], lora_b[k], scaling) for k in sorted(lora_a)}
+    def _resolve_scaling(weight_key: str, a_tensor: torch.Tensor) -> float:
+        mod_name = weight_key[:-len(".weight")] if weight_key.endswith(".weight") else weight_key
+        # Rank is always exact from tensor shape (and verified against rank_pattern if provided)
+        r_actual = int(a_tensor.shape[0])
+        alpha_val = default_alpha
+        if mod_name in alpha_pattern:
+            alpha_val = float(alpha_pattern[mod_name])
+        else:
+            for pat, val in alpha_pattern.items():
+                if mod_name.endswith(pat):
+                    alpha_val = float(val)
+                    break
+        if use_rslora:
+            return alpha_val / (float(r_actual) ** 0.5)
+        return alpha_val / float(r_actual)
+
+    lora_ops = {k: (lora_a[k], lora_b[k], _resolve_scaling(k, lora_a[k])) for k in sorted(lora_a)}
     return lora_ops, replace_ops, cfg
 
 

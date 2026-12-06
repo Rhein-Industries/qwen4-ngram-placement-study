@@ -1,0 +1,68 @@
+# Hugging Face Model Zoo, Compatibility Matrix & Cloud-Agent Quick Start
+
+All models below are published publicly under **Apache 2.0** under the [`RheinIndustries`](https://huggingface.co/RheinIndustries) organization and trained **100% on public CC BY-SA 4.0 datasets** (`RheinIndustries/EuroGEC-Real-12L` & `RheinIndustries/EuroMT-Clean-12L`).
+
+---
+
+## 1. Complete Runtime & Framework Compatibility Matrix
+
+| Hugging Face Model Repo | Format / Size | `library_name` | `pipeline_tag` | `Transformers` + `PEFT` | `vLLM` / `SGLang` Dynamic LoRA | `SGLang` RTX 5090 NVFP4 (`MTP3`) | `modules_to_save` | Best Use Case |
+|---|---|---|---|---|---|---|---|---|
+| [`RheinIndustries/Qwen4-35B-A3B-EuroGEC-QSA`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroGEC-QSA) | PEFT LoRA (`7.4 MB`) | `peft` | `text-generation` | Native (`>=0.15`) | **Yes** (`--lora-modules`) | Merge via `surgical_nvfp4_merge.py` | None | Ultra-tiny 3.87M surgical GEC |
+| [`RheinIndustries/Qwen4-35B-A3B-EuroGEC-QSA-NVFP4`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroGEC-QSA-NVFP4) | Surgical NVFP4 (`~32 GB`) | `transformers` (`ModelOpt`) | `image-text-to-text` | Native BF16/FP4 loader | Standalone | **Yes (`309.0 tok/s` MTP3!)** | Pre-merged | Fastest lossless GEC on 1× RTX 5090 |
+| [`RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-QSA-Shared-PLE`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-QSA-Shared-PLE) | PEFT + Router/PLE (`97 MB`) | `peft` | `text-generation` | Native (`>=0.15`) | Merge first (`merge_and_unload`) | Use `-NVFP4` twin | Router + L1 PLE | `#1` Phase-3 polyglot (`0.7319` GEC) |
+| [`RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-QSA-Shared-PLE-NVFP4`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-QSA-Shared-PLE-NVFP4) | Surgical NVFP4 (`~32 GB`) | `transformers` (`ModelOpt`) | `image-text-to-text` | Native | Standalone | **Yes (`303.9 tok/s` p50, `0.7341` GEC, `62.57` MT!)** | Pre-merged | `#1` All-in-one polyglot NVFP4 |
+| [`RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA) | Pure PEFT LoRA (`41.2 MB`) | `peft` | `text-generation` | Native (`>=0.15`) | **Yes** (`--lora-modules`) | Use `-NVFP4` twin | None | Drop-in multi-tenant polyglot (`#1` JSON `0.7757`) |
+| [`RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA-NVFP4`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA-NVFP4) | Surgical NVFP4 (`~32 GB`) | `transformers` (`ModelOpt`) | `image-text-to-text` | Native | Standalone | **Yes (`307.0 tok/s` MTP3!)** | Pre-merged | Drop-in polyglot NVFP4 (`99.2%` valid JSON) |
+| [`RheinIndustries/Qwen4-35B-A3B-MidQSA-D1`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-MidQSA-D1) | Pure PEFT LoRA (`2.96 MB`) | `peft` | `text-generation` | Native (`>=0.15`) | **Yes** (`--lora-modules`) | Merge via `surgical_nvfp4_merge.py` | None | 4-layer Mid-QSA depth-surgical ablation |
+| [`RheinIndustries/Qwen4-35B-A3B-DepthSurgical-D2`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-DepthSurgical-D2) | PEFT + Late Router (`17.8 MB`) | `peft` | `text-generation` | Native (`>=0.15`) | Merge first | Merge via `surgical_nvfp4_merge.py` | Late Router | Depth-surgical peak-band ablation |
+| [`RheinIndustries/Qwen4-35B-A3B-AsymPeak-rsLoRA`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-AsymPeak-rsLoRA) | PEFT `rsLoRA` (`86.6 MB`) | `peft` | `text-generation` | Native (`>=0.15`, `use_rslora=True`) | Merge first | Merge via `surgical_nvfp4_merge.py` | Router + L1 PLE | Chapter 2 architecture winner (`+2.13` F0.5 vs P1) |
+| [`RheinIndustries/Qwen4-35B-A3B-AsymDropIn-rsLoRA`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-AsymDropIn-rsLoRA) | Pure PEFT `rsLoRA` (`27.0 MB`) | `peft` | `text-generation` | Native (`>=0.15`, `use_rslora=True`) | **Yes** (`--lora-modules`) | Merge via `surgical_nvfp4_merge.py` | None | `14.15M` pure drop-in `rsLoRA` (beats `50.9M` P1!) |
+| [`RheinIndustries/Qwen4-35B-A3B-DFlash2-EuroPolyglot`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-DFlash2-EuroPolyglot) | DFlash2 Drafter (`790 MB`) | `sglang` | `text-generation` | Custom (`train_dflash2_adapt.py`) | Pending upstream SGLang `mHC` fix | See `SERVING_AND_SGLANG_PATCHES.md` §5 | N/A | Co-adapted DFlash2 (`5.22×` Selector Recall@16) |
+| [`RheinIndustries/Qwen4-35B-A3B-EuroGEC-v2`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroGEC-v2) (+ `-NVFP4`) | PEFT `rsLoRA` + Surgical NVFP4 | `peft` / `transformers` | `text-generation` / `image-text-to-text` | Native (`>=0.15`) | Merge / Standalone | **Yes (`MTP3` + `n=4` vote)** | Router + L1 PLE | Chapter 3 12L European GEC specialist (`uk +17.6`, `de +8.5`) |
+| [`RheinIndustries/Qwen4-35B-A3B-EuroMT-v2`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroMT-v2) (+ `-NVFP4`) | PEFT `rsLoRA` + Surgical NVFP4 | `peft` / `transformers` | `text-generation` / `image-text-to-text` | Native (`>=0.15`) | Merge / Standalone | **Yes (`MTP3`)** | Router + L1 PLE | Chapter 3 66-pair European MT specialist (`62.96+` chrF++, `70.39` EN↔X!) |
+
+---
+
+## 2. Exact Minimum Versions & Compatibility Requirements
+
+- **`transformers >= 5.26.0`** (with `trust_remote_code=True` for `Qwen4Tokenizer` / `Qwen4ChatEncoder`)
+- **`peft >= 0.15.0`** (required for `rank_pattern`, `alpha_pattern`, `use_rslora=True`, and `modules_to_save` regex matching)
+- **Training BF16 kernels (RTX PRO 6000 / H100 / B200):** `torch >= 2.14.1+cu130`, `flash-linear-attention >= 0.6.1`, `causal-conv1d >= 1.7.0`
+- **Serving NVFP4 on 1× RTX 5090 (`32 GB`, `sm_120a`):** `sglang` `main` + `flashinfer >= 0.7.5.post1` + `export MAX_JOBS=4` (on 128 GB RAM) + `qwen4_exp` `config.json` mirror (until SGLang aliases `qwen4_moe` natively).
+- **Important `Qwen4` Chat Template Note:** Always pass `reasoning_effort="off"` (or `enable_thinking=False`) for fast direct GEC/MT output, and `reasoning_effort="low"` for concise Short-CoT; remember `</think>` is a special control token — split in token-ID space *before* `skip_special_tokens=True`.
+
+---
+
+## 3. Copy-Paste Quick Start
+
+### Loading Any PEFT Adapter (`Transformers` + `PEFT`)
+```python
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from peft import PeftModel
+
+base_id = "Qwen/Qwen4-35B-A3B"
+adapter_id = "RheinIndustries/Qwen4-35B-A3B-AsymPeak-rsLoRA"
+
+tok = AutoTokenizer.from_pretrained(base_id, trust_remote_code=True)
+base = AutoModelForCausalLM.from_pretrained(base_id, dtype=torch.bfloat16, device_map="auto", trust_remote_code=True)
+model = PeftModel.from_pretrained(base, adapter_id)
+
+msgs = [
+    {"role": "system", "content": "You are a minimal-edit copy editor. Fix only clear spelling, grammar, punctuation, or syntax errors. Preserve the author's meaning, tone, and regional variant. If the text is already correct, return it unchanged. Output ONLY the corrected text."},
+    {"role": "user", "content": "Language: German (de)\nText:\nIch habe gestern ein interessantes Buch gelest."},
+]
+ids = tok.apply_chat_template(msgs, tokenize=True, add_generation_prompt=True, reasoning_effort="off", return_tensors="pt").to(model.device)
+out = model.generate(ids, max_new_tokens=128, do_sample=False)
+print(tok.decode(out[0, ids.shape[1]:], skip_special_tokens=True))
+```
+
+### Surgically Merging Any Adapter (Including `rsLoRA` + `rank_pattern`) Onto NVFP4
+```bash
+python scripts/fast_rtx5090/surgical_nvfp4_merge.py \
+  --base-nvfp4 RadixArk/Qwen4-35B-A3B-NVFP4 \
+  --adapter RheinIndustries/Qwen4-35B-A3B-AsymPeak-rsLoRA \
+  --out-dir ./merged_nvfp4 \
+  --verify-hashes
+```

@@ -23,8 +23,23 @@ This repository contains the complete, reproducible Apache-2.0 research code, Ru
 | **`D1` · MidQSA-D1** | Depth-Surgical PEFT (`L{11,15,19,23}`) | `3.0 MB` (`1.55M`) | `0.0044%` of 35B! Ties `#1 6.0%` OE, `73.37` EN↔X MT, `100%` Math | [RheinIndustries/Qwen4-35B-A3B-MidQSA-D1](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-MidQSA-D1) |
 | **`D2` · DepthSurgical-D2** | Depth-Surgical PEFT (`Mid-QSA+Late-Sh/Rtr`) | `17.8 MB` (`9.34M`) | `0.5735` 10L GEC (beats full-depth `A3/A4/A6`!), `97.5%` Ret (`100%` Math) | [RheinIndustries/Qwen4-35B-A3B-DepthSurgical-D2](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-DepthSurgical-D2) |
 | **`DFlash2-EuroPolyglot`** | Co-Adapted Speculative Drafter | `790 MB` | **`5.22×` Selector Recall@16** (`6.25% → 32.62%`), **`-26.7%` bridge MSE** on `P2` | [RheinIndustries/Qwen4-35B-A3B-DFlash2-EuroPolyglot](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-DFlash2-EuroPolyglot) |
+| **`AsymPeak-rsLoRA`** ★ | Ch.2 Winner PEFT `rsLoRA` (`Mid-QSA+Late-Sh r=32`) | `86.7 MB` (`45.4M`) | **`0.7234` 12L GEC (`+2.13` vs P1!)**, **`0.7441` JSON (`+1.85`!)**, `61.87` MT, `97.5%` Ret (`400` st) | [RheinIndustries/Qwen4-35B-A3B-AsymPeak-rsLoRA](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-AsymPeak-rsLoRA) |
+| **`AsymDropIn-rsLoRA`** | Ch.2 Pure Drop-In PEFT (`0` `modules_to_save`) | `27.0 MB` (`14.2M`) | **`0.7120` 12L GEC (`+0.99` vs 3.6× larger P1!)**, dynamic `vLLM`/`SGLang` `--lora-modules` ready | [RheinIndustries/Qwen4-35B-A3B-AsymDropIn-rsLoRA](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-AsymDropIn-rsLoRA) |
 | **`EuroGEC-Real-12L`** | Public Dataset (`CC BY-SA 4.0`) | `29,851` rows | 12 European languages, minimal-edit + rule explanations | [RheinIndustries/EuroGEC-Real-12L](https://huggingface.co/datasets/RheinIndustries/EuroGEC-Real-12L) |
 | **`EuroMT-Clean-12L`** | Public Dataset (`CC BY-SA 4.0`) | `272,693` rows | All `66/66` directed European translation pairs | [RheinIndustries/EuroMT-Clean-12L](https://huggingface.co/datasets/RheinIndustries/EuroMT-Clean-12L) |
+
+---
+
+## Chapters 1–3 Knowledge Base (Raw Engineering Logs & Cloud-Agent Docs)
+
+Everything we discovered while training and serving `Qwen4-35B-A3B` on 100% public data — **the good, the bad, the broken, every OOM wall, every upstream SGLang bug, and every exact JSON** — is documented in clean Markdown for researchers and autonomous cloud agents:
+
+- **[`docs/AGENT_GUIDE.md`](docs/AGENT_GUIDE.md)** — Fast orientation map for cloud agents & researchers
+- **[`docs/RAW_ENGINEERING_LOG.md`](docs/RAW_ENGINEERING_LOG.md)** — Unfiltered engineering chronicle (all 10 major traps, failures, OOM/SIGKILL diagnoses, and causal fixes)
+- **[`docs/TRAINING_SPEEDUPS_AND_DELTANET_LAW.md`](docs/TRAINING_SPEEDUPS_AND_DELTANET_LAW.md)** — **Chapter 1A:** DeltaNet sequence-packing bleed proof (`cosine=0.5662`), `2.44×–3.02×` lossless BF16 training speedup ladder, `-9.46 GB` chunked valid-token CE, and task-stratified bucketing
+- **[`docs/SERVING_AND_SGLANG_PATCHES.md`](docs/SERVING_AND_SGLANG_PATCHES.md)** — **Chapter 1B:** Full `P0/P1/P2` `MTP3` matrix (`P1-NVFP4 + MTP3`: `303.9 tok/s`, `0.7341` GEC, `62.57` MT), patched `PLE+NGRAM` (`466.3 tok/s` p50 vs `58.3%` ring-desync parity catch), 4-layer upstream SGLang `DFlash2` `mHC` bug trace, `FP8 KV` gate, `n=4` majority-edit voting (`-1.67 pp` OE), and [`patches/sglang_qwen4_speed.patch`](patches/sglang_qwen4_speed.patch)
+- **[`docs/ARCHITECTURE_AND_SPECIALIST_STUDY.md`](docs/ARCHITECTURE_AND_SPECIALIST_STUDY.md)** — **Chapters 2 & 3:** 7-arm controlled architecture ablation (`C2_AsymPeak_rsLoRA` winner + Dual-Mode Short-CoT) + full-scale `EuroMT-v2` (`62.96+` chrF++, `70.39` EN↔X) & `EuroGEC-v2` (`uk +17.6`, `de +8.5`, full CPO Pareto curve)
+- **[`docs/HF_COMPATIBILITY_AND_MODEL_INDEX.md`](docs/HF_COMPATIBILITY_AND_MODEL_INDEX.md)** — Complete Hugging Face Hub compatibility matrix (`PEFT`, `Transformers`, `SGLang`, `vLLM`, `Surgical NVFP4`, `rsLoRA`) & copy-paste serving commands
 
 ---
 

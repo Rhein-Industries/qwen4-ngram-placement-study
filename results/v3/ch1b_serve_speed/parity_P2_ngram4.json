@@ -1,0 +1,33 @@
+{
+  "n": 48,
+  "exact_match_count": 28,
+  "exact_match_rate": 0.5833,
+  "lossless_parity_ok": false,
+  "sample_mismatches": [
+    {
+      "id": "eurogec_cs_00510",
+      "ref": "V této situaci čím víc lidí může říct svůj názor, tím lépe.",
+      "got": "V této situaci čím víc lidí mohou říct svůj názor, tím lépe."
+    },
+    {
+      "id": "eurogec_cs_w2_00575",
+      "ref": "Prázdninový kurz češtiny by byl supr!",
+      "got": "Prázdninový kurz češtiny byl super!"
+    },
+    {
+      "id": "v2_euromt_cs_de_02728_9f94113e",
+      "ref": "Der Anpassungsprozess an die Unionsnormen war außerordentlich teuer, und es ist nicht verwunderlich, dass diese Länder i",
+      "got": "Der Anpassungsprozess an die Unionsnormen war außerordentlich teuer und es ist nicht verwunderlich, dass die Länder in i"
+    },
+    {
+      "id": "euromt_cs_de_01595_4db585f4",
+      "ref": "Wir müssen immer und immer wieder klarstellen, dass Terrorismus ein direkter Angriff auf die Freiheit, die Menschenrecht",
+      "got": "Wir müssen immer wieder und immer wieder klarstellen, dass Terrorismus ein direkter Angriff auf die Freiheit, die Mensch"
+    },
+    {
+      "id": "v2_euromt_cs_de_04241_1efc24b7",
+      "ref": "Sie lief von ihrem Mann weg und bat um Hilfe, sie war fest entschlossen, mit den Drogen aufzuräumen.",
+      "got": "Sie floh von ihrem Mann und bat um Hilfe, sie war entschlossen, mit Drogen aufzuräumen."
+    }
+  ]
+}
