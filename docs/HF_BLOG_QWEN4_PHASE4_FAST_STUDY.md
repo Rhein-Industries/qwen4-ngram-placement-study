@@ -113,4 +113,10 @@ Two operational laws jump straight off that RTX 5090 table:
 
 - **Clean Public GitHub Repo (Code + Rust/CUDA Engine + Tests + Report):** [github.com/Rhein-Industries/qwen4-ngram-placement-study](https://github.com/Rhein-Industries/qwen4-ngram-placement-study)
 - **Live Interactive Engineering Report:** [huggingface.co/spaces/RheinIndustries/qwen4-ngram-placement-study](https://huggingface.co/spaces/RheinIndustries/qwen4-ngram-placement-study)
-- **Models & Datasets:** [huggingface.co/RheinIndustries](https://huggingface.co/RheinIndustries)
+- **Ready-to-Serve RTX 5090 `NVFP4` Checkpoints (`0%` quant error on adapted weights):**
+  - [`Qwen4-35B-A3B-EuroGEC-QSA-NVFP4`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroGEC-QSA-NVFP4) (`P0-NVFP4` · `309.0 tok/s` MTP3)
+  - [`Qwen4-35B-A3B-EuroPolyglot-QSA-Shared-PLE-NVFP4`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-QSA-Shared-PLE-NVFP4) (`P1-NVFP4` · `#1 0.7319` 12L GEC, `6.1%` OE, `99.2%` valid JSON)
+  - [`Qwen4-35B-A3B-EuroPolyglot-LoRA-NVFP4`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA-NVFP4) (`P2-NVFP4` · `#1 0.7757` JSON, `97.5%` Ret, `307.0 tok/s` MTP3)
+- **Depth-Surgical PEFT Adapters & Co-Adapted `DFlash2` Drafter:**
+  - [`Qwen4-35B-A3B-MidQSA-D1`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-MidQSA-D1) (`3.0 MB`, 4 Mid-QSA layers) · [`Qwen4-35B-A3B-DepthSurgical-D2`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-DepthSurgical-D2) (`17.8 MB`, Mid-QSA + Late-Shared/Rtr) · [`Qwen4-35B-A3B-DFlash2-EuroPolyglot`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-DFlash2-EuroPolyglot) (`5.22×` R@16)
+- **All Models & Datasets:** [huggingface.co/RheinIndustries](https://huggingface.co/RheinIndustries)

@@ -1751,11 +1751,11 @@ const DATA_V2 = {
     serveRows: [
       { model: "Base NVFP4 (NoSpec)",       spec: "CUTLASS W4A4 · Host-Pinned FP8 PLE (29.7 GiB)", merge: "0.4375 GEC (40.6% OE) · 60.59 MT · 77.5% Ret (102.6s)", gec: "171.8", json: "169.0", mt: "171.5", tau: "C=8: 382.2 tok/s", ttft: "52.2 ms", cache: "60.0 ms (121.6K)", status: "Verified Live", badge: "b-pos" },
       { model: "Base NVFP4 + MTP3",         spec: "NEXTN 3/1/4 · Host-Pinned FP8 PLE (31.0 GiB)",  merge: "Lossless vs Base NoSpec · 1.76× GEC speedup",          gec: "303.0", json: "278.5", mt: "245.5", tau: "τ 2.70 / 2.53 / 2.13", ttft: "61.4 ms", cache: "68.2 ms (107.0K)", status: "Verified Live", badge: "b-pos" },
-      { model: "P0-NVFP4 (EuroGEC-QSA)",    spec: "Surgical BF16 Merge · 47.8s · 6/11 SHA (29.9 GiB)", merge: "0.7282 GEC (7.8% OE) · 0.7470 JSON · 61.12 MT (130.5s)", gec: "174.2", json: "171.5", mt: "173.4", tau: "C=16: 261.7 tok/s", ttft: "61.4 ms", cache: "128.5 ms (56.8K)", status: "Verified Live", badge: "b-pos" },
-      { model: "P0-NVFP4 + MTP3",           spec: "Surgical QSA + NEXTN 3/1/4 (31.2 GiB · 7.62 ms ITL)", merge: "Lossless vs P0 NoSpec · #1 single-user speed!",        gec: "309.0", json: "265.9", mt: "265.1", tau: "τ 2.58 / 2.38 / 2.15", ttft: "121.3 ms", cache: "133.4 ms (54.7K)", status: "Verified Live", badge: "b-pos" },
-      { model: "P1-NVFP4 (QSA-Shared-PLE)", spec: "Surgical BF16 Merge · 117s · 6/11 SHA (29.9 GiB)",  merge: "0.7319 GEC (#1 · 6.1% OE) · 99.2% JSON · 62.17 MT (139.8s)", gec: "177.9", json: "174.5", mt: "176.6", tau: "C=16: 341.5 tok/s", ttft: "102.2 ms", cache: "119.4 ms (61.1K)", status: "Verified Live", badge: "b-pos" },
-      { model: "P2-NVFP4 (EuroPolyglot)",   spec: "Surgical BF16 Merge · 177s · 6/11 SHA (29.9 GiB)",  merge: "0.7216 GEC · 0.7757 JSON (#1) · 62.19 MT · 97.5% Ret (101.9s)", gec: "176.5", json: "173.8", mt: "175.4", tau: "C=8: 340.3 tok/s", ttft: "60.4 ms", cache: "72.6 ms (100.5K)", status: "Verified Live", badge: "b-pos" },
-      { model: "P2-NVFP4 + MTP3",           spec: "Surgical Polyglot + NEXTN 3/1/4 (31.4 GiB)",        merge: "Lossless vs P2 NoSpec · 281.2 tok/s warm prefix",      gec: "307.0", json: "265.2", mt: "255.5", tau: "τ 2.38 / 2.33 / 2.18", ttft: "122.4 ms", cache: "138.3 ms (52.8K)", status: "Verified Live", badge: "b-pos" }
+      { model: "P0-NVFP4 (EuroGEC-QSA)",    href: "https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroGEC-QSA-NVFP4", spec: "Surgical BF16 Merge · 47.8s · 6/11 SHA (29.9 GiB)", merge: "0.7282 GEC (7.8% OE) · 0.7470 JSON · 61.12 MT (130.5s)", gec: "174.2", json: "171.5", mt: "173.4", tau: "C=16: 261.7 tok/s", ttft: "61.4 ms", cache: "128.5 ms (56.8K)", status: "Live on HF", badge: "b-pos" },
+      { model: "P0-NVFP4 + MTP3",           href: "https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroGEC-QSA-NVFP4", spec: "Surgical QSA + NEXTN 3/1/4 (31.2 GiB · 7.62 ms ITL)", merge: "Lossless vs P0 NoSpec · #1 single-user speed!",        gec: "309.0", json: "265.9", mt: "265.1", tau: "τ 2.58 / 2.38 / 2.15", ttft: "121.3 ms", cache: "133.4 ms (54.7K)", status: "Live on HF", badge: "b-pos" },
+      { model: "P1-NVFP4 (QSA-Shared-PLE)", href: "https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-QSA-Shared-PLE-NVFP4", spec: "Surgical BF16 Merge · 117s · 6/11 SHA (29.9 GiB)",  merge: "0.7319 GEC (#1 · 6.1% OE) · 99.2% JSON · 62.17 MT (139.8s)", gec: "177.9", json: "174.5", mt: "176.6", tau: "C=16: 341.5 tok/s", ttft: "102.2 ms", cache: "119.4 ms (61.1K)", status: "Live on HF", badge: "b-pos" },
+      { model: "P2-NVFP4 (EuroPolyglot)",   href: "https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA-NVFP4", spec: "Surgical BF16 Merge · 177s · 6/11 SHA (29.9 GiB)",  merge: "0.7216 GEC · 0.7757 JSON (#1) · 62.19 MT · 97.5% Ret (101.9s)", gec: "176.5", json: "173.8", mt: "175.4", tau: "C=8: 340.3 tok/s", ttft: "60.4 ms", cache: "72.6 ms (100.5K)", status: "Live on HF", badge: "b-pos" },
+      { model: "P2-NVFP4 + MTP3",           href: "https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA-NVFP4", spec: "Surgical Polyglot + NEXTN 3/1/4 (31.4 GiB)",        merge: "Lossless vs P2 NoSpec · 281.2 tok/s warm prefix",      gec: "307.0", json: "265.2", mt: "255.5", tau: "τ 2.38 / 2.33 / 2.18", ttft: "122.4 ms", cache: "138.3 ms (52.8K)", status: "Live on HF", badge: "b-pos" }
     ]
   }
 };
@@ -2001,9 +2001,13 @@ renderDepthChart("gec_10l");
 
 (function renderDepthTable() {
   const rows = DATA_V2.phase4a.depthArms;
+  const links = {
+    D1: "https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-MidQSA-D1",
+    D2: "https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-DepthSurgical-D2"
+  };
   document.querySelector("#depthTable tbody").innerHTML = rows.map(r => `
     <tr>
-      <td><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${r.color};margin-right:6px"></span><strong>${r.arm}</strong></td>
+      <td><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${r.color};margin-right:6px"></span>${links[r.arm] ? `<a class="hf-link" href="${links[r.arm]}" target="_blank" rel="noopener"><strong>${r.arm}</strong></a>` : `<strong>${r.arm}</strong>`}</td>
       <td>${r.short} <span style="color:var(--muted);font-size:12px">(${r.desc})</span></td>
       <td>${r.params.toFixed(2)}M</td>
       <td class="${r.arm==='D2'||r.arm==='A5'?'best-cell':''}">${r.gec_10l.toFixed(4)}</td>
@@ -2162,7 +2166,7 @@ renderCudaChart("hc");
 (function renderServe5090Table() {
   document.querySelector("#serve5090Table tbody").innerHTML = DATA_V2.fast.serveRows.map(r => `
     <tr>
-      <td><strong>${r.model}</strong></td>
+      <td>${r.href ? `<a class="hf-link" href="${r.href}" target="_blank" rel="noopener"><strong>${r.model}</strong></a>` : `<strong>${r.model}</strong>`}</td>
       <td>${r.spec}</td>
       <td>${r.merge}</td>
       <td class="${r.gec==='309.0'||r.gec==='307.0'?'best-cell':''}">${r.gec}</td>
@@ -2229,15 +2233,16 @@ freeze:                20.5B raw ngram_embedding (prevents -2.03 MT & FP8 erasur
     badge: '<span class="badge b-info">★ Perence-Inspired Fast Stack</span>',
     heading: "Zero-Error Surgical NVFP4 Grafting + Dual Speculative Decoding",
     body: "Merge any `P0/P1/P2` adapter directly into `RadixArk/Qwen4-35B-A3B-NVFP4` — all adapted weights live in BF16 while all 41 NVFP4/FP8 groups stay SHA-256 byte-exact. Serve with Host-Pinned FP8 PLE (`2.35 µs` gather), `cudaAccessPolicyWindow` L2 pinning for 30L DeltaNet (`43.9 µs`), and task-adaptive drafting: zero-VRAM Rust input-span N-gram for GEC (`τ=5.98`) + FP8/BF16 `MTP`/`DFlash2-EuroPolyglot` for MT (never cold-L2 FP4!).",
-    code: `# 1. Zero-quantization-error surgical merge (6/11 shards hardlinked SHA-256 identical!)
-python3 scripts/qwen4_fast/surgical_nvfp4_merge.py \\
-  --base RadixArk/Qwen4-35B-A3B-NVFP4 \\
-  --adapter RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA \\
-  --out /workspace/merged_nvfp4/P2_NVFP4
+    code: `# Ready-to-serve zero-error NVFP4 checkpoints live on Hugging Face (Apache-2.0):
+#   RheinIndustries/Qwen4-35B-A3B-EuroGEC-QSA-NVFP4               (P0 · 309.0 tok/s MTP3)
+#   RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-QSA-Shared-PLE-NVFP4 (P1 · #1 0.7319 GEC, 99.2% JSON)
+#   RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA-NVFP4         (P2 · #1 0.7757 JSON, 307.0 tok/s MTP3)
 
-# 2. Single RTX 5090 (32 GiB) SGLang launch (307–309 tok/s GEC w/ MTP3; drop NEXTN for C>=8 batch 340+ tok/s)
-python3 -m sglang.launch_server --model-path /workspace/merged_nvfp4/P2_NVFP4 \\
-  --mem-fraction-static 0.87 --mamba-full-memory-ratio 0.50 \\
+# Single RTX 5090 (32 GiB) SGLang launch (307–309 tok/s GEC w/ MTP3; drop NEXTN for C>=8 batch 340+ tok/s)
+python3 -m sglang.launch_server \\
+  --model-path RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA-NVFP4 \\
+  --ple-offload-embedding --ple-offload-backend pinned \\
+  --mem-fraction-static 0.91 --mamba-full-memory-ratio 0.50 \\
   --speculative-algorithm NEXTN --speculative-num-steps 3 --speculative-num-draft-tokens 4`
   },
   {
