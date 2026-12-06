@@ -1,0 +1,180 @@
+{
+  "tap_layers": [
+    19,
+    23,
+    27,
+    31,
+    35
+  ],
+  "hidden_state_drift": {
+    "P0": {
+      "repo": "RheinIndustries/Qwen4-35B-A3B-EuroGEC-QSA",
+      "mean_tap_cosine": 0.80891,
+      "top1_token_agreement_vs_base": 0.9205,
+      "by_tap_layer": {
+        "19": {
+          "cosine": 0.85309,
+          "rel_l2_drift": 0.52708
+        },
+        "23": {
+          "cosine": 0.81681,
+          "rel_l2_drift": 0.57347
+        },
+        "27": {
+          "cosine": 0.77971,
+          "rel_l2_drift": 0.61662
+        },
+        "31": {
+          "cosine": 0.78724,
+          "rel_l2_drift": 0.59969
+        },
+        "35": {
+          "cosine": 0.80768,
+          "rel_l2_drift": 0.56704
+        }
+      }
+    },
+    "P1": {
+      "repo": "RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-QSA-Shared-PLE",
+      "mean_tap_cosine": 0.79782,
+      "top1_token_agreement_vs_base": 0.9201,
+      "by_tap_layer": {
+        "19": {
+          "cosine": 0.83483,
+          "rel_l2_drift": 0.54583
+        },
+        "23": {
+          "cosine": 0.79753,
+          "rel_l2_drift": 0.59994
+        },
+        "27": {
+          "cosine": 0.78082,
+          "rel_l2_drift": 0.60823
+        },
+        "31": {
+          "cosine": 0.77787,
+          "rel_l2_drift": 0.6081
+        },
+        "35": {
+          "cosine": 0.79806,
+          "rel_l2_drift": 0.57494
+        }
+      }
+    },
+    "P2": {
+      "repo": "RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA",
+      "mean_tap_cosine": 0.79287,
+      "top1_token_agreement_vs_base": 0.9174,
+      "by_tap_layer": {
+        "19": {
+          "cosine": 0.82946,
+          "rel_l2_drift": 0.55239
+        },
+        "23": {
+          "cosine": 0.79164,
+          "rel_l2_drift": 0.60832
+        },
+        "27": {
+          "cosine": 0.77691,
+          "rel_l2_drift": 0.61342
+        },
+        "31": {
+          "cosine": 0.77271,
+          "rel_l2_drift": 0.61541
+        },
+        "35": {
+          "cosine": 0.79363,
+          "rel_l2_drift": 0.57859
+        }
+      }
+    }
+  },
+  "sparse_ngram_fp8_survival": {
+    "A1b_3gram_rms_4e-5": {
+      "fp8_per_tensor": {
+        "delta_rms": 4.01e-05,
+        "base_rms": 0.2463272,
+        "survived_delta_cosine": 0.043,
+        "survived_norm_ratio": 48.2791,
+        "nonzero_update_fraction": 1.0,
+        "snr_db": -33.67
+      },
+      "fp8_per_row": {
+        "delta_rms": 4.01e-05,
+        "base_rms": 0.2463272,
+        "survived_delta_cosine": 0.045,
+        "survived_norm_ratio": 29.4273,
+        "nonzero_update_fraction": 0.999,
+        "snr_db": -29.37
+      }
+    },
+    "A1b_2gram_rms_9e-5": {
+      "fp8_per_tensor": {
+        "delta_rms": 8.99e-05,
+        "base_rms": 0.2463272,
+        "survived_delta_cosine": 0.0664,
+        "survived_norm_ratio": 20.5935,
+        "nonzero_update_fraction": 1.0,
+        "snr_db": -26.26
+      },
+      "fp8_per_row": {
+        "delta_rms": 8.99e-05,
+        "base_rms": 0.2463272,
+        "survived_delta_cosine": 0.0687,
+        "survived_norm_ratio": 15.5737,
+        "nonzero_update_fraction": 1.0,
+        "snr_db": -23.83
+      }
+    },
+    "aggressive_10x_rms_9e-4": {
+      "fp8_per_tensor": {
+        "delta_rms": 0.0009002,
+        "base_rms": 0.2463272,
+        "survived_delta_cosine": 0.2307,
+        "survived_norm_ratio": 4.4247,
+        "nonzero_update_fraction": 1.0,
+        "snr_db": -12.68
+      },
+      "fp8_per_row": {
+        "delta_rms": 0.0009002,
+        "base_rms": 0.2463272,
+        "survived_delta_cosine": 0.2425,
+        "survived_norm_ratio": 4.0832,
+        "nonzero_update_fraction": 1.0,
+        "snr_db": -11.96
+      }
+    },
+    "large_50x_rms_4.5e-3": {
+      "fp8_per_tensor": {
+        "delta_rms": 0.0044965,
+        "base_rms": 0.2463272,
+        "survived_delta_cosine": 0.5458,
+        "survived_norm_ratio": 1.8257,
+        "nonzero_update_fraction": 1.0,
+        "snr_db": -3.69
+      },
+      "fp8_per_row": {
+        "delta_rms": 0.0044965,
+        "base_rms": 0.2463272,
+        "survived_delta_cosine": 0.5399,
+        "survived_norm_ratio": 1.8509,
+        "nonzero_update_fraction": 1.0,
+        "snr_db": -3.85
+      }
+    }
+  },
+  "dflash2_co_adaptation": {
+    "base_drafter": "RadixArk/Qwen4-35B-A3B-Dflash2",
+    "target_adapter": "RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA",
+    "aligned_tokens": 23527,
+    "bridge_val_mse_before": 0.14906,
+    "bridge_val_mse_after": 0.109225,
+    "bridge_val_cos_before": 0.85219,
+    "bridge_val_cos_after": 0.88679,
+    "candidate_selector_val_loss_before": 6.2317,
+    "candidate_selector_val_loss_after": 5.9961,
+    "candidate_selector_r16_before": 0.0625,
+    "candidate_selector_r16_after": 0.3262,
+    "elapsed_s": 409.7
+  }
+}

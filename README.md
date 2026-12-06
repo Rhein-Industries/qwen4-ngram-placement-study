@@ -1,0 +1,128 @@
+# Qwen4-35B-A3B: N-gram PLE, Component-Placement Reactivity & Single-RTX-5090 Fast Serving Study
+
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Interactive Report](https://img.shields.io/badge/Interactive_Report-HF_Space-yellow)](https://huggingface.co/spaces/RheinIndustries/qwen4-ngram-placement-study)
+[![Models](https://img.shields.io/badge/Models-RheinIndustries-green)](https://huggingface.co/RheinIndustries)
+
+**Where does `Qwen4-35B-A3B` actually react when fine-tuned, how does its 20.5B Layer-1 N-gram PLE behave, and how do fine-tuned adapters survive `NVFP4/FP8` deployment on a single consumer RTX 5090 (`32 GiB`, `sm_120a`)?**
+
+This repository contains the complete, reproducible Apache-2.0 research code, Rust + Blackwell `sm_120a` CUDA micro-engine (`crates/qwen4_sm120_infer`), interactive engineering report (`report/index.html`), SVG figures, unit tests, and 100% public benchmark results from **Rhein Industries’** four-phase empirical study on `Qwen/Qwen4-35B-A3B`.
+
+> **100% Public & Reproducible:** Every model, script, metric, and benchmark in this repository uses strictly public Apache-2.0 / CC BY-SA 4.0 datasets ([`RheinIndustries/EuroGEC-Real-12L`](https://huggingface.co/datasets/RheinIndustries/EuroGEC-Real-12L) and [`RheinIndustries/EuroMT-Clean-12L`](https://huggingface.co/datasets/RheinIndustries/EuroMT-Clean-12L)) plus deterministic open synthetic probes.
+
+---
+
+## Live Hugging Face Artifacts (`RheinIndustries`)
+
+| Artifact | Type | Size | Key Public Test Scores | Link |
+|---|---|---:|---|---|
+| **Interactive Engineering Report** | Static Space | — | All 10 sections, interactive SVG explorers & deployment playbook | [RheinIndustries/qwen4-ngram-placement-study](https://huggingface.co/spaces/RheinIndustries/qwen4-ngram-placement-study) |
+| **`P0` · EuroGEC-QSA** | Native PEFT (`10L Full QSA`) | `7.4 MB` (`3.9M`) | `0.6975` 12L GEC (`0.7282` NVFP4 · **`309.0 tok/s` MTP3!**), `0.7382` JSON (`0.7470` NVFP4, `98.3%` valid), `97.5%` Ret | [RheinIndustries/Qwen4-35B-A3B-EuroGEC-QSA](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroGEC-QSA) |
+| **`P2` · EuroPolyglot-LoRA** | Native PEFT (`QSA+Shared+DeltaNet 5e-5`) | `41.2 MB` (`21.6M`) | **`0.7224` 12L GEC** (`6.7%` OE, `0.0%` on 5L), `62.27` 66P MT, **`0.7757` JSON & `307.0 tok/s` MTP3 in NVFP4!** | [RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA) |
+| **`P1` · EuroPolyglot-QSA-Shared-PLE** | Native PEFT + Co-Adapted PLE | `97.0 MB` (`50.9M`) | **`62.50` 66P MT** (`69.21` EN↔X), **`0.7319` 12L GEC (#1 · `6.1%` OE · `99.2%` valid JSON in NVFP4!)** | [RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-QSA-Shared-PLE](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-QSA-Shared-PLE) |
+| **`DFlash2-EuroPolyglot`** | Co-Adapted Speculative Drafter | `~1.0 GB` | **`5.22×` Selector Recall@16** (`6.25% → 32.62%`), **`-26.7%` bridge MSE** (`0.1491 → 0.1092`) on `P2` | [RheinIndustries/Qwen4-35B-A3B-DFlash2-EuroPolyglot](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-DFlash2-EuroPolyglot) |
+| **`EuroGEC-Real-12L`** | Public Dataset (`CC BY-SA 4.0`) | `29,851` rows | 12 European languages, minimal-edit + rule explanations | [RheinIndustries/EuroGEC-Real-12L](https://huggingface.co/datasets/RheinIndustries/EuroGEC-Real-12L) |
+| **`EuroMT-Clean-12L`** | Public Dataset (`CC BY-SA 4.0`) | `272,693` rows | All `66/66` directed European translation pairs | [RheinIndustries/EuroMT-Clean-12L](https://huggingface.co/datasets/RheinIndustries/EuroMT-Clean-12L) |
+
+---
+
+## Six Headline Empirical Findings
+
+1. **The 20.5B Layer-1 N-gram PLE is load-bearing and hyper-specialized across 4 residual streams:**
+   - Muting PLE (`0.0×`) collapses 66-pair MT by **`-30.45 chrF++`** (`63.50 → 33.05`) and drops general retention **`-17.5%`** (Code `90% → 40%`).
+   - On live multimodal vision inputs (`model.model.visual`), visual tokens automatically silence lexical **Stream 1 by `-50.2%`** while opening normally-sealed **Stream 0 by `2.7×`**.
+   - Solo PLE tuning (`A1a`) hijacks Stream 2 (`2.6×`) and hurts MT (`-1.10`); **joint co-adaptation (`A7` / `P1`, PLE LR `1.5e-5`)** keeps Stream 2 calm and wins #1 66-pair MT (`62.50`).
+
+2. **Why freezing the 20.5B engram/N-gram table is non-negotiable (confirming & proving day-0 Unsloth guidance):**
+   - Updating `2.88M` sparse N-gram buckets (`A1b`) drops direct non-English `X↔Y` MT by **`-2.03 chrF++`**.
+   - Worse: under real `FP8 E4M3` quantization of the 20.5B N-gram table, **`95.5%` of 3-gram cosine** (`-29.4 dB` SNR) and **`93.1%` of 2-gram cosine** (`-23.8 dB` SNR) are erased!
+
+3. **Universal `Layer 19` Global Peak across all 6 tested modalities & causal depth proof (`D1–D3`):**
+   - Full QSA attention peaks identically at mid-network **Layer `19`** across **MT, GEC, Explained JSON, Multimodal Vision (`9.1×` vs `L35`), Writing Style (`8.3×`), and Code Repair (`14.1×`)**.
+   - Tuning **only 4 mid-QSA layers `{11,15,19,23}` (`D1`, `1.55M` params / `3.1 MB` = `0.0044%` of 35B!)** ties the #1 `6.0%` 10L over-editing record and hits `73.37` `EN↔X` MT.
+   - Moving the same parameter budget to early off-peak layers (`D3: QSA{3,7} + Shared{0..11}`) **collapses `EN↔X` MT by `-5.82 chrF++`** and drops Math retention **`100% → 70%`**.
+
+4. **Split "Attention LoRA": Full QSA (10L) ≠ Linear DeltaNet (30L):**
+   - Refining day-0 community guides ([Unsloth Qwen4 Fine-Tuning Guide](https://unsloth.ai/docs/models/qwen4/train)): across GEC, MT, Style, and Code, **Full QSA (`3.9M`)** is the surgical exact-span & restraint controller (#1 Code exact fix **`99.09%`**, `2×` Style clean-keep restraint, `97.5%` retention, **`5.7×`** parameter efficiency lead), whereas **Linear DeltaNet (`10.8–13.8M`)** drives global rewriting (`89.55` Style chrF++) but degrades retention (`92.5%`) and clean over-editing unless its LR is capped **`3×` lower (`5e-5`, `P2`)**.
+
+5. **Zero-Quantization-Error Surgical NVFP4 Grafting on 1× Consumer RTX 5090 (`32 GiB`):**
+   - `RadixArk/Qwen4-35B-A3B-NVFP4` quantizes *only* 40× `mlp.experts` (`NVFP4`) + 1× `ngram_embedding` (`FP8`), keeping **all QSA, DeltaNet, Shared Expert, Router, and Layer-1 PLE gate/conv tensors in pure BF16**.
+   - Merging `P0`, `P1`, and `P2` directly into NVFP4 preserves **`6/11` shards SHA-256 byte-identical** (`41/41` quantized groups untouched, **`0%` quantization error**).
+   - Live RTX 5090 evaluation across all **1,036 locked public test rows** runs in **`101.9–139.8 s`** (up to **`7.5×` faster than 96 GB BF16**) and matches or beats 70 GB BF16: **`P1-NVFP4`** hits **`0.7319` 12L GEC (#1 overall · `6.1%` OE · `99.2%` valid JSON)** and **`P2-NVFP4`** hits **`0.7757` Explained JSON (#1)**, `62.19` MT, and **`97.5%` retention**!
+   - With native **`MTP3` (`NEXTN 3/1/4`)** on 1× RTX 5090 (`31.2–31.4 GiB` VRAM), **`P0-NVFP4` hits `309.0 tok/s` p50 GEC (`τ=2.58`, `7.62 ms` ITL)** and **`P2-NVFP4` hits `307.0 tok/s` GEC (`281.2 tok/s` warm 7.3K cache)** — while `NoSpec` scales batching (`C=8/16`) to **`340–382 tok/s` aggregate**.
+
+6. **Perence-Inspired Rust + Blackwell `sm_120a` Micro-Engine (`crates/qwen4_sm120_infer`):**
+   - **80-block 4-Stream Hyper-Connections (`B=8`):** `4,732.2 µs` (PyTorch eager) → **`65.6 µs`** (Fused + CUDA Graph + PDL = **`72.2×`**).
+   - **30L DeltaNet SSM L2 Pinning (`30 MiB` in `96 MiB` L2):** `227.1 µs` PyTorch → **`43.9 µs`** (`5.18×`; `1.24×` vs cold L2).
+   - **Cold-L2 5L `DFlash2` Drafter:** Block-16 FP4 (`961.5 µs`) runs **`1.90×` slower than FP8 (`506.3 µs`)** — independently confirming Perence V22.1.
+   - **GDDR7 248K `lm_head`:** **`1,694.8 GB/s` (`94.6%` of `1,792.1 GB/s` peak)** in BF16; `302.2 µs` in FP8 (`93.9%`).
+   - **Pinned Host-RAM PLE Gather (`16` heads):** **`2.35 µs`** (`0.05%` of a 5 ms verify pass).
+   - **Zero-VRAM Rust Input-Span Drafter:** **`τ = 5.98`** (`91.8%` hit, `0.52 µs`) on EuroGEC-12L vs `τ = 1.05` on EuroMT-66P — proving why production engines need dual drafting (and why SGLang’s `NotImplementedError: Qwen4 PLE does not support NGRAM speculation` leaves huge GEC speed on the table).
+
+---
+
+## Repository Structure
+
+```text
+├── report/index.html                     # Interactive engineering report (light + dark, zero dependencies)
+├── docs/
+│   ├── HF_BLOG_QWEN4_NGRAM_PLACEMENT.md  # Part 1 write-up (Phase 1–3)
+│   ├── HF_BLOG_QWEN4_PHASE4_FAST_STUDY.md # Part 2 write-up (Phase 4 & RTX 5090 Fast Study)
+│   └── assets/*.svg                      # Publication SVG figures
+├── results/                              # Clean public aggregate JSON results (zero raw text)
+│   ├── phase1_2_public_summary.json
+│   ├── phase3_production_public_test.json
+│   ├── phase4a_depth_and_modalities.json
+│   ├── phase4b_fp8_dflash2.json
+│   └── fast_rtx5090_benchmarks.json
+├── scripts/
+│   ├── common/                           # Token-level GEC F0.5/OE scorer & public eval metrics
+│   ├── study/                            # Public HF dataset builder, Phase 1 probes, A0-A7 + sparse CPU AdamW
+│   ├── prod/                             # P0/P1/P2 recipes, native PEFT exporter, full-scale trainer
+│   ├── phase4/                           # Depth-surgical D1-D3, Vision/Style/Code probes, cross-task & DPO
+│   └── fast_rtx5090/                     # Surgical NVFP4 merger, DFlash2 co-adaptation, RTX 5090 serving bench
+├── crates/qwen4_sm120_infer/             # Zero-Python Rust + Blackwell sm_120a CUDA micro-engine
+└── tests/test_qwen4_public.py            # Offline unit test suite
+```
+
+---
+
+## Quickstart
+
+### 1. Run Offline Verification (Python + Rust)
+```bash
+python3 -m unittest discover -s tests -v
+cd crates/qwen4_sm120_infer && cargo test
+```
+
+### 2. Zero-Error Surgical NVFP4 Merge (`P0` / `P1` / `P2`)
+```bash
+python3 scripts/fast_rtx5090/surgical_nvfp4_merge.py \
+  --base-nvfp4 RadixArk/Qwen4-35B-A3B-NVFP4 \
+  --adapter RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA \
+  --out-dir ./merged_nvfp4/P2_NVFP4 \
+  --verify-hashes
+```
+
+### 3. Build & Benchmark Rust + Blackwell `sm_120a` CUDA Micro-Engine (on RTX 5090)
+```bash
+cd crates/qwen4_sm120_infer
+cargo build --release --features cuda
+./target/release/qwen4_sm120_infer --gec-jsonl ../../data/public_qwen4/eval_gec_12l_test.jsonl
+```
+
+### 4. View the Interactive Report Locally
+Open `report/index.html` directly in any browser (or visit the [live Hugging Face Space](https://huggingface.co/spaces/RheinIndustries/qwen4-ngram-placement-study)).
+
+---
+
+## Citation
+
+```bibtex
+@misc{rheinindustries2026qwen4placement,
+  title   = {Where Does Qwen4-35B-A3B Actually React? N-gram PLE Mechanics, Component-Placement Laws, and Single-RTX-5090 Fast Serving},
+  author  = {Rhein Industries Research},
+  year    = {2026},
+  url     = {https://github.com/Rhein-Industries/qwen4-ngram-placement-study}
+}
+```

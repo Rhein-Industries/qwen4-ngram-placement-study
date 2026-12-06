@@ -1,0 +1,14 @@
+[package]
+name = "qwen4_sm120_infer"
+version = "0.1.0"
+edition = "2021"
+description = "Zero-Python Rust + NVIDIA Blackwell (sm_120a) CUDA micro-engine prototype for Qwen4-35B-A3B-NVFP4"
+
+[features]
+default = []
+cuda = []
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

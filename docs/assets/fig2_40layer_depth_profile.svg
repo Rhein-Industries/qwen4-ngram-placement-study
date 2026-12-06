@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380">
+  <rect width="960" height="380" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="800" fill="#0f172a">Exact 40-Layer BF16 Gradient Sensitivity Profile of Qwen4-35B-A3B</text>
+  <text x="28" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#64748b">Full QSA attention peaks 5×–9× in the dead center (L15–23, peak L19), while Always-On Shared Experts surge in late layers (L28–39).</text>
+  <rect x="345.5" y="98" width="322.5" height="212" fill="#eff6ff"/>
+  <rect x="668.0" y="98" width="258.0" height="212" fill="#ecfdf5"/>
+  <line x1="66" y1="310.0" x2="926" y2="310.0" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+  <text x="58" y="314.0" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#64748b">0.0e-3</text>
+  <line x1="66" y1="257.0" x2="926" y2="257.0" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+  <text x="58" y="261.0" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#64748b">1.1e-3</text>
+  <line x1="66" y1="204.0" x2="926" y2="204.0" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+  <text x="58" y="208.0" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#64748b">2.1e-3</text>
+  <line x1="66" y1="151.0" x2="926" y2="151.0" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+  <text x="58" y="155.0" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#64748b">3.2e-3</text>
+  <line x1="66" y1="98.0" x2="926" y2="98.0" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+  <text x="58" y="102.0" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#64748b">4.2e-3</text>
+  <rect x="68.0" y="227.9" width="17.5" height="82.1" rx="2.5" fill="#93c5fd" opacity="0.72"/>
+  <text x="76.8" y="326" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#64748b">L0</text>
+  <rect x="89.5" y="267.2" width="17.5" height="42.8" rx="2.5" fill="#93c5fd" opacity="0.72"/>
+  <rect x="111.0" y="265.4" width="17.5" height="44.6" rx="2.5" fill="#93c5fd" opacity="0.72"/>
+  <rect x="132.5" y="262.7" width="17.5" height="47.3" rx="2.5" fill="#2563eb" opacity="0.96"/>
+  <text x="141.2" y="326" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#64748b">L3</text>
+  <rect x="154.0" y="270.1" width="17.5" height="39.9" rx="2.5" fill="#93c5fd" opacity="0.72"/>
+  <rect x="175.5" y="236.9" width="17.5" height="73.1" rx="2.5" fill="#93c5fd" opacity="0.72"/>
+  <rect x="197.0" y="267.9" width="17.5" height="42.1" rx="2.5" fill="#93c5fd" opacity="0.72"/>
+  <rect x="218.5" y="266.1" width="17.5" height="43.9" rx="2.5" fill="#2563eb" opacity="0.96"/>
+  <text x="227.2" y="326" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#64748b">L7</text>
+  <rect x="240.0" y="275.1" width="17.5" height="34.9" rx="2.5" fill="#93c5fd" opacity="0.72"/>
+  <rect x="261.5" y="269.8" width="17.5" height="40.2" rx="2.5" fill="#93c5fd" opacity="0.72"/>
+  <rect x="283.0" y="267.1" width="17.5" height="42.9" rx="2.5" fill="#93c5fd" opacity="0.72"/>
+  <rect x="304.5" y="237.2" width="17.5" height="72.8" rx="2.5" fill="#2563eb" opacity="0.96"/>
+  <text x="313.2" y="326" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#64748b">L11</text>
+  <rect x="326.0" y="252.0" width="17.5" height="58.0" rx="2.5" fill="#93c5fd" opacity="0.72"/>
+  <rect x="347.5" y="256.5" width="17.5" height="53.5" rx="2.5" fill="#93c5fd" opacity="0.72"/>
+  <rect x="369.0" y="235.3" width="17.5" height="74.7" rx="2.5" fill="#93c5fd" opacity="0.72"/>
+  <rect x="390.5" y="200.5" width="17.5" height="109.5" rx="2.5" fill="#2563eb" opacity="0.96"/>
+  <text x="399.2" y="326" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#64748b">L15</text>
+  <rect x="412.0" y="213.4" width="17.5" height="96.6" rx="2.5" fill="#93c5fd" opacity="0.72"/>
+  <rect x="433.5" y="228.6" width="17.5" height="81.4" rx="2.5" fill="#93c5fd" opacity="0.72"/>
+  <rect x="455.0" y="223.7" width="17.5" height="86.3" rx="2.5" fill="#93c5fd" opacity="0.72"/>
+  <rect x="476.5" y="162.8" width="17.5" height="147.2" rx="2.5" fill="#2563eb" opacity="0.96"/>
+  <text x="485.2" y="156.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" fill="#1d4ed8">L19 QSA Peak (2.92e-3, 5.1× L35)</text>
+  <text x="485.2" y="326" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="800" fill="#1d4ed8">L19</text>
+  <rect x="498.0" y="246.6" width="17.5" height="63.4" rx="2.5" fill="#93c5fd" opacity="0.72"/>
+  <rect x="519.5" y="240.0" width="17.5" height="70.0" rx="2.5" fill="#93c5fd" opacity="0.72"/>
+  <rect x="541.0" y="215.2" width="17.5" height="94.8" rx="2.5" fill="#93c5fd" opacity="0.72"/>
+  <rect x="562.5" y="206.0" width="17.5" height="104.0" rx="2.5" fill="#2563eb" opacity="0.96"/>
+  <text x="571.2" y="326" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#64748b">L23</text>
+  <rect x="584.0" y="210.9" width="17.5" height="99.1" rx="2.5" fill="#93c5fd" opacity="0.72"/>
+  <rect x="605.5" y="223.3" width="17.5" height="86.7" rx="2.5" fill="#93c5fd" opacity="0.72"/>
+  <rect x="627.0" y="245.7" width="17.5" height="64.3" rx="2.5" fill="#93c5fd" opacity="0.72"/>
+  <rect x="648.5" y="241.2" width="17.5" height="68.8" rx="2.5" fill="#2563eb" opacity="0.96"/>
+  <text x="657.2" y="326" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#64748b">L27</text>
+  <rect x="670.0" y="219.6" width="17.5" height="90.4" rx="2.5" fill="#93c5fd" opacity="0.72"/>
+  <rect x="691.5" y="241.3" width="17.5" height="68.7" rx="2.5" fill="#93c5fd" opacity="0.72"/>
+  <rect x="713.0" y="250.8" width="17.5" height="59.2" rx="2.5" fill="#93c5fd" opacity="0.72"/>
+  <rect x="734.5" y="247.1" width="17.5" height="62.9" rx="2.5" fill="#2563eb" opacity="0.96"/>
+  <text x="743.2" y="326" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#64748b">L31</text>
+  <rect x="756.0" y="230.6" width="17.5" height="79.4" rx="2.5" fill="#93c5fd" opacity="0.72"/>
+  <rect x="777.5" y="248.5" width="17.5" height="61.5" rx="2.5" fill="#93c5fd" opacity="0.72"/>
+  <rect x="799.0" y="239.1" width="17.5" height="70.9" rx="2.5" fill="#93c5fd" opacity="0.72"/>
+  <rect x="820.5" y="281.3" width="17.5" height="28.7" rx="2.5" fill="#2563eb" opacity="0.96"/>
+  <text x="829.2" y="326" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#64748b">L35</text>
+  <rect x="842.0" y="235.7" width="17.5" height="74.3" rx="2.5" fill="#93c5fd" opacity="0.72"/>
+  <rect x="863.5" y="186.6" width="17.5" height="123.4" rx="2.5" fill="#93c5fd" opacity="0.72"/>
+  <rect x="885.0" y="240.5" width="17.5" height="69.5" rx="2.5" fill="#93c5fd" opacity="0.72"/>
+  <rect x="906.5" y="255.3" width="17.5" height="54.7" rx="2.5" fill="#2563eb" opacity="0.96"/>
+  <text x="915.2" y="326" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="500" fill="#64748b">L39</text>
+  <polyline fill="none" stroke="#059669" stroke-width="3" points="76.8,146.5 98.2,270.9 119.8,277.0 141.2,268.6 162.8,251.3 184.2,266.5 205.8,270.3 227.2,273.1 248.8,265.6 270.2,269.3 291.8,253.1 313.2,259.9 334.8,256.4 356.2,259.4 377.8,161.1 399.2,253.3 420.8,238.1 442.2,250.6 463.8,212.9 485.2,252.1 506.8,246.2 528.2,252.6 549.8,250.1 571.2,247.3 592.8,248.2 614.2,255.6 635.8,236.7 657.2,244.0 678.8,246.5 700.2,241.6 721.8,241.6 743.2,237.4 764.8,235.6 786.2,214.4 807.8,212.3 829.2,205.7 850.8,193.6 872.2,226.2 893.8,212.4 915.2,120.7"/>
+  <text x="900.2" y="120" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" fill="#047857">L39 Shared Expert Peak (3.75e-3)</text>
+  <rect x="66" y="72" width="12" height="12" rx="2.5" fill="#2563eb"/><text x="83" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">10 Full QSA Layers (Mid-Network Bell Curve)</text>
+  <rect x="376" y="72" width="12" height="12" rx="2.5" fill="#93c5fd"/><text x="393" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="600" fill="#475569">30 Linear DeltaNet Layers</text>
+  <line x1="591" y1="78" x2="616" y2="78" stroke="#059669" stroke-width="3"/><text x="623" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="700" fill="#047857">40L Always-On Shared Expert (Late Ramp)</text>
+  <text x="936" y="368" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#94a3b8">Rhein Industries · Qwen4-35B-A3B Pure BF16 Study (Dec 2026)</text>
+</svg>

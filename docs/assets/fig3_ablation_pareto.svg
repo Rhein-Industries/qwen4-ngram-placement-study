@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400">
+  <rect width="960" height="400" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="800" fill="#0f172a">Phase 2 Controlled Ablation (A0–A7): 10-Language EuroGEC vs Direct X↔Y Translation</text>
+  <text x="28" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-size="12.5" fill="#64748b">Identical 4,000 public examples (250 steps × batch 16, BF16). Isolated PLE (A1a/A1b) drops X↔Y MT; A3/A5/A6/A7 form the win-win frontier.</text>
+  <rect x="154.1" y="86" width="741.9" height="80.6" fill="#ecfdf5" opacity="0.8"/>
+  <text x="886" y="104" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="800" fill="#047857">WIN-WIN FRONTIER (Beats Frozen Base on BOTH 10L EuroGEC &amp; Direct X↔Y MT)</text>
+  <line x1="154.1" y1="86" x2="154.1" y2="336" stroke="#94a3b8" stroke-dasharray="4 3"/>
+  <line x1="76" y1="166.6" x2="896" y2="166.6" stroke="#94a3b8" stroke-dasharray="4 3"/>
+  <text x="227.9" y="354" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" fill="#64748b">0.40</text>
+  <text x="410.1" y="354" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" fill="#64748b">0.46</text>
+  <text x="592.3" y="354" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" fill="#64748b">0.52</text>
+  <text x="774.5" y="354" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" fill="#64748b">0.58</text>
+  <text x="66" y="305.3" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" fill="#64748b">58.5</text>
+  <text x="66" y="235.8" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" fill="#64748b">59.5</text>
+  <text x="66" y="166.4" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" fill="#64748b">60.5</text>
+  <text x="66" y="96.9" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" fill="#64748b">61.5</text>
+  <polyline fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="5 3" points="725.9,176.3 820.7,140.2 784.5,111.0"/>
+  <circle cx="154.1" cy="166.6" r="6.5" fill="#64748b" fill-opacity="0.88" stroke="#ffffff" stroke-width="2"/>
+  <text x="166.1" y="158.6" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">A0 Frozen Base</text>
+  <circle cx="381.5" cy="277.0" r="10.2" fill="#f59e0b" fill-opacity="0.88" stroke="#ffffff" stroke-width="2"/>
+  <text x="393.5" y="281.0" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">A1a PLE Gate only</text>
+  <circle cx="591.4" cy="307.5" r="10.2" fill="#dc2626" fill-opacity="0.88" stroke="#ffffff" stroke-width="2"/>
+  <text x="603.4" y="311.5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">A1b PLE+2.88M N-grams</text>
+  <circle cx="663.7" cy="238.1" r="10.8" fill="#6366f1" fill-opacity="0.88" stroke="#ffffff" stroke-width="2"/>
+  <text x="675.7" y="242.1" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">A2 Hyper-Conn</text>
+  <circle cx="725.9" cy="176.3" r="7.0" fill="#2563eb" fill-opacity="0.88" stroke="#ffffff" stroke-width="2"/>
+  <text x="707.9" y="162.3" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">A3 Full QSA (3.9M)</text>
+  <circle cx="695.6" cy="167.9" r="9.1" fill="#0ea5e9" fill-opacity="0.88" stroke="#ffffff" stroke-width="2"/>
+  <text x="681.6" y="185.9" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">A4 DeltaNet (13.8M)</text>
+  <circle cx="820.7" cy="140.2" r="10.9" fill="#059669" fill-opacity="0.88" stroke="#ffffff" stroke-width="2"/>
+  <text x="834.7" y="152.2" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">A5 Shared+Router</text>
+  <circle cx="742.3" cy="117.9" r="10.3" fill="#10b981" fill-opacity="0.88" stroke="#ffffff" stroke-width="2"/>
+  <text x="614.3" y="107.9" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">A6 Control LoRA</text>
+  <circle cx="784.5" cy="111.0" r="15.0" fill="#b45309" fill-opacity="0.88" stroke="#ffffff" stroke-width="2"/>
+  <text x="674.5" y="97.0" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">A7 Full Hybrid (72M)</text>
+  <text x="486.0" y="374" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#0f172a">10-Language Public EuroGEC F0.5 ↑</text>
+  <text x="20" y="211.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#0f172a" transform="rotate(-90 20 211.0)">Direct Non-English X↔Y MT chrF++ ↑</text>
+  <text x="936" y="388" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#94a3b8">Rhein Industries · Qwen4-35B-A3B Pure BF16 Study (Dec 2026)</text>
+</svg>
