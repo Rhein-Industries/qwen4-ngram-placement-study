@@ -53,7 +53,7 @@ fn read_direct_linux(_path: &Path, _total_bytes: usize) -> Option<f64> {
 
 pub fn benchmark_flat_binary_loader(scratch_dir: &Path, size_mib: usize) -> LoaderBenchResult {
     let _ = fs::create_dir_all(scratch_dir);
-    let path = scratch_dir.join("rihlt_flat_shard_bench.bin");
+    let path = scratch_dir.join("qwen4_flat_shard_bench.bin");
     let total_bytes = size_mib * 1024 * 1024;
 
     // Write flat pre-packed binary file once

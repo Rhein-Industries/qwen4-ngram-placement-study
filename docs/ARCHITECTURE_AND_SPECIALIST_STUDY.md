@@ -25,7 +25,7 @@ All 7 arms used Chapter 1A's exact lossless BF16 stack (`fla 0.6.1`, `causal_con
 1. **Asymmetric Gradient-Peak Rank Allocation + `rsLoRA` is strictly Pareto-superior to uniform LoRA:** Shifting rank out of cold early Shared Experts (`L0–L11`, proven harmful in Phase 4A `D3`) into `r=32` on the Mid-QSA (`L11, 15, 19, 23`) and Late-Shared (`L24–39`) gradient peaks, then applying rank-stabilized `rsLoRA` (`alpha / sqrt(r)` so `r=32` isn't under-scaled relative to `r=8`), delivered **`+2.13` F0.5 GEC** and **`+1.85` F0.5 JSON** with **11% fewer params and 11% faster steps**.
 2. **Even a 14.15M Pure Drop-In PEFT adapter (`C2_AsymDropIn_rsLoRA`, zero `modules_to_save`) beats 50.87M Uniform P1 (`+0.99` F0.5 GEC)** while remaining 100% compatible with dynamic multi-tenant `vLLM`/`SGLang` `--lora-modules`.
 3. **Dedicated Specialists beat Joint Polyglot on BOTH tasks at identical compute:** `C2_Spec_MT` beat Phase 3's 1,200-step `P1` (`62.08` / `60.96`) in **just 400 steps (11.4 min)**!
-4. **Short-CoT distillation improves Fast-Mode (`off`) precision & JSON (`OE 8.9% → 7.2%`, `JSON 0.7256 → 0.7357`)** while making `reasoning_effort="low"` ultra-conservative (`4.4%` OE, lower recall).
+4. **Short-CoT training (short rationales built from the public [`EuroGEC-Real-12L`](https://huggingface.co/datasets/RheinIndustries/EuroGEC-Real-12L) and [`EuroMT-Clean-12L`](https://huggingface.co/datasets/RheinIndustries/EuroMT-Clean-12L) rows) improves Fast-Mode (`off`) precision & JSON (`OE 8.9% → 7.2%`, `JSON 0.7256 → 0.7357`)** while making `reasoning_effort="low"` ultra-conservative (`4.4%` OE, lower recall).
 
 ---
 
