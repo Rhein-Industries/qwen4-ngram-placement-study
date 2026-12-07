@@ -1,0 +1,27 @@
+{
+  "total_shards": 11,
+  "touched_shards": 5,
+  "untouched_shards": 6,
+  "untouched_shard_names": [
+    "model-00001-of-00011.safetensors",
+    "model-00002-of-00011.safetensors",
+    "model-00003-of-00011.safetensors",
+    "model-00004-of-00011.safetensors",
+    "model-00005-of-00011.safetensors",
+    "model-00011-of-00011.safetensors"
+  ],
+  "merged_lora_tensors": 134,
+  "merged_replace_tensors": 62,
+  "mean_rel_delta_norm": 0.058605,
+  "max_rel_delta_norm": 0.170824,
+  "quantized_groups_preserved_byte_exact": 41,
+  "elapsed_s": 32.38,
+  "untouched_hashes": {
+    "model-00001-of-00011.safetensors": "566336d97ebfd9aeb83093cf024d40a73240790201dc6c4010e3aa442f189f63",
+    "model-00002-of-00011.safetensors": "8cb0444328c504137fca8ade50c3b4a9f6220cdd94c4a41e25a0bd77d30d5ab5",
+    "model-00003-of-00011.safetensors": "af172e98b6e71431dcaf0ce3c54c418af3b5771703d15d6bb11c19e52de9d35a",
+    "model-00004-of-00011.safetensors": "082608a9178ef1ef898637e4efcdf538db94a22257f704cc9d359254e13950f3",
+    "model-00005-of-00011.safetensors": "8fbb9547980711d6650a4711561d72df9495c657912726d5c567cf24070a970b",
+    "model-00011-of-00011.safetensors": "7b9c7021126ca84d276d0be9e93030d1b747985c794ed360cd7630d307172623"
+  }
+}

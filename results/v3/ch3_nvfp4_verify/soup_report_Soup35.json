@@ -1,0 +1,12 @@
+{
+  "adapter_a": "EuroGEC_v2_SFT",
+  "adapter_b": "EuroGEC_v2_PGuard",
+  "alpha": 0.35,
+  "weight_a": 0.65,
+  "weight_b": 0.35,
+  "num_tensors": 330,
+  "num_lora_pairs_checked": 124,
+  "mean_effective_delta_cosine": 1.000244,
+  "min_effective_delta_cosine": 1.000017,
+  "mean_effective_delta_rel_err": 0.000554
+}

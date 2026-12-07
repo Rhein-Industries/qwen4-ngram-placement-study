@@ -51,7 +51,7 @@ def _yaml_model_index(name: str, q: dict) -> str:
             value: {round(float(gec.get('recall', 0.0)), 4)}
           - name: Clean Over-Edit Rate
             type: over_edit_rate
-            value: {round(float(gec.get('clean_over_edit_rate', 0.0)), 4)}
+            value: {round(float(gec.get('over_edit_rate', gec.get('clean_over_edit_rate', 0.0))), 4)}
           - name: Explained JSON Corrected F0.5
             type: f05
             value: {round(float(expl.get('corrected_f05', 0.0)), 4)}
@@ -94,8 +94,8 @@ def _metrics_table(q: dict) -> str:
         "| Public Benchmark (100% CC BY-SA 4.0 Test, 1,036 rows) | Score |\n"
         "|---|---:|\n"
         f"| **EuroGEC-Real-12L Edit F0.5** (480 rows, 12 langs) | **`{gec.get('f05', 0.0):.4f}`** (P `{gec.get('precision', 0.0)*100:.1f}%`, R `{gec.get('recall', 0.0)*100:.1f}%`, EM `{gec.get('exact_match', 0.0)*100:.1f}%`) |\n"
-        f"| **EuroGEC-Real-12L Clean Over-Edit Rate** (180 clean rows) | **`{gec.get('clean_over_edit_rate', 0.0)*100:.2f}%`** |\n"
-        f"| **Explained JSON GEC** (120 rows) | **`{expl.get('corrected_f05', 0.0):.4f}`** F0.5 (`{expl.get('valid_json_rate', 0.0)*100:.1f}%` valid JSON, `{expl.get('clean_over_edit_rate', 0.0)*100:.1f}%` OE) |\n"
+        f"| **EuroGEC-Real-12L Clean Over-Edit Rate** (180 clean rows) | **`{gec.get('over_edit_rate', gec.get('clean_over_edit_rate', 0.0))*100:.2f}%`** |\n"
+        f"| **Explained JSON GEC** (120 rows) | **`{expl.get('corrected_f05', 0.0):.4f}`** F0.5 (`{expl.get('valid_json_rate', 0.0)*100:.1f}%` valid JSON, `{expl.get('corrected_over_edit_rate', expl.get('clean_over_edit_rate', 0.0))*100:.2f}%` OE) |\n"
         f"| **EuroMT-Clean-12L 66-Pair chrF++** (396 rows) | **`{mt.get('all_chrfpp', 0.0):.2f}`** (Direct `X↔Y` **`{mt.get('direct_xy_chrfpp', 0.0):.2f}`**, `EN↔X` **`{mt.get('en_x_chrfpp', 0.0):.2f}`**) |\n"
         f"| **General Retention** (40 Code/Fact/Logic/Math Qs) | **`{ret.get('accuracy', 0.0)*100:.1f}%`** |\n"
     )
@@ -125,7 +125,7 @@ def _serving_block(repo_id: str, mtp3_bench: dict, merge_rep: dict, vote_rep: di
         vote_lines = (
             f"- **Zero-Training `n=4` Majority-Edit Voting (`T=0.35`):** "
             f"F0.5 `{g.get('f05', 0):.4f}` -> `{v.get('f05', 0):.4f}` | "
-            f"Clean Over-Edit `{g.get('clean_over_edit_rate', 0)*100:.2f}%` -> **`{v.get('clean_over_edit_rate', 0)*100:.2f}%`**!\n"
+            f"Clean Over-Edit `{g.get('over_edit_rate', g.get('clean_over_edit_rate', 0))*100:.2f}%` -> **`{v.get('over_edit_rate', v.get('clean_over_edit_rate', 0))*100:.2f}%`**!\n"
         )
 
     return f"""## Runtime Compatibility & Production RTX 5090 Serving

@@ -38,8 +38,10 @@ All 7 arms used Chapter 1A's exact lossless BF16 stack (`fla 0.6.1`, `causal_con
 | Base `Qwen4-35B-A3B` | `61.34` | `60.20` | `67.15` | `97.5%` | — | — | — | — | — | — | — | — | — | — | — | — |
 | Phase 3 `P1` (`1,200` st) | `62.08` | `60.96` | `68.40` | `95.0%` | — | — | — | — | — | — | — | — | — | — | — | — |
 | Ch.2 `C2_Spec_MT` (`400` st) | `62.23` | `61.07` | `68.29` | `97.5%` | `69.50` | `68.31` | `66.87` | `65.49` | `63.96` | `65.43` | `62.59` | `61.93` | `57.76` | `56.35` | `54.57` | `54.01` |
-| **`EuroMT-v2` Stage-1 SFT (`2,200` st)** ★ | **`62.96`** | **`61.53`** | **`70.39`!!** | **`97.5%`** | **`70.94`** | `68.00` | `66.67` | **`66.51`** | **`66.42`** | `65.11` | **`64.02`** | **`63.20`** | **`58.21`** | **`57.38`** | **`55.46`** | **`54.17`** |
-| `EuroMT-v2` Stage-2 CPO (`240` st) | *(finalizing — updated upon completion)* | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| **`EuroMT-v2` Stage-1 SFT (`2,200` st)** ★ **WINNER** | **`62.96`** | **`61.53`** | **`70.39`!!** | **`97.5%`** | **`70.94`** | `68.00` | `66.67` | `66.51` | **`66.42`** | **`65.11`** | `64.02` | **`63.20`** | `58.21` | **`57.38`** | **`55.46`** | **`54.17`** |
+| `EuroMT-v2` Stage-2 On-Policy `X↔Y` CPO (`240` st) | `62.61` (`-0.35`) | `61.26` (`-0.27`) | `69.73` (`-0.66`) | `97.5%` | `70.58` | **`68.06`** | `66.66` | **`66.69`** | `65.74` | `64.22` | **`64.03`** | `62.46` | **`58.29`** | `57.02` | `53.90` | `54.14` |
+
+- **Raw Negative Result on Single-Reference On-Policy MT CPO:** Probing 1,400 direct `X↔Y` prompts yielded 1,334 pairs, but 240 CPO steps stalled at a negative margin (`-0.278 → -0.2712`) and dipped `-0.35 chrF++` (`62.96 → 62.61`, biggest drops in `nl -1.56`, `pt -0.89`, `de -0.74`, `uk -0.68`). Because `EuroMT-v2` Stage-1 SFT is already strong, penalizing fluent valid paraphrases against a single lexical reference string introduces paraphrase-penalty noise. **Stage-1 SFT (`adapter_euromt_v2_sft`, `62.96` ALL / `61.53` `X↔Y` / `70.39` `EN↔X` / `97.5%` Ret) is unanimously promoted as flagship `EuroMT-v2`!**
 
 ### Track 3B — `EuroGEC-v2` (`48,000` Tail-Boosted Public Rows: `uk 2.0×`, `de/es/el 1.5×`, Explained JSON, Short-CoT, `4K` Paragraphs)
 
@@ -53,4 +55,34 @@ All 7 arms used Chapter 1A's exact lossless BF16 stack (`fla 0.6.1`, `causal_con
 | **`EuroGEC-v2` Stage-2B Precision-CPO (`70%` OE / `18%` FN / `12%` JSON)** | `0.6897` | **`84.6%` (#1!)** | `39.7%` | **`1.1%` (#1!)** | `60.6%` | `0.6379` (**`98.3%`** / **`0.0%`!**) | `92.5%` | `0.5455` | `0.6250` | `0.5072` | `0.8099` | `0.8108` | **`0.8523`** | **`0.8411`** |
 
 - Tail-language upweighting worked spectacularly: **`uk` jumped `+17.57` F0.5 (`0.3738 → 0.5495`)**, **`de` jumped `+8.51` (`0.6649 → 0.7500 → 0.7609`)**, and **`el` jumped `+5.41` (`0.6028 → 0.6569`)**!
-- Because Stage-1 SFT (`0.7274`, `63.5%` Recall, `8.9%` OE) and Stage-2B Precision-CPO (`84.6%` Precision, `1.1%` OE, `98.3%` JSON validity) share the **exact same `AsymPeak_rsLoRA` initialization**, linear adapter souping (`(1-α)·SFT + α·PGuard`) can interpolate smoothly anywhere along the Precision–Recall–OverEdit curve at `$0` extra training cost!
+- Because Stage-1 SFT (`0.7274`, `63.5%` Recall, `8.9%` OE), Stage-2A Recall-CPO (`65.7%` Recall), and Stage-2B Precision-CPO (`84.6%` Precision, `1.1%` OE, `98.3%` JSON validity) share the **exact same `AsymPeak_rsLoRA` basin**, linear PEFT adapter souping (`scripts/v3/soup_peft_adapters.py`) interpolates smoothly with **`0.055%` relative delta error (`cosine ≈ 1.0000` across all 124 LoRA matrices)** at **`$0.00` extra GPU training cost**!
+
+---
+
+## 3. Breakthrough: Zero-Cost Rewarded Soup (`0.7779` 12L GEC!) & Verified RTX 5090 `v2-NVFP4` Releases
+
+> **Raw verification JSONs:** `results/v3/ch3_nvfp4_verify/` (`bench_v2-EuroGEC-*.json`, `bench_v2-EuroMT-*.json`, `vote_n4_EuroGEC_v2_nvfp4.json`, `soup_report_*.json`, `surgical_merge_*.json`, `winner_selection_eurogec_v2.json`).
+
+Surgically grafting all `EuroGEC-v2` candidates and winning `EuroMT-v2` onto `RadixArk/Qwen4-35B-A3B-NVFP4` preserved **`6/11` shards SHA-256 byte-identical (`41/41` quantized NVFP4/FP8 groups untouched, `0%` quantization error)** in `32s` per model. Evaluating all **1,036 locked public test rows** live on 1× RTX 5090 produced our **single biggest quality breakthrough of the entire campaign**:
+
+### 3A. Zero-Cost Rewarded Soup Frontier (`EuroGEC-v2-NVFP4`, 1,036 Locked Rows)
+
+| Model (`NVFP4`, 1× RTX 5090) | 12L GEC F0.5 | Precision | Recall | Clean OE | Exact Match | JSON F0.5 (Valid% / OE) | 66P MT | Retention |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Base `Qwen4-35B-A3B` | `0.4276` | — | — | `37.2%` | — | — | `61.34` | `97.5%` |
+| Phase 3 Best (`P1-NVFP4 + MTP3`) | `0.7341` | — | — | `5.56%` | `71.5%` | `0.6988` (`99.2%`) | `62.57` | `95.0%` |
+| `EuroGEC-v2` Stage-1 SFT (`NVFP4`) | `0.7445` | `77.9%` | **`63.3%`** | `9.44%` | **`71.9%`** | `0.7260` (`99.2%` / `2.78%`) | `60.98` | `95.0%` |
+| **`EuroGEC-v2` `Soup35` (`0.65·SFT + 0.35·PGuard`)** ★ **FLAGSHIP** | **`0.7779`!!** | `85.5%` | `57.1%` | **`2.22%`!!** | `71.5%` | **`0.7606` (`99.2%` / `0.00%`!)** | `60.67` | **`97.5%`!!** |
+| `EuroGEC-v2` `RewardSoup` (`0.55·RecallCPO + 0.45·PGuard`) | `0.7727` | **`85.8%`** | `55.2%` | **`2.22%`** | `70.4%` | `0.7465` (`99.2%` / `0.00%`) | `60.85` | `92.5%` |
+
+- **Super-Additive Linear Souping (`+3.34` F0.5 over SFT, `+8.82` over PGuard, `+4.38` over P1-NVFP4!):** Both endpoints (`SFT = 0.7445` NVFP4 / `0.7274` BF16; `PGuard = 0.6897` BF16) sit on opposite sides of the precision–recall curve; their `65/35` linear blend (`$0` training cost, `0.055%` delta rel error) jumps to **`0.7779` F0.5**, **`85.54%` Precision**, **`2.22%` Clean OE (`4/180`)**, **`99.17%` Valid JSON with `0.00%` JSON OE**, and **restores General Retention to `97.5%`**!
+- **Per-Language `EuroGEC-v2` (`Soup35`, NVFP4) Breakdown (`0.0%` OE on 8/12 EU languages!):**
+  `fr = 0.9009 (0% OE)`, `el = 0.8602 (7%)`, `pl = 0.8252 (0%)`, `cs = 0.8239 (7%)`, `it = 0.8235 (0%)`, `es = 0.8036 (0%)`, `nl = 0.7639 (0%)`, `pt = 0.7386 (0%)`, `de = 0.7317 (7%)`, `en = 0.7143 (7%)`, `sv = 0.6383 (0%)`, `uk = 0.5970 (0% — +22.3 vs Ch.2!)`.
+- **Zero-Training `n=4` Majority-Edit Voting on `EuroGEC-v2-NVFP4` (`T=0.35`):** Further trims Clean OE `-1.11 pp` (`3.89% → 2.78%`), lifts Precision (`84.77% → 84.98%`) and Exact Match (`70.21% → 70.42%`) at flat F0.5 (`0.7767 → 0.7762`).
+
+### 3B. Final Verified RTX 5090 `v2-NVFP4` Quality & Lossless `MTP3` Serving Matrix
+
+| Public HF Release (`Apache-2.0`) | 12L GEC F0.5 (OE) | JSON F0.5 (Valid / OE) | 66P MT All (`X↔Y` / `EN↔X`) | Retention | `MTP3` C=1 Speed (p50 / wtd) | VRAM |
+|---|---:|---:|---:|---:|---:|---:|
+| [`Qwen4-35B-A3B-EuroGEC-v2-NVFP4`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroGEC-v2-NVFP4) (`Soup35`) | **`0.7779` (`2.22%`)** | **`0.7606`** (`99.2%` / `0.0%`) | `60.67` (`59.56` / `66.43`) | **`97.5%`** | **`305.2` / `297.4 tok/s`** GEC (`253.5` JSON, `261.7` MT) | `29.69 GiB` |
+| [`Qwen4-35B-A3B-EuroMT-v2-NVFP4`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroMT-v2-NVFP4) (`SFT`) | `0.6993` (`3.33%`) | `0.4938` (`47.5%`) | **`62.77` (`61.46` / `69.61`)** | **`97.5%`** | **`258.2` / `256.5 tok/s`** MT (`298.3` JSON, `294.8` GEC) | `29.67 GiB` |

@@ -343,25 +343,31 @@
       <a href="#phase4a">Depth &amp; Modalities</a>
       <a href="#phase4b">Quant &amp; DFlash2</a>
       <a href="#fast">RTX 5090 Fast</a>
+      <a href="#ch1-speed">Ch.1 Speed</a>
+      <a href="#ch2-arch">Ch.2 Arch</a>
+      <a href="#ch3-v2">Ch.3 v2 &amp; Soup</a>
       <a href="#playbook">Playbook</a>
       <button class="theme-btn" id="themeBtn" type="button">Dark / Light</button>
     </nav>
   </header>
 
   <section class="hero">
-    <div class="eyebrow">Empirical Study · Phases 1–4 + RTX 5090 Fast Study · 6 Dec 2026</div>
-    <h1>Where Does <code>Qwen4-35B-A3B</code> Actually React — and How Does the 20.5B N-gram PLE Behave?</h1>
+    <div class="eyebrow">Empirical Study · Phases 1–4 + Chapters 1–3 Raw Engineering Report · 7 Dec 2026</div>
+    <h1>Where Does <code>Qwen4-35B-A3B</code> Actually React — and How Far Can Public Fine-Tuning, Rewarded Soups &amp; 1× RTX 5090 Serving Go?</h1>
     <p class="subtitle">
-      A controlled, end-to-end causal study across every major subsystem of <strong>Qwen4-35B-A3B</strong>
+      A complete, unfiltered end-to-end causal study across every subsystem of <strong>Qwen4-35B-A3B</strong>
       (Layer-1 20.5B hashed N-gram PLE, 4-stream Hyper-Connections, 10 Full QSA Attention layers, 30 Linear Gated DeltaNet layers,
-      and 40 always-on Shared Experts + Router) — progressing from matched <code>A0–A7</code> ablations to full-scale public releases (<code>P0–P2</code>),
-      6-modality &amp; depth-surgical proofs (<code>D1–D3</code>), <code>FP8</code>/<code>DFlash2</code> quantization survival, and a Perence-inspired single-<code>RTX 5090</code> Rust + <code>sm_120a</code> fast-serving study.
+      and 40 always-on Shared Experts + Router) — progressing from matched <code>A0–A7</code> &amp; depth-surgical <code>D1–D3</code> proofs
+      through <strong>Chapter 1</strong> lossless BF16 training (<code>3.02×</code>) &amp; RTX 5090 serving/parity catches,
+      <strong>Chapter 2</strong> 7-arm <code>AsymPeak_rsLoRA</code> architecture ablations, and <strong>Chapter 3</strong> full-scale
+      <code>EuroMT-v2</code> (<code>62.96</code> BF16 / <code>62.77</code> NVFP4 chrF++) &amp; <code>$0</code> Rewarded-Soup <code>EuroGEC-v2</code>
+      (<strong><code>0.7779</code> 12L F0.5, <code>2.22%</code> OE, <code>99.2%</code> JSON, <code>97.5%</code> retention</strong>).
     </p>
     <div class="meta-strip">
-      <span><strong>Training &amp; Serving:</strong> Pure <code>BF16</code> training + Zero-Error Surgical <code>NVFP4</code> (<code>41/41</code> quantized groups preserved)</span>
-      <span><strong>Hardware:</strong> <code>96 GB RTX PRO 6000</code> (Phases 1–4) + <code>32 GB RTX 5090 sm_120a</code> (Fast Study)</span>
-      <span><strong>Public Releases:</strong> <code>P0</code> (<code>7.4 MB</code>) · <code>P2</code> (<code>41.2 MB</code>) · <code>P1</code> (<code>97.0 MB</code>) · <code>EuroGEC-12L</code> · <code>EuroMT-66P</code></span>
-      <span><strong>Locked Test Suite:</strong> <code>480</code> 12L GEC + <code>120</code> JSON GEC + <code>396</code> 66-Pair MT + <code>360</code> Style/Code + <code>40</code> Retention</span>
+      <span><strong>Training &amp; Serving:</strong> <code>3.02×</code> Lossless BF16 + Zero-Error Surgical <code>NVFP4</code> (<code>305–309 tok/s</code> MTP3) + <code>llama.cpp</code> GGUF LoRAs</span>
+      <span><strong>Hardware &amp; Cost:</strong> <code>96 GB RTX PRO 6000</code> + <code>32 GB RTX 5090 sm_120a</code> · Entire Ch.1–3 Campaign: <code>$36.42</code></span>
+      <span><strong>15 Public HF Models:</strong> <code>EuroGEC-v2</code> · <code>EuroMT-v2</code> · <code>AsymPeak-rsLoRA</code> · <code>P0/P1/P2</code> (PEFT + NVFP4 + 4 GGUFs)</span>
+      <span><strong>100% Public Suite:</strong> <code>480</code> 12L GEC + <code>120</code> JSON GEC + <code>396</code> 66-Pair MT + <code>40</code> Retention (<code>CC BY-SA 4.0</code>)</span>
     </div>
   </section>
 
@@ -976,7 +982,332 @@
     </div>
   </section>
 
-  <!-- SECTION 10: INTERACTIVE FINE-TUNING & FAST-SERVING PLAYBOOK -->
+  <!-- SECTION 10: CHAPTER 1 — LOSSLESS BF16 TRAINING SPEEDUPS & RTX 5090 SERVING / PARITY / PATCHES -->
+  <section id="ch1-speed">
+    <div class="sec-head">
+      <div>
+        <h2>Chapter 1: Lossless BF16 Training Speedups (<code>3.02×</code>) &amp; RTX 5090 Serving, Parity &amp; Upstream Patches</h2>
+        <p class="sec-lead">Before scaling architecture or data, we engineered zero-loss speedups across both <strong>BF16 training</strong> (Chapter 1A, <code>96 GB RTX PRO 6000</code>) and <strong>NVFP4 serving</strong> (Chapter 1B, <code>32 GB RTX 5090</code>) — documenting every win, every silent parity failure, every OOM killer trap, and our exact upstream fixes for SGLang and <code>llama.cpp</code>.</p>
+      </div>
+    </div>
+
+    <div class="kpi-grid" style="margin-top:0;margin-bottom:20px">
+      <div class="kpi emerald">
+        <div class="kpi-label">Ch.1A · Lossless BF16 Training</div>
+        <div class="kpi-val">2.44× – 3.02×</div>
+        <div class="kpi-desc"><code>4.90 s/step → 1.62–2.22 s/step</code> on 1× 96 GB RTX PRO 6000 via valid-token chunked CE (<code>-9.46 GB</code> VRAM), task-stratified bucketing, <code>skip_01</code> GC &amp; fused AdamW.</div>
+      </div>
+      <div class="kpi crimson">
+        <div class="kpi-label">DeltaNet Sequence-Packing Bleed</div>
+        <div class="kpi-val">cos = 0.5662</div>
+        <div class="kpi-desc">Naïve <code>packing=True</code> leaks recurrent state across packed examples (<code>max_diff = 29.59</code>) because 30/40 Qwen4 layers are Gated DeltaNet. Never pack without <code>cu_seqlens</code> resets!</div>
+      </div>
+      <div class="kpi cobalt">
+        <div class="kpi-label">Ch.1B · Lossless Production Serving</div>
+        <div class="kpi-val">303.9–309.0 tok/s</div>
+        <div class="kpi-desc">Native <code>MTP3 NEXTN</code> + <code>BF16 KV</code> + <code>BF16 Mamba SSM</code> on 1× RTX 5090: <code>P1-NVFP4 + MTP3</code> achieves <strong><code>0.7341</code> 12L GEC</strong> (<code>5.56%</code> OE) &amp; <strong><code>62.57</code> MT</strong> (100% lossless!).</div>
+      </div>
+      <div class="kpi amber">
+        <div class="kpi-label">Parity Gate Catch · PLE+NGRAM</div>
+        <div class="kpi-val">466 tok/s · 58.3%</div>
+        <div class="kpi-desc">Bypassing SGLang's guard hits <strong><code>466.3 tok/s</code> p50</strong> (<code>3.03×</code>!), <strong>but greedy parity is only <code>28/48</code> (<code>58.3%</code>)</strong> due to missing PLE ring-history rollback on rejected drafts.</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="chart-title">
+          <span>10A. Chapter 1A: Lossless BF16 Training Speedup Ladder (<code>1× RTX PRO 6000 96 GB</code>, <code>eff_bs=32</code>)</span>
+          <span class="badge b-pos">Exact Loss Match · -9.46 GB VRAM</span>
+        </div>
+        <p class="chart-sub">Every optimization below was verified against the baseline on identical batches (loss diff <code>&lt; 1e-4</code>; all <code>30L</code> DeltaNet kernels active via <code>fla 0.6.1</code> + <code>causal-conv1d 1.7.0</code>). Raw data: <code>results/v3/ch1a_train_speed/</code>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Optimization Stage</th>
+                <th>Config</th>
+                <th>Peak VRAM</th>
+                <th>Sec / Step ↓</th>
+                <th>Speedup ↑</th>
+                <th>Verdict</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Baseline (Phase 3 P1)</td><td><code>mbs=4×ga=8</code>, full logits, random order</td><td><code>76.34 GB</code></td><td><code>4.90 s</code></td><td><code>1.00×</code></td><td><span class="badge b-muted">Ref</span></td></tr>
+              <tr><td>+ Valid-Token Chunked CE</td><td>Project only <code>labels != -100</code> (<code>25%</code> toks!)</td><td><code>66.88 GB</code></td><td><code>4.39 s</code></td><td><code>1.12×</code></td><td><span class="badge b-pos">-9.46 GB</span></td></tr>
+              <tr><td>+ Bigger Micro-Batch</td><td><code>mbs=16×ga=2</code> + <code>skip_01</code> GC + fused AdamW</td><td><code>74.82 GB</code></td><td><code>3.17 s</code></td><td><code>1.55×</code></td><td><span class="badge b-pos">Exact</span></td></tr>
+              <tr><td>+ Task-Stratified Bucketing</td><td>Length-sorted buckets (<code>pad 31% → 4%</code>), 0 bleed</td><td><code>74.80 GB</code></td><td class="best-cell"><code>2.00–2.22 s</code></td><td class="best-cell"><code>2.21–2.45×</code></td><td><span class="badge b-pos">Shipped</span></td></tr>
+              <tr><td>+ Specialist Short Mix (MT)</td><td><code>C2_Spec_MT</code> bucketed <code>mbs=16×ga=2</code></td><td><code>74.01 GB</code></td><td class="best-cell"><code>1.62–1.71 s</code></td><td class="best-cell"><code>2.87–3.02×</code></td><td><span class="badge b-pos">Peak</span></td></tr>
+              <tr><td>Naïve <code>packing=True</code></td><td>Concatenated seqs without DeltaNet resets</td><td>—</td><td>—</td><td>—</td><td><span class="badge b-neg">REJECTED (cos 0.566)</span></td></tr>
+              <tr><td><code>mbs=32×ga=1</code> / No-GC</td><td>Single-step full batch or disabling GC</td><td><code>&gt;96 GB</code></td><td>OOM</td><td>—</td><td><span class="badge b-neg">OOM Wall</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout crimson">
+          <strong>Raw Training Traps Caught:</strong> (1) <strong>DeltaNet Packing Bleed:</strong> Packing 2 sequences into one row without explicit recurrent state resets degrades hidden-state cosine to <strong><code>0.5662</code></strong> (<code>max_diff = 29.59</code>) — proving why task-stratified length bucketing is the right DeltaNet-safe speedup. (2) <strong><code>torch.compile</code> on 35B MoE + CPU PLE:</strong> Graph breaks at the CPU PLE hook negate compile gains on dynamic lengths; fused kernels + chunked valid-token CE + bucketing give <code>2.44×–3.02×</code> with zero compile delay.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="chart-title">
+          <span>10B. Chapter 1B: RTX 5090 Serving, Parity Gate, <code>FP8 KV</code> &amp; <code>n=4</code> Voting Matrix</span>
+          <span class="badge b-warn">Raw Wins + Rejected Traps</span>
+        </div>
+        <p class="chart-sub">Tested live on <code>1× RTX 5090 (32 GiB)</code> with host-pinned FP8 PLE. Every candidate faced a hard <strong>48-prompt Greedy Parity Gate</strong> and full 1,036-row public test verification.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ch.1B Arm</th>
+                <th>GEC p50 / MT tok/s</th>
+                <th>C=16 Agg</th>
+                <th>Quality / Parity</th>
+                <th>Verdict</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong><code>P1-NVFP4 + MTP3</code></strong> (BF16 KV/SSM)</td><td class="best-cell"><code>303.9 / 254.4</code></td><td><code>266/u</code></td><td class="best-cell"><strong><code>0.7341</code> GEC (`5.56%` OE), `62.57` MT</strong></td><td><span class="badge b-pos">★ Lossless Winner</span></td></tr>
+              <tr><td><code>P2-NVFP4 + MTP3 + FP8 KV</code></td><td><code>291.0 / 243.1</code></td><td><code>29.94 GiB</code></td><td class="warn-cell"><code>0.7111</code> GEC (<strong><code>-1.09</code> F0.5!</strong>), <code>97.5%</code> Ret</td><td><span class="badge b-neg">Reject FP8 KV</span></td></tr>
+              <tr><td><code>P2-NVFP4 + Patched NGRAM+PLE</code></td><td><code>466.3 / 375.1</code></td><td><code>667.3</code></td><td class="warn-cell"><strong>Parity <code>28/48 = 58.3%</code> (FAIL!)</strong></td><td><span class="badge b-neg">PLE Ring Desync</span></td></tr>
+              <tr><td><code>P0-NVFP4 + Patched NGRAM+PLE</code></td><td><code>347.5 / 264.8</code></td><td><code>612.6 (C8)</code></td><td>Same ring-history desync risk</td><td><span class="badge b-warn">Needs Rollback</span></td></tr>
+              <tr><td><code>P1-NVFP4 + n=4 Vote (T=0.35)</code></td><td><code>480</code> rows</td><td><code>C=12</code></td><td class="best-cell">OE <strong><code>6.67% → 5.00% (-1.67pp)</code></strong>, F0.5 <code>+0.0022</code></td><td><span class="badge b-pos">Win-Win Vote</span></td></tr>
+              <tr><td><code>P2-NVFP4 + n=4 Vote (T=0.35)</code></td><td><code>480</code> rows</td><td><code>C=12</code></td><td>OE <code>7.78% → 6.67% (-1.11pp)</code>, EM <code>+0.21pp</code></td><td><span class="badge b-info">Lower OE</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout amber">
+          <strong>Three Deep Systems Post-Mortems (Full Logs in Repo):</strong>
+          (1) <strong>FlashInfer SM120 JIT + 40 GB Pinned PLE OOM (`SIGKILL -9`):</strong> On <code>&le;128 GB</code> RAM hosts with <code>&ge;24</code> cores, <code>NPROC=32</code> parallel CUTLASS <code>cc1plus</code> builds (~80 GB) + 40 GB pinned PLE triggers the Linux OOM killer mid-autotune — <strong>always set <code>export MAX_JOBS=4..12</code></strong> and <code>--context-length 8192 --chunked-prefill-size 2048</code>!
+          (2) <strong>4-Layer Upstream SGLang <code>DFlash2</code> Bug Trace (<code>patches/sglang_qwen4_speed.patch</code>):</strong> (i) QSA caps draft tokens <code>&le;4</code> (<code>block_size=8</code> throws); (ii) dead-code return at <code>qwen4_exp.py:2450</code>; (iii) missing <code>layers_to_capture</code> + dropped <code>captured_last_layer_outputs</code> at line 1937; (iv) Qwen4's 4-stream <code>mHC</code> widens pre-mixed activations to <code>[N, 8192]</code> vs DFlash2's expected <code>[N, 10240]</code> (<code>5×2048</code>) at <code>dflash.py:1378</code>.
+          (3) <strong><code>llama.cpp</code> Issue <code>#33843</code> Solved (`convert_qwen4_lora_to_gguf.py`):</strong> All live <code>Qwen4-35B-A3B</code> GGUFs (Unsloth, ggml-org, bartowski) fuse <code>attn_qkv_gate</code> (<code>2048×12288</code>) and <code>ssm_beta_alpha</code> (<code>2048×64</code>), which upstream <code>convert_lora_to_gguf.py</code> breaks — our standalone block-diagonal + V-head reorder + <code>rsLoRA</code> converter exports all 4 pure-LoRA adapters with <strong><code>cosine 0.999999–1.000000</code></strong>!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 11: CHAPTER 2 — 7-ARM CONTROLLED ARCHITECTURE STUDY (AsymPeak_rsLoRA WINNER) -->
+  <section id="ch2-arch">
+    <div class="sec-head">
+      <div>
+        <h2>Chapter 2: 7-Arm Controlled Architecture Study (<code>AsymPeak_rsLoRA</code> Winner)</h2>
+        <p class="sec-lead">Turning our Phase 1–4 gradient heatmaps and causal depth proofs (<code>D1–D3</code>) into concrete architecture upgrades under identical compute (<code>400</code> steps = <code>12,800</code> public rows, <code>1× RTX PRO 6000</code>, evaluated on all <code>1,036</code> locked public test rows).</p>
+      </div>
+      <div class="tabs" id="ch2Tabs">
+        <button class="tab active" data-c2="gec" type="button">12L GEC F0.5 ↑</button>
+        <button class="tab" data-c2="json" type="button">Explained JSON F0.5 ↑</button>
+        <button class="tab" data-c2="mt" type="button">66P MT All ↑</button>
+        <button class="tab" data-c2="xy" type="button">Direct X↔Y MT ↑</button>
+        <button class="tab" data-c2="oe" type="button">12L Over-Edit ↓</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="chart-title">
+        <span id="ch2Title">11A. Chapter 2 Matched 7-Arm Architecture Comparison — 12-Language GEC F0.5 (400 Steps)</span>
+        <span class="badge b-pos" id="ch2Badge">AsymPeak_rsLoRA +2.13 F0.5 with -11% Params &amp; +11% Speed</span>
+      </div>
+      <p class="chart-sub" id="ch2Sub">Moving rank out of cold early Shared Experts (<code>L0–L11</code> frozen) into <code>r=32</code> on Mid-QSA (<code>L11,15,19,23</code>) &amp; Late-Shared (<code>L24–39</code>) peaks, then enabling Rank-Stabilized <code>rsLoRA</code> (<code>α / √r</code>), beats uniform <code>P1</code> across every task.</p>
+      <div id="ch2ArchChart"></div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="chart-title">
+        <span>11B. Complete 7-Arm Chapter 2 Scorecard (1,036 Locked Public Test Rows · 100% Public Data)</span>
+        <span class="badge b-info">Both Winners Published Live on Hugging Face</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Chapter 2 Arm</th>
+              <th>Architecture Recipe</th>
+              <th>Params</th>
+              <th>s/step</th>
+              <th>12L GEC ↑</th>
+              <th>P / R</th>
+              <th>12L OE ↓</th>
+              <th>JSON F0.5 (Valid)</th>
+              <th>66P MT ↑</th>
+              <th>X↔Y ↑</th>
+              <th>Ret ↑</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>C2_P1_Uniform</code> (Control)</td><td>Uniform <code>r=16</code> QSA+Shared, Router <code>L0–39</code>, L1 PLE</td><td><code>50.87M</code></td><td><code>3.17s</code></td><td><code>0.7021</code></td><td><code>73.5 / 59.5</code></td><td><code>8.9%</code></td><td><code>0.7256</code> (<code>95.0%</code>)</td><td><code>61.94</code></td><td><code>60.75</code></td><td><code>97.5%</code></td></tr>
+            <tr><td><code>C2_AsymPeak</code></td><td>Mid-QSA <code>r=32</code>, Outer <code>r=8</code>, Late-Sh <code>r=32</code>, Early-Sh frozen</td><td><code>45.43M</code></td><td><code>2.79s</code></td><td><code>0.7170</code></td><td><code>75.2 / 60.3</code></td><td><code>7.8%</code></td><td><code>0.7084</code> (<code>93.3%</code>)</td><td><code>61.56</code></td><td><code>60.43</code></td><td><code>97.5%</code></td></tr>
+            <tr><td><a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-AsymPeak-rsLoRA" target="_blank" rel="noopener"><strong><code>C2_AsymPeak_rsLoRA</code> ★</strong></a></td><td><strong>Exact <code>AsymPeak</code> + Rank-Stabilized <code>rsLoRA</code> (<code>α/√r</code>)</strong></td><td><strong><code>45.43M</code></strong></td><td><code>2.84s</code></td><td class="best-cell"><code>0.7234</code></td><td><code>75.9 / 60.9</code></td><td><code>7.8%</code></td><td class="best-cell"><code>0.7441</code> (<code>95.8%</code>)</td><td><code>61.87</code></td><td><code>60.71</code></td><td class="best-cell"><code>97.5%</code></td></tr>
+            <tr><td><a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-AsymDropIn-rsLoRA" target="_blank" rel="noopener"><strong><code>C2_AsymDropIn_rsLoRA</code></strong></a></td><td><strong>Pure Drop-In PEFT (<code>0</code> <code>modules_to_save</code>) + GGUF LoRA</strong></td><td><strong><code>14.15M</code></strong></td><td><code>2.96s</code></td><td><code>0.7120</code></td><td><code>74.7 / 60.1</code></td><td><code>8.9%</code></td><td><code>0.6948</code> (<code>94.2%</code>)</td><td><code>61.79</code></td><td><code>60.53</code></td><td class="best-cell"><code>97.5%</code></td></tr>
+            <tr><td><code>C2_Spec_GEC</code></td><td>Dedicated GEC Specialist (<code>AsymPeak_rsLoRA</code>)</td><td><code>45.43M</code></td><td><code>2.22s</code></td><td class="best-cell"><code>0.7249</code></td><td><code>76.4 / 60.1</code></td><td><code>7.8%</code></td><td><code>0.6825</code> (<code>95.0%</code>)</td><td><code>61.27</code></td><td><code>60.08</code></td><td class="best-cell"><code>97.5%</code></td></tr>
+            <tr><td><code>C2_Spec_MT</code></td><td>Dedicated MT Specialist (<code>AsymPeak_rsLoRA</code>)</td><td><code>45.43M</code></td><td class="best-cell"><code>1.71s</code></td><td><code>0.6725</code></td><td><code>79.8 / 41.3</code></td><td><code>2.8%</code></td><td class="best-cell"><code>0.7572</code> (<code>100%</code>)</td><td class="best-cell"><code>62.23</code></td><td class="best-cell"><code>61.07</code></td><td class="best-cell"><code>97.5%</code></td></tr>
+            <tr><td><code>C2_DualMode_CoT</code> (<code>off</code>)</td><td>Fast (<code>off</code>) + Short-CoT (<code>low</code>) distilled</td><td><code>45.43M</code></td><td><code>2.00s</code></td><td><code>0.7088</code></td><td><code>74.3 / 59.8</code></td><td class="best-cell"><code>7.2%</code></td><td><code>0.7357</code> (<code>95.8%</code>)</td><td><code>61.67</code></td><td><code>60.34</code></td><td class="best-cell"><code>97.5%</code></td></tr>
+            <tr><td><code>C2_DualMode_CoT</code> (<code>low</code>)</td><td>Same checkpoint with <code>reasoning_effort="low"</code></td><td><code>45.43M</code></td><td>—</td><td><code>0.6557</code></td><td>—</td><td class="best-cell"><code>4.4%</code></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <strong>Three Chapter 2 Takeaways + Tokenizer Bug Caught:</strong>
+        (1) <strong>Why <code>rsLoRA</code> unlocked <code>AsymPeak</code>:</strong> Standard LoRA scales by <code>α/r</code>, penalizing our high-rank <code>r=32</code> peak modules by <code>4×</code> relative to <code>r=8</code>; switching to <code>α/√r</code> immediately added <code>+0.64</code> GEC &amp; <code>+3.57</code> JSON!
+        (2) <strong><code>14.15M</code> Pure Drop-In PEFT beats <code>50.87M</code> Uniform <code>P1</code> (<code>+0.99</code> F0.5)</strong> with zero <code>modules_to_save</code> (native <code>vLLM</code>/<code>SGLang</code> dynamic LoRA + <code>llama.cpp</code> GGUF ready!).
+        (3) <strong><code>Qwen4</code> <code>&lt;/think&gt;</code> Special-Token Trap:</strong> <code>apply_chat_template(..., reasoning_effort="low")</code> already appends <code>&lt;think&gt;</code>, and <code>&lt;/think&gt;</code> is a special control token — you MUST split on <code>&lt;/think&gt;</code> in token-ID space <em>before</em> calling <code>decode(..., skip_special_tokens=True)</code>, or the thought merges into the final answer!
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 12: CHAPTER 3 — FULL-SCALE v2 SPECIALISTS, CPO PARETO DIAL, $0 REWARDED SOUP BREAKTHROUGH & 15-MODEL ZOO -->
+  <section id="ch3-v2">
+    <div class="sec-head">
+      <div>
+        <h2>Chapter 3: <code>EuroMT-v2</code>, <code>EuroGEC-v2</code>, CPO Pareto Dial &amp; <code>$0</code> Rewarded Soup Breakthrough (<code>0.7779</code> F0.5!)</h2>
+        <p class="sec-lead">Scaling our Chapter 2 winner (<code>C2_AsymPeak_rsLoRA</code>) into dedicated European MT and GEC specialists on 100% public data (<code>62,365</code> val/test strings strictly blocked), probing on-policy CPO — where both a <strong>raw negative result on single-reference MT CPO</strong> and a <strong>sharp GEC CPO Precision–Recall Pareto Dial</strong> led directly to our <strong><code>$0</code>-cost linear adapter soup breakthrough</strong> verified live on 1× RTX 5090 NVFP4.</p>
+      </div>
+      <div class="tabs" id="ch3Tabs">
+        <button class="tab active" data-c3="gec12" type="button">EuroGEC-v2 Soup35 (12L F0.5)</button>
+        <button class="tab" data-c3="soup" type="button">CPO &amp; Rewarded Soup Frontier</button>
+        <button class="tab" data-c3="mt12" type="button">EuroMT-v2 (12L Target chrF++)</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid" style="margin-top:0;margin-bottom:20px">
+      <div class="kpi emerald">
+        <div class="kpi-label">Flagship · EuroGEC-v2 Soup35 (NVFP4)</div>
+        <div class="kpi-val">0.7779 · 2.22% OE</div>
+        <div class="kpi-desc"><code>0.65·SFT + 0.35·PGuard</code> (<code>$0</code> extra training!): <strong><code>+4.38</code> F0.5 over P1-NVFP4</strong>, <code>85.5%</code> Precision, <strong><code>0.0%</code> OE on 8/12 EU langs</strong>, <code>99.2%</code> valid JSON (<code>0%</code> OE), <code>97.5%</code> retention!</div>
+      </div>
+      <div class="kpi cobalt">
+        <div class="kpi-label">Flagship · EuroMT-v2 (SFT Winner)</div>
+        <div class="kpi-val">62.96 BF16 · 62.77 FP4</div>
+        <div class="kpi-desc">All-time 66-pair MT record: <code>61.53</code> direct <code>X↔Y</code>, <code>70.39</code> <code>EN↔X</code>, <strong><code>97.5%</code> retention</strong> (<code>100%</code> Fact/Logic/Math), <code>94.0s</code> 1,036-row NVFP4 eval!</div>
+      </div>
+      <div class="kpi amber">
+        <div class="kpi-label">RTX 5090 Lossless MTP3 Serving</div>
+        <div class="kpi-val">305.2 / 258.2 tok/s</div>
+        <div class="kpi-desc"><code>EuroGEC-v2-NVFP4</code> hits <code>305.2 tok/s</code> p50 GEC (<code>29.69 GiB</code>); <code>EuroMT-v2-NVFP4</code> hits <code>258.2 tok/s</code> p50 MT (<code>29.67 GiB</code>); <code>6/11</code> shards SHA-256 identical.</div>
+      </div>
+      <div class="kpi emerald">
+        <div class="kpi-label">Open Ecosystem · Apache-2.0</div>
+        <div class="kpi-val">15 HF + 4 GGUFs</div>
+        <div class="kpi-desc">15 compatibility-configured HF repos + 4 verified <code>llama.cpp</code> GGUF LoRAs + 6 raw cloud-agent docs + live HF Space — entire Ch.1–3 compute: <strong><code>$36.42</code></strong>!</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="chart-title">
+        <span id="ch3Title">12A. EuroGEC-v2 Flagship (<code>Soup35</code>, NVFP4) Per-Language F0.5 Across All 12 EU Languages</span>
+        <span class="badge b-pos" id="ch3Badge">0.0% Over-Editing on 8 of 12 Languages · uk +22.3 · el +25.7!</span>
+      </div>
+      <p class="chart-sub" id="ch3Sub">Hover any bar to inspect exact F0.5, Precision, Recall, and Clean Over-Edit Rate. Tail-language upweighting + zero-cost linear souping pushed French to <code>0.9009</code>, Greek to <code>0.8602</code>, Polish to <code>0.8252</code>, and Ukrainian to <code>0.5970</code> (<code>0%</code> OE).</p>
+      <div id="ch3SoupChart"></div>
+    </div>
+
+    <div class="grid-2" style="margin-top:16px">
+      <div class="card">
+        <div class="chart-title">
+          <span>12B. <code>EuroGEC-v2</code> CPO Pareto Dial &amp; Zero-Cost Rewarded Soup Breakthrough</span>
+          <span class="badge b-pos">0.055% Delta Error · +3.34 F0.5 Free!</span>
+        </div>
+        <p class="chart-sub">Stage-2A (<code>88%</code> FN / <code>12%</code> OE) maximized Recall (<code>65.7%</code>) while Stage-2B (<code>70%</code> OE / <code>18%</code> FN / <code>12%</code> JSON) maximized Precision (<code>84.6%</code>, <code>1.1%</code> OE). Linearly blending SFT + PGuard in PEFT space (<code>soup_peft_adapters.py</code>, cosine <code>1.0000</code>) crushed BOTH endpoints!</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>EuroGEC-v2 Variant</th>
+                <th>12L F0.5 ↑</th>
+                <th>P / R</th>
+                <th>OE ↓</th>
+                <th>JSON (Valid / OE)</th>
+                <th>Ret ↑</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Stage-1 SFT (BF16, <code>1,500</code> st)</td><td><code>0.7274</code></td><td><code>75.5 / 63.5</code></td><td><code>8.89%</code></td><td><code>0.7521</code> (<code>91.7% / 2.8%</code>)</td><td><code>95.0%</code></td></tr>
+              <tr><td>Stage-2A Recall-CPO (BF16)</td><td><code>0.7287</code></td><td><code>74.9 / 65.7</code></td><td class="warn-cell"><code>11.67%</code></td><td><code>0.7333</code> (<code>92.5% / 2.8%</code>)</td><td><code>95.0%</code></td></tr>
+              <tr><td>Stage-2B Precision-CPO (BF16)</td><td><code>0.6897</code></td><td><code>84.6 / 39.7</code></td><td class="best-cell"><code>1.11%</code></td><td><code>0.6379</code> (<code>98.3% / 0.0%</code>)</td><td><code>92.5%</code></td></tr>
+              <tr><td>Stage-1 SFT (NVFP4, 5090)</td><td><code>0.7445</code></td><td><code>77.9 / 63.3</code></td><td><code>9.44%</code></td><td><code>0.7260</code> (<code>99.2% / 2.8%</code>)</td><td><code>95.0%</code></td></tr>
+              <tr><td><a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroGEC-v2-NVFP4" target="_blank" rel="noopener"><strong><code>Soup35</code> (<code>0.65·SFT+0.35·PG</code>) ★</strong></a></td><td class="best-cell"><strong><code>0.7779</code></strong></td><td class="best-cell"><strong><code>85.5 / 57.1</code></strong></td><td class="best-cell"><strong><code>2.22%</code></strong></td><td class="best-cell"><strong><code>0.7606</code> (<code>99.2% / 0.0%</code>)</strong></td><td class="best-cell"><strong><code>97.5%</code></strong></td></tr>
+              <tr><td><code>RewardSoup</code> (<code>0.55·Rec+0.45·PG</code>)</td><td><code>0.7727</code></td><td><code>85.8 / 55.2</code></td><td class="best-cell"><code>2.22%</code></td><td><code>0.7465</code> (<code>99.2% / 0.0%</code>)</td><td><code>92.5%</code></td></tr>
+              <tr><td><code>Soup35</code> + <code>n=4</code> Vote (<code>T=0.35</code>)</td><td><code>0.7762</code></td><td><code>85.0 / 57.6</code></td><td><code>2.78%</code></td><td><code>-1.11 pp</code> OE vs greedy</td><td><code>97.5%</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="chart-title">
+          <span>12C. <code>EuroMT-v2</code> Specialist &amp; Raw Single-Reference MT CPO Negative Result</span>
+          <span class="badge b-warn">Always Checkpoint Stage-1 SFT!</span>
+        </div>
+        <p class="chart-sub">Trained on <code>106,000</code> top-QE 132-dir + <code>6K</code> doc + <code>4K</code> glossary rows (<code>2,200</code> steps @ <code>2.60 s/st</code>). Stage-1 SFT set our all-time MT record, while Stage-2 single-reference on-policy CPO dipped <code>-0.35 chrF++</code>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>EuroMT-v2 Checkpoint</th>
+                <th>66P All ↑</th>
+                <th>Direct X↔Y ↑</th>
+                <th>EN↔X ↑</th>
+                <th>12L GEC (OE)</th>
+                <th>Ret ↑</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Base <code>Qwen4-35B-A3B</code></td><td><code>61.34</code></td><td><code>60.20</code></td><td><code>67.15</code></td><td><code>0.4276</code> (<code>37.2%</code>)</td><td><code>97.5%</code></td></tr>
+              <tr><td>Phase 3 <code>P1</code> (BF16 / NVFP4)</td><td><code>62.50 / 62.57</code></td><td><code>61.22 / 61.36</code></td><td><code>69.21 / 68.89</code></td><td><code>0.7341</code> (<code>5.6%</code>)</td><td><code>95.0%</code></td></tr>
+              <tr><td>Ch.2 <code>C2_Spec_MT</code> (<code>400</code> st)</td><td><code>62.23</code></td><td><code>61.07</code></td><td><code>68.29</code></td><td><code>0.6725</code> (<code>2.8%</code>)</td><td><code>97.5%</code></td></tr>
+              <tr><td><a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroMT-v2" target="_blank" rel="noopener"><strong><code>EuroMT-v2</code> SFT (BF16) ★</strong></a></td><td class="best-cell"><strong><code>62.96</code></strong></td><td class="best-cell"><strong><code>61.53</code></strong></td><td class="best-cell"><strong><code>70.39</code></strong></td><td><code>0.6610</code> (<code>4.4%</code>)</td><td class="best-cell"><strong><code>97.5%</code></strong></td></tr>
+              <tr><td><a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroMT-v2-NVFP4" target="_blank" rel="noopener"><strong><code>EuroMT-v2-NVFP4</code> (5090) ★</strong></a></td><td class="best-cell"><strong><code>62.77</code></strong></td><td class="best-cell"><strong><code>61.46</code></strong></td><td class="best-cell"><strong><code>69.61</code></strong></td><td><code>0.6993</code> (<code>3.3%</code>)</td><td class="best-cell"><strong><code>97.5%</code></strong></td></tr>
+              <tr><td>Stage-2 On-Policy CPO (<code>240</code> st)</td><td class="warn-cell"><code>62.61 (-0.35)</code></td><td class="warn-cell"><code>61.26 (-0.27)</code></td><td class="warn-cell"><code>69.73 (-0.66)</code></td><td><code>0.6397</code> (<code>5.0%</code>)</td><td><code>97.5%</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout crimson">
+          <strong>Why Single-Reference On-Policy MT CPO Failed (Trap 11):</strong> Probing <code>1,400</code> direct <code>X↔Y</code> prompts mined <code>1,334</code> pairs, yet CPO margin stayed stuck negative (<code>-0.278 → -0.271</code>, loss <code>1.257 → 1.243</code>) and dropped <code>-0.35 chrF++</code> (worst: <code>nl -1.56</code>, <code>pt -0.89</code>, <code>de -0.74</code>). Unlike discrete GEC edits, a strong MT SFT model generates fluent valid paraphrases that get falsely penalized against a single surface reference — MT preference tuning requires a neural QE / reference-free COMET judge!
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="chart-title">
+        <span>12D. Complete Public Hugging Face Model Zoo (15 Live Apache-2.0 Models + 4 Verified <code>llama.cpp</code> GGUF LoRAs) &amp; Cloud-Agent Docs</span>
+        <span class="badge b-pos">100% Public CC BY-SA 4.0 Data · Full HF YAML Metadata</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hugging Face Release</th>
+              <th>Format &amp; Runtimes</th>
+              <th>Size</th>
+              <th>Headline Public Test Metrics (1,036 Rows)</th>
+              <th>Recommended Use</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroGEC-v2" target="_blank" rel="noopener"><strong><code>EuroGEC-v2</code></strong></a> · <a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroGEC-v2-NVFP4" target="_blank" rel="noopener"><strong><code>-NVFP4</code></strong></a></td><td><code>AsymPeak_rsLoRA</code> Soup35 · PEFT + SGLang 5090</td><td><code>86.7 MB</code> / <code>NVFP4</code></td><td class="best-cell"><strong><code>0.7779</code> 12L GEC (`2.22%` OE), `0.7606` JSON (`99.2%`), `97.5%` Ret, `305.2 tok/s` MTP3</strong></td><td>#1 European Grammar &amp; JSON Specialist</td></tr>
+            <tr><td><a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroMT-v2" target="_blank" rel="noopener"><strong><code>EuroMT-v2</code></strong></a> · <a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroMT-v2-NVFP4" target="_blank" rel="noopener"><strong><code>-NVFP4</code></strong></a></td><td><code>AsymPeak_rsLoRA</code> SFT · PEFT + SGLang 5090</td><td><code>86.7 MB</code> / <code>NVFP4</code></td><td class="best-cell"><strong><code>62.96</code> BF16 / <code>62.77</code> NVFP4 MT (`61.53` XY, `70.39` ENX), `97.5%` Ret, `258.2 tok/s` MTP3</strong></td><td>#1 132-Dir European Translation Specialist</td></tr>
+            <tr><td><a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-AsymPeak-rsLoRA" target="_blank" rel="noopener"><code>AsymPeak-rsLoRA</code></a></td><td>Ch.2 Winner PEFT <code>rsLoRA</code> + Router/PLE</td><td><code>86.7 MB</code></td><td><code>0.7234</code> 12L GEC, <code>0.7441</code> JSON, <code>61.87</code> MT, <code>97.5%</code> Ret (<code>400</code> st)</td><td>Reference Ch.2 Architecture Winner</td></tr>
+            <tr><td><a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-AsymDropIn-rsLoRA" target="_blank" rel="noopener"><code>AsymDropIn-rsLoRA</code></a></td><td>Pure PEFT (<code>0</code> <code>modules_to_save</code>) + <strong>GGUF LoRA</strong></td><td><code>27.0 MB</code> / <code>31.7 MB</code></td><td><code>0.7120</code> 12L GEC (beats 3.6× larger P1!), <code>97.5%</code> Ret, <code>vLLM</code>/<code>llama.cpp</code> ready</td><td>Drop-In Dynamic Multi-Tenant &amp; <code>llama.cpp</code></td></tr>
+            <tr><td><a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-QSA-Shared-PLE" target="_blank" rel="noopener"><code>P1 QSA-Shared-PLE</code></a> · <a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-QSA-Shared-PLE-NVFP4" target="_blank" rel="noopener"><code>-NVFP4</code></a></td><td>PEFT + Co-Adapted PLE · SGLang 5090</td><td><code>97.0 MB</code> / <code>NVFP4</code></td><td><code>0.7341</code> GEC (<code>5.56%</code> OE), <code>62.57</code> MT, <code>303.9 tok/s</code> p50 MTP3</td><td>Single-Model Joint GEC + MT Polyglot</td></tr>
+            <tr><td><a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA" target="_blank" rel="noopener"><code>P2 EuroPolyglot-LoRA</code></a> · <a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA-NVFP4" target="_blank" rel="noopener"><code>-NVFP4</code></a></td><td>Pure PEFT + <strong>GGUF LoRA</strong> + SGLang 5090</td><td><code>41.2 MB</code> / <code>53.2 MB</code></td><td><code>0.7220</code> GEC, <strong><code>0.7757</code> JSON</strong>, <code>62.02</code> MT, <code>97.5%</code> Ret, <code>307.0 tok/s</code></td><td>Drop-In Joint Polyglot (PEFT / GGUF / NVFP4)</td></tr>
+            <tr><td><a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroGEC-QSA" target="_blank" rel="noopener"><code>P0 EuroGEC-QSA</code></a> · <a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroGEC-QSA-NVFP4" target="_blank" rel="noopener"><code>-NVFP4</code></a></td><td>10L Full QSA PEFT + <strong>GGUF LoRA</strong> + 5090</td><td><code>7.4 MB</code> / <code>8.0 MB</code></td><td><code>0.7192</code> GEC (<code>5.56%</code> OE), <code>0.7429</code> JSON, <code>97.5%</code> Ret, <strong><code>309.0 tok/s</code></strong></td><td>Ultra-Compact Surgical GEC</td></tr>
+            <tr><td><a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-MidQSA-D1" target="_blank" rel="noopener"><code>D1 MidQSA</code></a> · <a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-DepthSurgical-D2" target="_blank" rel="noopener"><code>D2 DepthSurgical</code></a></td><td>4L Mid-QSA (+ <strong>GGUF</strong>) · Mid-QSA+Late-Sh</td><td><code>3.0 MB</code> / <code>17.8 MB</code></td><td><code>0.0044%</code> of 35B (`D1`: `6.0%` OE, `73.37` ENX); `D2` beats `A3/A4/A6`</td><td>Causal Depth-Surgical Ablation Artifacts</td></tr>
+            <tr><td><a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-DFlash2-EuroPolyglot" target="_blank" rel="noopener"><code>DFlash2-EuroPolyglot</code></a></td><td>Co-Adapted 5L Speculative Drafter</td><td><code>790 MB</code></td><td><strong><code>5.22×</code> Selector Recall@16</strong> (<code>6.25% → 32.62%</code>), <code>-26.7%</code> bridge MSE</td><td>Speculative Co-Design (pending SGLang <code>mHC</code>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout emerald">
+        <strong>Complete Raw Cloud-Agent Knowledge Base (GitHub <code>Apache-2.0</code>):</strong>
+        <a class="hf-link" href="https://github.com/Rhein-Industries/qwen4-ngram-placement-study/blob/main/docs/AGENT_GUIDE.md" target="_blank" rel="noopener">AGENT_GUIDE.md</a> ·
+        <a class="hf-link" href="https://github.com/Rhein-Industries/qwen4-ngram-placement-study/blob/main/docs/RAW_ENGINEERING_LOG.md" target="_blank" rel="noopener">RAW_ENGINEERING_LOG.md (All 12 Traps)</a> ·
+        <a class="hf-link" href="https://github.com/Rhein-Industries/qwen4-ngram-placement-study/blob/main/docs/TRAINING_SPEEDUPS_AND_DELTANET_LAW.md" target="_blank" rel="noopener">TRAINING_SPEEDUPS_AND_DELTANET_LAW.md</a> ·
+        <a class="hf-link" href="https://github.com/Rhein-Industries/qwen4-ngram-placement-study/blob/main/docs/SERVING_AND_SGLANG_PATCHES.md" target="_blank" rel="noopener">SERVING_AND_SGLANG_PATCHES.md</a> ·
+        <a class="hf-link" href="https://github.com/Rhein-Industries/qwen4-ngram-placement-study/blob/main/docs/ARCHITECTURE_AND_SPECIALIST_STUDY.md" target="_blank" rel="noopener">ARCHITECTURE_AND_SPECIALIST_STUDY.md</a> ·
+        <a class="hf-link" href="https://github.com/Rhein-Industries/qwen4-ngram-placement-study/blob/main/docs/HF_COMPATIBILITY_AND_MODEL_INDEX.md" target="_blank" rel="noopener">HF_COMPATIBILITY_AND_MODEL_INDEX.md</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 13: INTERACTIVE FINE-TUNING & FAST-SERVING PLAYBOOK -->
   <section id="playbook">
     <div class="sec-head">
       <div>
@@ -991,8 +1322,8 @@
   </section>
 
   <footer>
-    <span>Rhein Industries · Qwen4 Research Report (Phases 1–4 + Perence-Inspired RTX 5090 Fast Study · <a class="hf-link" href="https://github.com/Rhein-Industries/qwen4-ngram-placement-study" target="_blank" rel="noopener">GitHub Repo</a>)</span>
-    <span>Public Artifacts: <a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroGEC-QSA" target="_blank" rel="noopener">EuroGEC-QSA</a> · <a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA" target="_blank" rel="noopener">EuroPolyglot-LoRA</a> · <a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-QSA-Shared-PLE" target="_blank" rel="noopener">QSA-Shared-PLE</a></span>
+    <span>Rhein Industries · Qwen4 Research Report (Phases 1–4 + Chapters 1–3 Raw Study · <a class="hf-link" href="https://github.com/Rhein-Industries/qwen4-ngram-placement-study" target="_blank" rel="noopener">GitHub Repo &amp; Cloud-Agent Docs</a>)</span>
+    <span>Flagship v2 Releases: <a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroGEC-v2-NVFP4" target="_blank" rel="noopener">EuroGEC-v2-NVFP4 (0.7779!)</a> · <a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroMT-v2-NVFP4" target="_blank" rel="noopener">EuroMT-v2-NVFP4 (62.77!)</a> · <a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA" target="_blank" rel="noopener">EuroPolyglot-LoRA (+GGUF)</a></span>
   </footer>
 </div>
 
@@ -2223,9 +2554,163 @@ renderCudaChart("hc");
 })();
 
 // -------------------------------------------------------------------------
-// SECTION 10: INTERACTIVE DEPLOYMENT PLAYBOOK
+// SECTIONS 11 & 12: CHAPTER 2 ARCH CHART + CHAPTER 3 v2 & REWARDED SOUP CHART
+// -------------------------------------------------------------------------
+const CH2_ARMS = [
+  { name: "C2_P1_Uniform (Control)", params: "50.87M", gec: 0.7021, json: 0.7256, mt: 61.94, xy: 60.75, oe: 8.9, color: "var(--c-slate)" },
+  { name: "C2_AsymPeak", params: "45.43M", gec: 0.7170, json: 0.7084, mt: 61.56, xy: 60.43, oe: 7.8, color: "var(--c-blue-soft)" },
+  { name: "C2_AsymPeak_rsLoRA ★", params: "45.43M", gec: 0.7234, json: 0.7441, mt: 61.87, xy: 60.71, oe: 7.8, color: "var(--c-green)" },
+  { name: "C2_AsymDropIn_rsLoRA", params: "14.15M", gec: 0.7120, json: 0.6948, mt: 61.79, xy: 60.53, oe: 8.9, color: "var(--c-cyan)" },
+  { name: "C2_Spec_GEC", params: "45.43M", gec: 0.7249, json: 0.6825, mt: 61.27, xy: 60.08, oe: 7.8, color: "var(--c-teal)" },
+  { name: "C2_Spec_MT", params: "45.43M", gec: 0.6725, json: 0.7572, mt: 62.23, xy: 61.07, oe: 2.8, color: "var(--c-amber)" },
+  { name: "C2_DualMode_CoT (off)", params: "45.43M", gec: 0.7088, json: 0.7357, mt: 61.67, xy: 60.34, oe: 7.2, color: "var(--c-violet)" }
+];
+
+function renderCh2Chart(metric) {
+  const meta = {
+    gec:  { title: "11A. Chapter 2 Matched 7-Arm Architecture Comparison — 12-Language GEC F0.5 ↑", badge: "AsymPeak_rsLoRA +2.13 vs P1 · Spec_GEC 0.7249", min: 0.64, max: 0.74, fmt: v => v.toFixed(4) },
+    json: { title: "11A. Chapter 2 Matched 7-Arm Architecture Comparison — Explained JSON F0.5 ↑", badge: "AsymPeak_rsLoRA 0.7441 (+1.85) · Spec_MT 0.7572 (100% valid)", min: 0.65, max: 0.78, fmt: v => v.toFixed(4) },
+    mt:   { title: "11A. Chapter 2 Matched 7-Arm Architecture Comparison — 66-Pair EuroMT chrF++ ↑", badge: "C2_Spec_MT 62.23 beats 1,200-step P1 in 400 steps!", min: 60.5, max: 62.6, fmt: v => v.toFixed(2) },
+    xy:   { title: "11A. Chapter 2 Matched 7-Arm Architecture Comparison — Direct Non-English X↔Y chrF++ ↑", badge: "C2_Spec_MT 61.07 Direct X↔Y", min: 59.5, max: 61.5, fmt: v => v.toFixed(2) },
+    oe:   { title: "11A. Chapter 2 Matched 7-Arm Architecture Comparison — Clean Over-Edit Rate ↓ (Lower is Better)", badge: "DualMode_CoT cuts OE 8.9% → 7.2% (4.4% in low-CoT)", min: 0, max: 11, fmt: v => v.toFixed(1) + "%" }
+  }[metric];
+  document.getElementById("ch2Title").textContent = meta.title;
+  document.getElementById("ch2Badge").textContent = meta.badge;
+  const W = 760, rowH = 34, H = CH2_ARMS.length * rowH + 16, ml = 190, mr = 86, cw = W - ml - mr;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%">`;
+  CH2_ARMS.forEach((a, i) => {
+    const y = 8 + i * rowH;
+    const v = a[metric];
+    const frac = Math.max(0.05, Math.min(1, (v - meta.min) / (meta.max - meta.min)));
+    const bw = cw * frac;
+    svg += `<text x="${ml-10}" y="${y+17}" text-anchor="end" font-size="11.5" font-weight="${a.name.includes('★')?700:500}" fill="var(--ink)">${a.name}</text>`;
+    svg += `<rect x="${ml}" y="${y+4}" width="${bw}" height="19" rx="3" fill="${a.color}" opacity=".9"
+      onmousemove="showTip(event,'<strong>${a.name}</strong> (${a.params})<br>12L GEC: <b>${a.gec.toFixed(4)}</b> (OE ${a.oe}%)<br>JSON F0.5: <b>${a.json.toFixed(4)}</b><br>66P MT: <b>${a.mt.toFixed(2)}</b> (X↔Y ${a.xy.toFixed(2)})')" onmouseleave="hideTip()"/>`;
+    svg += `<text x="${ml+bw+8}" y="${y+17}" font-size="11" font-family="var(--mono)" font-weight="700" fill="var(--ink)">${meta.fmt(v)}</text>`;
+  });
+  svg += `</svg>`;
+  document.getElementById("ch2ArchChart").innerHTML = svg;
+}
+document.querySelectorAll("#ch2Tabs .tab").forEach(btn => btn.addEventListener("click", () => {
+  document.querySelectorAll("#ch2Tabs .tab").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderCh2Chart(btn.dataset.c2);
+}));
+renderCh2Chart("gec");
+
+const CH3_DATA = {
+  gec12: [
+    { k: "FR", v: 0.9009, note: "OE 0.0% · #1 EU Lang", color: "var(--c-green)" },
+    { k: "EL", v: 0.8602, note: "OE 6.7% · +25.7 vs Ch.2!", color: "var(--c-green)" },
+    { k: "PL", v: 0.8252, note: "OE 0.0%", color: "var(--c-teal)" },
+    { k: "CS", v: 0.8239, note: "OE 6.7%", color: "var(--c-teal)" },
+    { k: "IT", v: 0.8235, note: "OE 0.0%", color: "var(--c-teal)" },
+    { k: "ES", v: 0.8036, note: "OE 0.0%", color: "var(--c-blue)" },
+    { k: "NL", v: 0.7639, note: "OE 0.0%", color: "var(--c-blue)" },
+    { k: "PT", v: 0.7386, note: "OE 0.0%", color: "var(--c-blue)" },
+    { k: "DE", v: 0.7317, note: "OE 6.7%", color: "var(--c-violet)" },
+    { k: "EN", v: 0.7143, note: "OE 6.7%", color: "var(--c-violet)" },
+    { k: "SV", v: 0.6383, note: "OE 0.0%", color: "var(--c-amber)" },
+    { k: "UK", v: 0.5970, note: "OE 0.0% · +22.3 vs Ch.2!", color: "var(--c-amber)" }
+  ],
+  soup: [
+    { k: "Base Qwen4", v: 0.4276, note: "OE 37.2% · Ret 97.5%", color: "var(--c-grey)" },
+    { k: "PGuard-CPO (BF16)", v: 0.6897, note: "P 84.6% · R 39.7% · OE 1.11% · JSON 98.3%", color: "var(--c-violet)" },
+    { k: "SFT (BF16)", v: 0.7274, note: "P 75.5% · R 63.5% · OE 8.89% · Ret 95.0%", color: "var(--c-blue-soft)" },
+    { k: "Recall-CPO (BF16)", v: 0.7287, note: "P 74.9% · R 65.7% (#1 R) · OE 11.67%", color: "var(--c-amber)" },
+    { k: "P1-NVFP4 + MTP3", v: 0.7341, note: "Previous All-Time Best · OE 5.56% · Ret 95.0%", color: "var(--c-slate)" },
+    { k: "SFT (NVFP4)", v: 0.7445, note: "P 77.9% · R 63.3% · OE 9.44% · Ret 95.0%", color: "var(--c-blue)" },
+    { k: "RewardSoup (NVFP4)", v: 0.7727, note: "0.55·Recall + 0.45·PG · OE 2.22% · Ret 92.5%", color: "var(--c-teal)" },
+    { k: "Soup35 ★ (NVFP4)", v: 0.7779, note: "0.65·SFT + 0.35·PG ($0!) · P 85.5% · OE 2.22% · Ret 97.5%!", color: "var(--c-green)" }
+  ],
+  mt12: [
+    { k: "IT", v: 70.94, note: "Target Italian (11 source langs)", color: "var(--c-green)" },
+    { k: "ES", v: 68.00, note: "Target Spanish", color: "var(--c-green)" },
+    { k: "EN", v: 66.67, note: "Target English", color: "var(--c-teal)" },
+    { k: "FR", v: 66.51, note: "Target French", color: "var(--c-teal)" },
+    { k: "UK", v: 66.42, note: "Target Ukrainian (+2.82 vs Base!)", color: "var(--c-teal)" },
+    { k: "PT", v: 65.11, note: "Target Portuguese", color: "var(--c-blue)" },
+    { k: "SV", v: 64.02, note: "Target Swedish", color: "var(--c-blue)" },
+    { k: "DE", v: 63.20, note: "Target German (+1.41)", color: "var(--c-blue)" },
+    { k: "CS", v: 58.21, note: "Target Czech", color: "var(--c-violet)" },
+    { k: "PL", v: 57.38, note: "Target Polish (+2.78)", color: "var(--c-violet)" },
+    { k: "NL", v: 55.46, note: "Target Dutch", color: "var(--c-amber)" },
+    { k: "EL", v: 54.17, note: "Target Greek", color: "var(--c-amber)" }
+  ]
+};
+
+function renderCh3Chart(mode) {
+  const cfg = {
+    gec12: { title: "12A. EuroGEC-v2 Flagship (Soup35, NVFP4) Per-Language F0.5 Across All 12 EU Languages", badge: "0.7779 Overall · 0.0% OE on 8/12 Languages!", max: 0.96, fmt: v => v.toFixed(4) },
+    soup:  { title: "12A. Super-Additive $0 Linear Adapter Souping Frontier (EuroGEC-v2, 1,036 Locked Rows)", badge: "Soup35 (0.7779) beats SFT (+3.34), PGuard (+8.82) & P1 (+4.38)!", max: 0.84, fmt: v => v.toFixed(4) },
+    mt12:  { title: "12A. EuroMT-v2 Flagship (Stage-1 SFT, 62.96 All / 61.53 X↔Y / 70.39 EN↔X) Target chrF++", badge: "All-Time 66-Pair Record · 97.5% Retention!", max: 75, fmt: v => v.toFixed(2) }
+  }[mode];
+  document.getElementById("ch3Title").textContent = cfg.title;
+  document.getElementById("ch3Badge").textContent = cfg.badge;
+  const rows = CH3_DATA[mode];
+  const W = 760, rowH = 30, H = rows.length * rowH + 16, ml = 160, mr = 160, cw = W - ml - mr;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%">`;
+  rows.forEach((r, i) => {
+    const y = 8 + i * rowH;
+    const bw = Math.max(8, cw * (r.v / cfg.max));
+    svg += `<text x="${ml-10}" y="${y+16}" text-anchor="end" font-size="11.5" font-weight="${r.k.includes('★')?700:600}" fill="var(--ink)">${r.k}</text>`;
+    svg += `<rect x="${ml}" y="${y+4}" width="${bw}" height="17" rx="3" fill="${r.color}" opacity=".9"
+      onmousemove="showTip(event,'<strong>${r.k}</strong><br>Score: <b>${cfg.fmt(r.v)}</b><br>${r.note}')" onmouseleave="hideTip()"/>`;
+    svg += `<text x="${ml+bw+8}" y="${y+16}" font-size="10.5" font-family="var(--mono)" font-weight="700" fill="var(--ink)">${cfg.fmt(r.v)} <tspan font-weight="400" fill="var(--muted)">${r.note}</tspan></text>`;
+  });
+  svg += `</svg>`;
+  document.getElementById("ch3SoupChart").innerHTML = svg;
+}
+document.querySelectorAll("#ch3Tabs .tab").forEach(btn => btn.addEventListener("click", () => {
+  document.querySelectorAll("#ch3Tabs .tab").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderCh3Chart(btn.dataset.c3);
+}));
+renderCh3Chart("gec12");
+
+// -------------------------------------------------------------------------
+// SECTION 13: INTERACTIVE DEPLOYMENT PLAYBOOK
 // -------------------------------------------------------------------------
 const PLAYBOOK = [
+  {
+    id: "v2_specialists",
+    title: "★ Flagship v2 Specialists (NVFP4)",
+    sub: "0.7779 GEC (2.2% OE) · 62.96/62.77 MT",
+    badge: '<span class="badge b-pos">★ Chapter 3 Flagship Winners</span>',
+    heading: "Deploy EuroGEC-v2 (Soup35) & EuroMT-v2 with Lossless MTP3 on 1× RTX 5090",
+    body: "For peak European grammar correction (`0.7779` 12L F0.5, `85.5%` Precision, `2.22%` OE, `0%` OE on 8/12 EU langs, `99.2%` valid JSON, `97.5%` retention, `305.2 tok/s` p50 MTP3) and peak 132-direction European translation (`62.96` BF16 / `62.77` NVFP4, `61.53` direct `X↔Y`, `70.39` `EN↔X`, `97.5%` retention, `258.2 tok/s` MTP3), use our surgically merged `AsymPeak_rsLoRA` v2 specialists.",
+    code: `# Flagship Public HF Releases (Apache-2.0, full HF YAML compatibility):
+#   RheinIndustries/Qwen4-35B-A3B-EuroGEC-v2-NVFP4   (0.7779 F0.5, 2.22% OE, 305.2 tok/s MTP3)
+#   RheinIndustries/Qwen4-35B-A3B-EuroMT-v2-NVFP4    (62.77 NVFP4 / 62.96 BF16, 258.2 tok/s MTP3)
+
+# Production 1x RTX 5090 SGLang Launch (MANDATORY MAX_JOBS=4 on <=128 GB RAM hosts!)
+export MAX_JOBS=4 FLASHINFER_JIT_MAX_JOBS=4
+python -m sglang.launch_server \\
+  --model-path RheinIndustries/Qwen4-35B-A3B-EuroGEC-v2-NVFP4 \\
+  --trust-remote-code --tp-size 1 --context-length 8192 --chunked-prefill-size 2048 \\
+  --ple-offload-embedding --ple-offload-backend pinned \\
+  --linear-attn-prefill-backend flashinfer --linear-attn-decode-backend flashinfer \\
+  --mamba-ssm-dtype bfloat16 --mem-fraction-static 0.91 --max-running-requests 20 \\
+  --speculative-algorithm NEXTN --speculative-num-steps 3 \\
+  --speculative-eagle-topk 1 --speculative-num-draft-tokens 4`
+  },
+  {
+    id: "llamacpp_gguf",
+    title: "Local llama.cpp GGUF LoRA",
+    sub: "Fixes Issue #33843 · 4 Ready GGUFs",
+    badge: '<span class="badge b-info">★ Verified qwen4exp GGUF LoRAs</span>',
+    heading: "Hot-Load Verified Block-Diagonal Fused Qwen4 LoRAs in llama.cpp",
+    body: "All live `Qwen4-35B-A3B` GGUFs (`unsloth`, `ggml-org`, `bartowski`, `lmstudio-community`) fuse DeltaNet into `attn_qkv_gate` and `ssm_beta_alpha`, breaking upstream `convert_lora_to_gguf.py` (Issue `#33843`). Our four pure-LoRA HF repos ship ready-to-run `F16` GGUF LoRAs (cosine `0.999999–1.000000` vs PyTorch) built with `scripts/v3/convert_qwen4_lora_to_gguf.py`.",
+    code: `# 4 Ready-to-Load llama.cpp qwen4exp GGUF LoRAs on Hugging Face:
+#   RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA   -> Qwen4-35B-A3B-EuroPolyglot-LoRA-f16.gguf (53.2 MB)
+#   RheinIndustries/Qwen4-35B-A3B-AsymDropIn-rsLoRA   -> Qwen4-35B-A3B-AsymDropIn-rsLoRA-f16.gguf (31.7 MB)
+#   RheinIndustries/Qwen4-35B-A3B-EuroGEC-QSA         -> Qwen4-35B-A3B-EuroGEC-QSA-f16.gguf (8.0 MB)
+#   RheinIndustries/Qwen4-35B-A3B-MidQSA-D1           -> Qwen4-35B-A3B-MidQSA-D1-f16.gguf (3.2 MB)
+
+llama-server \\
+  -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL \\
+  --lora Qwen4-35B-A3B-EuroPolyglot-LoRA-f16.gguf`
+  },
   {
     id: "compact",
     title: "Ultra-Compact GEC / Code Repair",
@@ -2290,15 +2775,23 @@ python3 -m sglang.launch_server \\
   },
   {
     id: "antipatterns",
-    title: "Never Do These (Proven Failures)",
-    sub: "4 causal anti-patterns to avoid",
+    title: "Never Do These (All 12 Raw Traps)",
+    sub: "Every proven failure across Phases 1–4 & Ch.1–3",
     badge: '<span class="badge b-neg">Avoid in Production</span>',
-    heading: "Four High-Cost Mistakes Proven by Controlled Ablations",
-    body: "Every anti-pattern below was directly measured on the same hardware and splits: (1) Solo Layer-1 PLE (`A1a`) hijacks Stream 2 `2.6×` and hurts MT `-1.10`; (2) Unfreezing raw 20.5B N-grams (`A1b`) drops direct `X↔Y` MT `-2.03` AND loses `93%–95.5%` cosine under FP8 serving; (3) Off-peak early-layer tuning (`D3`) crashes `EN↔X` MT `-5.82` & Math `100% → 70%`; (4) Block-16 FP4 neural drafters run `1.90×` slower than FP8 on cold RTX 5090 L2.",
-    code: `ANTI-PATTERN 1 (A1a): Solo PLE tuning      -> Stream 2 hijack (2.6×), -1.10 MT chrF++
-ANTI-PATTERN 2 (A1b): Unfrozen 20.5B table -> -2.03 X↔Y MT + 95.5% erased in FP8 PLE
-ANTI-PATTERN 3 (D3):  Early-layer tuning   -> -5.82 EN↔X MT + Math retention 100% -> 70%
-ANTI-PATTERN 4 (FP4): Cold-L2 FP4 drafter  -> 961.5 µs vs 506.3 µs FP8 (1.90× slower!)`
+    heading: "Twelve High-Cost Engineering Traps Proven by Controlled Experiments",
+    body: "Every failure below was directly measured on the same hardware and locked splits — documented raw in `docs/RAW_ENGINEERING_LOG.md` so other teams and cloud agents never step on these landmines again.",
+    code: ` 1. Solo PLE tuning (A1a):              Stream-2 hijack (2.6×), -1.10 MT chrF++
+ 2. Unfreezing 20.5B N-grams (A1b):     -2.03 X↔Y MT + 93.1%–95.5% erased in FP8 PLE
+ 3. Early off-peak tuning (D3):         -5.82 EN↔X MT + Math retention 100% -> 70%
+ 4. Cold-L2 FP4 drafter:                961.5 µs vs 506.3 µs FP8 (1.90× slower!)
+ 5. Naïve packing=True on DeltaNet:     Recurrent state bleed (cos=0.5662, max_diff=29.59)
+ 6. Unthrottled FlashInfer SM120 JIT:   32× cc1plus + 40 GB pinned PLE -> SIGKILL -9 (set MAX_JOBS=4!)
+ 7. Unrolled PLE+NGRAM speculation:     466 tok/s BUT only 58.3% greedy parity (PLE ring desync!)
+ 8. FP8 KV cache on Qwen4:              -1.09 GEC F0.5 AND slower (291 vs 307 tok/s)
+ 9. Qwen4 </think> post-decode strip:   Special token vanishes under skip_special_tokens=True!
+10. Blind CPO class ratios on GEC:      88/12 -> 11.7% OE; 70/18 -> 39.7% R (soup 0.65/0.35 -> 0.7779!)
+11. Single-ref on-policy MT CPO:        Negative margin (-0.278), -0.35 chrF++ paraphrase penalty
+12. Upstream llama.cpp LoRA export:     Unmerged attn_qkv/attn_gate breaks live GGUFs (#33843)`
   }
 ];
 
@@ -2315,7 +2808,7 @@ function renderPlaybook(id) {
     <p>${md(item.body)}</p>
     <pre class="recipe">${item.code.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}</pre>`;
 }
-renderPlaybook("compact");
+renderPlaybook("v2_specialists");
 
 // Highlight the section in view in the top navigation
 (() => {

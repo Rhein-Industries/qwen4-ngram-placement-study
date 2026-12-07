@@ -1,0 +1,202 @@
+{
+  "tag": "v2-EuroGEC-rewardsoup-nvfp4-nospec",
+  "model": "EuroGEC_v2_RewardSoup_NVFP4",
+  "notes": "EuroGEC-v2 RewardSoup (0.55*RecallCPO + 0.45*PGuard) surgically merged NVFP4 — Full 1,036-row quality survival",
+  "hardware": {
+    "gpu_name": "NVIDIA GeForce RTX 5090",
+    "vram_used_gib": 29.54,
+    "vram_total_gib": 31.84,
+    "gpu_clock_mhz": 2497.0,
+    "power_w": 82.39,
+    "host_ram_total_gib": 2003.89,
+    "host_ram_used_gib": 248.14
+  },
+  "speed": {},
+  "quality": {
+    "eval_wall_s": 101.0,
+    "gec_12l_test": {
+      "n": 480,
+      "f05": 0.7727,
+      "precision": 0.8583,
+      "recall": 0.5523,
+      "tp": 206,
+      "fp": 34,
+      "fn": 167,
+      "clean_n": 180,
+      "over_edit_rate": 0.0222,
+      "exact_match": 0.7042
+    },
+    "gec_12l_by_lang": {
+      "cs": {
+        "n": 40,
+        "f05": 0.8721,
+        "precision": 0.8824,
+        "recall": 0.8333,
+        "tp": 30,
+        "fp": 4,
+        "fn": 6,
+        "clean_n": 15,
+        "over_edit_rate": 0.0667,
+        "exact_match": 0.875
+      },
+      "de": {
+        "n": 40,
+        "f05": 0.6818,
+        "precision": 0.6857,
+        "recall": 0.6667,
+        "tp": 24,
+        "fp": 11,
+        "fn": 12,
+        "clean_n": 15,
+        "over_edit_rate": 0.0667,
+        "exact_match": 0.75
+      },
+      "el": {
+        "n": 40,
+        "f05": 0.7647,
+        "precision": 0.8667,
+        "recall": 0.52,
+        "tp": 13,
+        "fp": 2,
+        "fn": 12,
+        "clean_n": 15,
+        "over_edit_rate": 0.0667,
+        "exact_match": 0.65
+      },
+      "en": {
+        "n": 40,
+        "f05": 0.6311,
+        "precision": 0.7647,
+        "recall": 0.3714,
+        "tp": 13,
+        "fp": 4,
+        "fn": 22,
+        "clean_n": 15,
+        "over_edit_rate": 0.0667,
+        "exact_match": 0.575
+      },
+      "es": {
+        "n": 40,
+        "f05": 0.8333,
+        "precision": 0.9,
+        "recall": 0.6429,
+        "tp": 18,
+        "fp": 2,
+        "fn": 10,
+        "clean_n": 15,
+        "over_edit_rate": 0.0,
+        "exact_match": 0.825
+      },
+      "fr": {
+        "n": 40,
+        "f05": 0.9346,
+        "precision": 1.0,
+        "recall": 0.7407,
+        "tp": 20,
+        "fp": 0,
+        "fn": 7,
+        "clean_n": 15,
+        "over_edit_rate": 0.0,
+        "exact_match": 0.85
+      },
+      "it": {
+        "n": 40,
+        "f05": 0.8434,
+        "precision": 0.9032,
+        "recall": 0.6667,
+        "tp": 28,
+        "fp": 3,
+        "fn": 14,
+        "clean_n": 15,
+        "over_edit_rate": 0.0,
+        "exact_match": 0.725
+      },
+      "nl": {
+        "n": 40,
+        "f05": 0.7639,
+        "precision": 1.0,
+        "recall": 0.3929,
+        "tp": 11,
+        "fp": 0,
+        "fn": 17,
+        "clean_n": 15,
+        "over_edit_rate": 0.0,
+        "exact_match": 0.625
+      },
+      "pl": {
+        "n": 40,
+        "f05": 0.8081,
+        "precision": 0.9412,
+        "recall": 0.5161,
+        "tp": 16,
+        "fp": 1,
+        "fn": 15,
+        "clean_n": 15,
+        "over_edit_rate": 0.0,
+        "exact_match": 0.675
+      },
+      "pt": {
+        "n": 40,
+        "f05": 0.7738,
+        "precision": 0.9286,
+        "recall": 0.4643,
+        "tp": 13,
+        "fp": 1,
+        "fn": 15,
+        "clean_n": 15,
+        "over_edit_rate": 0.0,
+        "exact_match": 0.7
+      },
+      "sv": {
+        "n": 40,
+        "f05": 0.6383,
+        "precision": 0.75,
+        "recall": 0.4,
+        "tp": 12,
+        "fp": 4,
+        "fn": 18,
+        "clean_n": 15,
+        "over_edit_rate": 0.0,
+        "exact_match": 0.625
+      },
+      "uk": {
+        "n": 40,
+        "f05": 0.597,
+        "precision": 0.8,
+        "recall": 0.2963,
+        "tp": 8,
+        "fp": 2,
+        "fn": 19,
+        "clean_n": 15,
+        "over_edit_rate": 0.0,
+        "exact_match": 0.575
+      }
+    },
+    "gec_explained_test": {
+      "n": 120,
+      "valid_json_rate": 0.9917,
+      "corrected_f05": 0.7465,
+      "corrected_precision": 0.8689,
+      "corrected_recall": 0.4775,
+      "corrected_over_edit_rate": 0.0,
+      "clean_empty_edits_rate": 1.0,
+      "err_explained_rate": 0.6071
+    },
+    "mt_66p_test": {
+      "n": 396,
+      "all_chrfpp": 60.85,
+      "direct_xy_chrfpp": 59.78,
+      "en_x_chrfpp": 66.39
+    },
+    "retention": {
+      "n": 40,
+      "accuracy": 0.925,
+      "by_category": {
+        "code": 0.8,
+        "fact": 1.0,
+        "logic": 1.0,
+        "math": 0.9
+      }
+    }
+  }
+}
