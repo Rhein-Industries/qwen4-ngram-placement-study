@@ -393,7 +393,8 @@
       <a href="#ch1-speed">Ch.1 Speed</a>
       <a href="#ch2-arch">Ch.2 Arch</a>
       <a href="#ch3-v2">Ch.3 v2 &amp; Soup</a>
-      <a href="#playbook">Playbook</a>
+      <a href="#playbook">Tuning Playbook</a>
+      <a href="#playbook-5090">5090 Playbook</a>
       <a href="#reference">Reference</a>
       <button class="theme-btn" id="themeBtn" type="button">Dark / Light</button>
     </nav>
@@ -1359,13 +1360,27 @@
   <section id="playbook">
     <div class="sec-head">
       <div>
-        <h2>Architecture-Aware Fine-Tuning &amp; RTX 5090 Deployment Playbook</h2>
-        <p class="sec-lead">Select your production goal below to get the exact verified subsystem targets, per-group learning rates, surgical NVFP4 merge commands, and speculative decoding recipe backed by this study.</p>
+        <h2>Fine-Tuning &amp; Local Adapter Playbook</h2>
+        <p class="sec-lead">Select your goal below to get the exact verified subsystem targets and per-group learning rates backed by this study, plus the ready-made <code>llama.cpp</code> and <code>mlx-lm</code> adapters.</p>
       </div>
     </div>
     <div class="advisor-box">
       <div class="adv-list" id="advList"></div>
       <div class="adv-out" id="advOut"></div>
+    </div>
+  </section>
+
+  <!-- RTX 5090 DEPLOYMENT PLAYBOOK -->
+  <section id="playbook-5090">
+    <div class="sec-head">
+      <div>
+        <h2>RTX 5090 Deployment Playbook</h2>
+        <p class="sec-lead">Launch recipes for serving the zero-error <code>NVFP4</code> releases on a single 32 GB RTX 5090 with SGLang and lossless <code>MTP3</code> speculation.</p>
+      </div>
+    </div>
+    <div class="advisor-box">
+      <div class="adv-list" id="advList5090"></div>
+      <div class="adv-out" id="advOut5090"></div>
     </div>
   </section>
 
@@ -2905,20 +2920,27 @@ python scripts/v3/convert_qwen4_lora_to_mlx.py ./my_qwen4_peft_adapter --out-dir
   }
 ];
 
-function renderPlaybook(id) {
-  const item = PLAYBOOK.find(p => p.id === id) || PLAYBOOK[0];
-  document.getElementById("advList").innerHTML = PLAYBOOK.map(p => `
+const PLAYBOOK_BOXES = {
+  tune: { list: "advList", out: "advOut", ids: ["compact", "polyglot", "peak_mt", "llamacpp_gguf", "mlx", "antipatterns"] },
+  rtx5090: { list: "advList5090", out: "advOut5090", ids: ["v2_specialists", "fast_5090"] }
+};
+function renderPlaybook(boxKey, id) {
+  const box = PLAYBOOK_BOXES[boxKey];
+  const items = box.ids.map(i => PLAYBOOK.find(p => p.id === i)).filter(Boolean);
+  const item = items.find(p => p.id === id) || items[0];
+  document.getElementById(box.list).innerHTML = items.map(p => `
     <button class="adv-btn ${p.id===item.id?'active':''}" data-pid="${p.id}" type="button">
       ${p.title}<small>${p.sub}</small>
     </button>`).join("");
-  document.querySelectorAll("#advList .adv-btn").forEach(b => b.addEventListener("click", () => renderPlaybook(b.dataset.pid)));
-  document.getElementById("advOut").innerHTML = `
+  document.querySelectorAll("#" + box.list + " .adv-btn").forEach(b => b.addEventListener("click", () => renderPlaybook(boxKey, b.dataset.pid)));
+  document.getElementById(box.out).innerHTML = `
     <div>${item.badge}</div>
     <h3>${md(item.heading)}</h3>
     <p>${md(item.body)}</p>
     <pre class="recipe">${item.code.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}</pre>`;
 }
-renderPlaybook("v2_specialists");
+renderPlaybook("tune");
+renderPlaybook("rtx5090");
 
 // Highlight the section in view in the top navigation
 (() => {
