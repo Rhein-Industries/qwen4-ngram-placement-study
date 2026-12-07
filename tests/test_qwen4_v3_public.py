@@ -403,6 +403,42 @@ class TestQwen4V3Speedups(unittest.TestCase):
             self.assertEqual(ver, 3)
             self.assertEqual(n_t, 10)
 
+    def test_convert_qwen4_lora_to_mlx_transpose_and_rslora_padding(self) -> None:
+        import json, tempfile
+        from safetensors.torch import load_file, save_file
+        from scripts.v3.convert_qwen4_lora_to_mlx import convert_qwen4_peft_to_mlx
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            ad, out = root / "adp", root / "mlx"
+            ad.mkdir()
+            (ad / "adapter_config.json").write_text(json.dumps({
+                "r": 4, "lora_alpha": 16.0, "use_rslora": True,
+                "rank_pattern": {"layers.11.self_attn.q_proj": 8, "layers.3.self_attn.q_proj": 4},
+                "alpha_pattern": {},
+            }))
+            torch.manual_seed(11)
+            a11, b11 = torch.randn(8, 16) * 0.1, torch.randn(32, 8) * 0.1
+            a3, b3 = torch.randn(4, 16) * 0.1, torch.randn(32, 4) * 0.1
+            save_file({
+                "base_model.model.model.language_model.layers.11.self_attn.q_proj.lora_A.weight": a11,
+                "base_model.model.model.language_model.layers.11.self_attn.q_proj.lora_B.weight": b11,
+                "base_model.model.model.language_model.layers.3.self_attn.q_proj.lora_A.weight": a3,
+                "base_model.model.model.language_model.layers.3.self_attn.q_proj.lora_B.weight": b3,
+            }, str(ad / "adapter_model.safetensors"))
+            rep = convert_qwen4_peft_to_mlx(ad, out, dtype="f32")
+            self.assertEqual(rep["target_rank"], 8)
+            self.assertEqual(rep["mlx_scale"], 1.0)
+            self.assertLess(rep["max_abs_delta_err"], 1e-5)
+            self.assertGreater(rep["min_delta_cosine"], 0.99999)
+            cfg = json.loads((out / "adapter_config.json").read_text())
+            self.assertEqual(cfg["fine_tune_type"], "lora")
+            self.assertEqual(cfg["lora_parameters"]["keys"], ["self_attn.q_proj"])
+            sd = load_file(str(out / "adapters.safetensors"))
+            self.assertEqual(tuple(sd["model.layers.3.self_attn.q_proj.lora_a"].shape), (16, 8))
+            self.assertEqual(tuple(sd["model.layers.3.self_attn.q_proj.lora_b"].shape), (8, 32))
+            self.assertTrue(torch.allclose(sd["model.layers.3.self_attn.q_proj.lora_a"][:, 4:], torch.zeros(16, 4)))
+
 
 if __name__ == "__main__":
     unittest.main()

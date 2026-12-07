@@ -80,6 +80,26 @@ python scripts/v3/convert_qwen4_lora_to_gguf.py ./my_qwen4_peft_adapter \
   --outfile ./my_qwen4_adapter-f16.gguf --outtype f16
 ```
 
+### Running Pure-LoRA Adapters on Apple Silicon (`mlx-lm` Native MLX LoRA)
+
+All four pure-LoRA adapters also ship a **live Apple Silicon Metal-verified `mlx-lm` LoRA adapter** inside their **`mlx/`** subfolder (`mlx/adapter_config.json` + `mlx/adapters.safetensors`, kept separate from root `adapter_config.json` so PEFT and MLX never collide!). Works directly with `mlx-community/Qwen4-35B-A3B-4bit`, `unsloth/Qwen4-35B-A3B-MLX-4bit`, `mlx-community/Qwen4-35B-A3B-oQ4e-mtp`, `6bit`, and `8bit`:
+
+| Hugging Face Repo | `mlx/` Subfolder (`BF16`) | Pairs / Rank / Scale | Verified Error vs PyTorch |
+|---|---|---:|---:|
+| [`Qwen4-35B-A3B-EuroPolyglot-LoRA`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA/tree/main/mlx) | `mlx/adapters.safetensors` (`41.3 MB`) | `320` / `r=16` / `scale=2.0` | `max_err=0.0`, `cos=0.9999995` |
+| [`Qwen4-35B-A3B-EuroGEC-QSA`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroGEC-QSA/tree/main/mlx) | `mlx/adapters.safetensors` (`7.4 MB`) | `50` / `r=16` / `scale=2.0` | `max_err=0.0`, `cos=1.000000` |
+| [`Qwen4-35B-A3B-MidQSA-D1`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-MidQSA-D1/tree/main/mlx) | `mlx/adapters.safetensors` (`3.0 MB`) | `20` / `r=16` / `scale=2.0` | `max_err=0.0`, `cos=1.000000` |
+| [`Qwen4-35B-A3B-AsymDropIn-rsLoRA`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-AsymDropIn-rsLoRA/tree/main/mlx) | `mlx/adapters.safetensors` (`62.2 MB`) | `239` / `r=32` (padded `rsLoRA`) / `scale=1.0` | `max_err=3.0e-5`, `cos=0.9999983` |
+
+```bash
+# Download only the mlx/ subfolder and hot-load with mlx-lm (no merge required!)
+hf download RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA --include "mlx/*" --local-dir ./euro-lora
+mlx_lm.generate --model mlx-community/Qwen4-35B-A3B-4bit --adapter-path ./euro-lora/mlx --prompt "..."
+
+# Or convert any custom pure-LoRA Qwen4-35B-A3B PEFT adapter to MLX:
+python scripts/v3/convert_qwen4_lora_to_mlx.py ./my_qwen4_peft_adapter --out-dir ./my_qwen4_mlx
+```
+
 ### Surgically Merging Any Adapter (Including `rsLoRA` + `rank_pattern`) Onto NVFP4
 ```bash
 python scripts/fast_rtx5090/surgical_nvfp4_merge.py \
