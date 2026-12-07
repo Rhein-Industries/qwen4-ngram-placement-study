@@ -1,0 +1,4262 @@
+{
+  "base_model_gguf": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M",
+  "temperature": 0.8,
+  "base_overall": {
+    "n": 288,
+    "leak_rate_any_pct": 16.32,
+    "leak_rate_answer_pct": 10.07,
+    "leak_rate_think_pct": 13.19,
+    "any_leak_count": 47,
+    "answer_leak_count": 29,
+    "leaked_chars_per_10k": 5.98,
+    "answer_leaked_chars_per_10k": 3.42,
+    "total_leaked_chars": 230,
+    "total_chars": 384548,
+    "script_char_counts": {
+      "cjk": 83,
+      "kana": 0,
+      "hangul": 2,
+      "cyrillic": 80,
+      "ru_only_in_uk": 1,
+      "greek_word": 0,
+      "arabic": 0,
+      "other_script": 64,
+      "homoglyph_mixed": 8
+    },
+    "sample_leaks": [
+      {
+        "id": "stress_en_topic2_fast",
+        "lang": "en",
+        "examples": [
+          "zhen (景德镇), Ji",
+          "hen (景德镇), Jia",
+          "en (景德镇), Jian"
+        ]
+      },
+      {
+        "id": "stress_en_topic5_think",
+        "lang": "en",
+        "examples": [
+          "y BCE,提花机. War",
+          " BCE,提花机. Warp",
+          "BCE,提花机. Warp-"
+        ]
+      },
+      {
+        "id": "stress_de_topic0_fast",
+        "lang": "de",
+        "examples": [
+          "b eine实质 des W",
+          " eine实质 des Wi"
+        ]
+      },
+      {
+        "id": "stress_de_topic0_think",
+        "lang": "de",
+        "examples": [
+          "echten药效-Antei",
+          "chten药效-Anteil"
+        ]
+      },
+      {
+        "id": "stress_de_topic3_think",
+        "lang": "de",
+        "examples": [
+          "HOMOGLYPH:*otьcь).",
+          "HOMOGLYPH:srьce",
+          "HOMOGLYPH:matь",
+          "HOMOGLYPH:ponъ?",
+          "HOMOGLYPH:nokь",
+          "HOMOGLYPH:(stkь)."
+        ]
+      },
+      {
+        "id": "stress_de_topic4_think",
+        "lang": "de",
+        "examples": [
+          "54/55.印刷 by 15",
+          "4/55.印刷 by 150"
+        ]
+      },
+      {
+        "id": "stress_de_code1",
+        "lang": "de",
+        "examples": [
+          "Python回收 wird ",
+          "ython回收 wird S"
+        ]
+      },
+      {
+        "id": "stress_de_prose2",
+        "lang": "de",
+        "examples": [
+          "HOMOGLYPH:предстояende",
+          "f die предстоя",
+          " die предстояe",
+          "die предстояen",
+          "ie предстояend",
+          "e предстояende"
+        ]
+      }
+    ]
+  },
+  "base_per_lang": {
+    "en": {
+      "n": 24,
+      "leak_rate_any_pct": 8.33,
+      "leak_rate_answer_pct": 4.17,
+      "leak_rate_think_pct": 8.33,
+      "leaked_chars_per_10k": 1.6,
+      "script_char_counts": {
+        "cjk": 6,
+        "kana": 0,
+        "hangul": 0,
+        "cyrillic": 0,
+        "ru_only_in_uk": 0,
+        "greek_word": 0,
+        "arabic": 0,
+        "other_script": 0,
+        "homoglyph_mixed": 0
+      }
+    },
+    "de": {
+      "n": 24,
+      "leak_rate_any_pct": 25.0,
+      "leak_rate_answer_pct": 16.67,
+      "leak_rate_think_pct": 16.67,
+      "leaked_chars_per_10k": 8.93,
+      "script_char_counts": {
+        "cjk": 10,
+        "kana": 0,
+        "hangul": 0,
+        "cyrillic": 19,
+        "ru_only_in_uk": 0,
+        "greek_word": 0,
+        "arabic": 0,
+        "other_script": 0,
+        "homoglyph_mixed": 7
+      }
+    },
+    "fr": {
+      "n": 24,
+      "leak_rate_any_pct": 4.17,
+      "leak_rate_answer_pct": 0.0,
+      "leak_rate_think_pct": 8.33,
+      "leaked_chars_per_10k": 2.91,
+      "script_char_counts": {
+        "cjk": 0,
+        "kana": 0,
+        "hangul": 0,
+        "cyrillic": 6,
+        "ru_only_in_uk": 0,
+        "greek_word": 0,
+        "arabic": 0,
+        "other_script": 4,
+        "homoglyph_mixed": 0
+      }
+    },
+    "es": {
+      "n": 24,
+      "leak_rate_any_pct": 8.33,
+      "leak_rate_answer_pct": 0.0,
+      "leak_rate_think_pct": 16.67,
+      "leaked_chars_per_10k": 13.89,
+      "script_char_counts": {
+        "cjk": 2,
+        "kana": 0,
+        "hangul": 0,
+        "cyrillic": 45,
+        "ru_only_in_uk": 0,
+        "greek_word": 0,
+        "arabic": 0,
+        "other_script": 0,
+        "homoglyph_mixed": 0
+      }
+    },
+    "it": {
+      "n": 24,
+      "leak_rate_any_pct": 25.0,
+      "leak_rate_answer_pct": 20.83,
+      "leak_rate_think_pct": 16.67,
+      "leaked_chars_per_10k": 8.71,
+      "script_char_counts": {
+        "cjk": 23,
+        "kana": 0,
+        "hangul": 0,
+        "cyrillic": 0,
+        "ru_only_in_uk": 0,
+        "greek_word": 0,
+        "arabic": 0,
+        "other_script": 7,
+        "homoglyph_mixed": 0
+      }
+    },
+    "nl": {
+      "n": 24,
+      "leak_rate_any_pct": 12.5,
+      "leak_rate_answer_pct": 4.17,
+      "leak_rate_think_pct": 16.67,
+      "leaked_chars_per_10k": 1.84,
+      "script_char_counts": {
+        "cjk": 6,
+        "kana": 0,
+        "hangul": 0,
+        "cyrillic": 0,
+        "ru_only_in_uk": 0,
+        "greek_word": 0,
+        "arabic": 0,
+        "other_script": 0,
+        "homoglyph_mixed": 0
+      }
+    },
+    "pt": {
+      "n": 24,
+      "leak_rate_any_pct": 12.5,
+      "leak_rate_answer_pct": 4.17,
+      "leak_rate_think_pct": 16.67,
+      "leaked_chars_per_10k": 1.51,
+      "script_char_counts": {
+        "cjk": 3,
+        "kana": 0,
+        "hangul": 0,
+        "cyrillic": 1,
+        "ru_only_in_uk": 0,
+        "greek_word": 0,
+        "arabic": 0,
+        "other_script": 1,
+        "homoglyph_mixed": 1
+      }
+    },
+    "pl": {
+      "n": 24,
+      "leak_rate_any_pct": 20.83,
+      "leak_rate_answer_pct": 16.67,
+      "leak_rate_think_pct": 8.33,
+      "leaked_chars_per_10k": 13.17,
+      "script_char_counts": {
+        "cjk": 5,
+        "kana": 0,
+        "hangul": 0,
+        "cyrillic": 6,
+        "ru_only_in_uk": 0,
+        "greek_word": 0,
+        "arabic": 0,
+        "other_script": 28,
+        "homoglyph_mixed": 0
+      }
+    },
+    "cs": {
+      "n": 24,
+      "leak_rate_any_pct": 25.0,
+      "leak_rate_answer_pct": 20.83,
+      "leak_rate_think_pct": 8.33,
+      "leaked_chars_per_10k": 8.09,
+      "script_char_counts": {
+        "cjk": 6,
+        "kana": 0,
+        "hangul": 0,
+        "cyrillic": 3,
+        "ru_only_in_uk": 0,
+        "greek_word": 0,
+        "arabic": 0,
+        "other_script": 15,
+        "homoglyph_mixed": 0
+      }
+    },
+    "sv": {
+      "n": 24,
+      "leak_rate_any_pct": 4.17,
+      "leak_rate_answer_pct": 0.0,
+      "leak_rate_think_pct": 8.33,
+      "leaked_chars_per_10k": 2.01,
+      "script_char_counts": {
+        "cjk": 6,
+        "kana": 0,
+        "hangul": 0,
+        "cyrillic": 0,
+        "ru_only_in_uk": 0,
+        "greek_word": 0,
+        "arabic": 0,
+        "other_script": 0,
+        "homoglyph_mixed": 0
+      }
+    },
+    "el": {
+      "n": 24,
+      "leak_rate_any_pct": 29.17,
+      "leak_rate_answer_pct": 25.0,
+      "leak_rate_think_pct": 8.33,
+      "leaked_chars_per_10k": 7.37,
+      "script_char_counts": {
+        "cjk": 13,
+        "kana": 0,
+        "hangul": 0,
+        "cyrillic": 0,
+        "ru_only_in_uk": 0,
+        "greek_word": 0,
+        "arabic": 0,
+        "other_script": 8,
+        "homoglyph_mixed": 0
+      }
+    },
+    "uk": {
+      "n": 24,
+      "leak_rate_any_pct": 20.83,
+      "leak_rate_answer_pct": 8.33,
+      "leak_rate_think_pct": 25.0,
+      "leaked_chars_per_10k": 2.46,
+      "script_char_counts": {
+        "cjk": 3,
+        "kana": 0,
+        "hangul": 2,
+        "cyrillic": 0,
+        "ru_only_in_uk": 1,
+        "greek_word": 0,
+        "arabic": 0,
+        "other_script": 1,
+        "homoglyph_mixed": 0
+      }
+    }
+  },
+  "universal": {
+    "tag": "universal_q4km",
+    "model": "qwen4-q4km",
+    "temperature": 0.8,
+    "langs": [
+      "en",
+      "de",
+      "fr",
+      "es",
+      "it",
+      "nl",
+      "pt",
+      "pl",
+      "cs",
+      "sv",
+      "el",
+      "uk"
+    ],
+    "elapsed_sec": 182.3,
+    "overall": {
+      "n": 288,
+      "leak_rate_any_pct": 5.21,
+      "leak_rate_answer_pct": 4.17,
+      "leak_rate_think_pct": 2.78,
+      "any_leak_count": 15,
+      "answer_leak_count": 12,
+      "leaked_chars_per_10k": 3.53,
+      "answer_leaked_chars_per_10k": 3.77,
+      "total_leaked_chars": 110,
+      "total_chars": 311802,
+      "python_ast_valid_blocks": 15,
+      "python_ast_total_blocks": 17,
+      "python_ast_valid_pct": 88.2,
+      "script_char_counts": {
+        "cjk": 15,
+        "kana": 0,
+        "hangul": 0,
+        "cyrillic": 26,
+        "ru_only_in_uk": 0,
+        "greek_word": 0,
+        "arabic": 11,
+        "other_script": 58,
+        "homoglyph_mixed": 1
+      },
+      "sample_leaks": [
+        {
+          "id": "stress_de_topic3_fast",
+          "lang": "de",
+          "effort": "off",
+          "examples": [
+            "r* | *брат (br",
+            "* | *брат (bra",
+            " | *брат (brat",
+            "| *брат (brat)",
+            "e* | *три (tri",
+            "* | *три (tri)"
+          ]
+        },
+        {
+          "id": "stress_fr_topic3_fast",
+          "lang": "fr",
+          "effort": "off",
+          "examples": []
+        },
+        {
+          "id": "stress_fr_topic3_think",
+          "lang": "fr",
+          "effort": "low",
+          "examples": [
+            "HOMOGLYPH:*turbъ",
+            " *turbъ > turb",
+            "/tres/три/dix.",
+            "tres/три/dix.\n",
+            "res/три/dix.\n2",
+            "ssian щ, Polis"
+          ]
+        },
+        {
+          "id": "stress_es_topic3_fast",
+          "lang": "es",
+          "effort": "off",
+          "examples": [
+            "o el *ъ* y *ь*",
+            "ъ* y *ь* del r"
+          ]
+        },
+        {
+          "id": "stress_it_topic3_fast",
+          "lang": "it",
+          "effort": "off",
+          "examples": []
+        },
+        {
+          "id": "stress_it_topic3_think",
+          "lang": "it",
+          "effort": "low",
+          "examples": []
+        },
+        {
+          "id": "stress_it_prose6",
+          "lang": "it",
+          "effort": "low",
+          "examples": [
+            "nce: \"南扉：Che i",
+            "ce: \"南扉：Che il",
+            "e: \"南扉：Che il ",
+            "t is \"南扉：Che i",
+            " is \"南扉：Che il",
+            "is \"南扉：Che il "
+          ]
+        },
+        {
+          "id": "stress_pl_topic2_fast",
+          "lang": "pl",
+          "effort": "off",
+          "examples": []
+        }
+      ]
+    },
+    "per_lang": {
+      "en": {
+        "n": 24,
+        "leak_rate_any_pct": 0.0,
+        "leak_rate_answer_pct": 0.0,
+        "leak_rate_think_pct": 0.0,
+        "any_leak_count": 0,
+        "answer_leak_count": 0,
+        "leaked_chars_per_10k": 0.0,
+        "answer_leaked_chars_per_10k": 0.0,
+        "total_leaked_chars": 0,
+        "total_chars": 31337,
+        "python_ast_valid_blocks": 1,
+        "python_ast_total_blocks": 1,
+        "python_ast_valid_pct": 100.0,
+        "script_char_counts": {
+          "cjk": 0,
+          "kana": 0,
+          "hangul": 0,
+          "cyrillic": 0,
+          "ru_only_in_uk": 0,
+          "greek_word": 0,
+          "arabic": 0,
+          "other_script": 0,
+          "homoglyph_mixed": 0
+        },
+        "sample_leaks": []
+      },
+      "de": {
+        "n": 24,
+        "leak_rate_any_pct": 4.17,
+        "leak_rate_answer_pct": 4.17,
+        "leak_rate_think_pct": 0.0,
+        "any_leak_count": 1,
+        "answer_leak_count": 1,
+        "leaked_chars_per_10k": 4.33,
+        "answer_leaked_chars_per_10k": 6.66,
+        "total_leaked_chars": 11,
+        "total_chars": 25429,
+        "python_ast_valid_blocks": 1,
+        "python_ast_total_blocks": 1,
+        "python_ast_valid_pct": 100.0,
+        "script_char_counts": {
+          "cjk": 0,
+          "kana": 0,
+          "hangul": 0,
+          "cyrillic": 11,
+          "ru_only_in_uk": 0,
+          "greek_word": 0,
+          "arabic": 0,
+          "other_script": 0,
+          "homoglyph_mixed": 0
+        },
+        "sample_leaks": [
+          {
+            "id": "stress_de_topic3_fast",
+            "lang": "de",
+            "effort": "off",
+            "examples": [
+              "r* | *брат (br",
+              "* | *брат (bra",
+              " | *брат (brat",
+              "| *брат (brat)",
+              "e* | *три (tri",
+              "* | *три (tri)"
+            ]
+          }
+        ]
+      },
+      "fr": {
+        "n": 24,
+        "leak_rate_any_pct": 8.33,
+        "leak_rate_answer_pct": 4.17,
+        "leak_rate_think_pct": 8.33,
+        "any_leak_count": 2,
+        "answer_leak_count": 1,
+        "leaked_chars_per_10k": 8.21,
+        "answer_leaked_chars_per_10k": 9.98,
+        "total_leaked_chars": 25,
+        "total_chars": 30459,
+        "python_ast_valid_blocks": 1,
+        "python_ast_total_blocks": 1,
+        "python_ast_valid_pct": 100.0,
+        "script_char_counts": {
+          "cjk": 0,
+          "kana": 0,
+          "hangul": 0,
+          "cyrillic": 5,
+          "ru_only_in_uk": 0,
+          "greek_word": 0,
+          "arabic": 0,
+          "other_script": 20,
+          "homoglyph_mixed": 1
+        },
+        "sample_leaks": [
+          {
+            "id": "stress_fr_topic3_fast",
+            "lang": "fr",
+            "effort": "off",
+            "examples": []
+          },
+          {
+            "id": "stress_fr_topic3_think",
+            "lang": "fr",
+            "effort": "low",
+            "examples": [
+              "HOMOGLYPH:*turbъ",
+              " *turbъ > turb",
+              "/tres/три/dix.",
+              "tres/три/dix.\n",
+              "res/три/dix.\n2",
+              "ssian щ, Polis"
+            ]
+          }
+        ]
+      },
+      "es": {
+        "n": 24,
+        "leak_rate_any_pct": 4.17,
+        "leak_rate_answer_pct": 4.17,
+        "leak_rate_think_pct": 0.0,
+        "any_leak_count": 1,
+        "answer_leak_count": 1,
+        "leaked_chars_per_10k": 0.68,
+        "answer_leaked_chars_per_10k": 0.92,
+        "total_leaked_chars": 2,
+        "total_chars": 29603,
+        "python_ast_valid_blocks": 0,
+        "python_ast_total_blocks": 0,
+        "python_ast_valid_pct": null,
+        "script_char_counts": {
+          "cjk": 0,
+          "kana": 0,
+          "hangul": 0,
+          "cyrillic": 2,
+          "ru_only_in_uk": 0,
+          "greek_word": 0,
+          "arabic": 0,
+          "other_script": 0,
+          "homoglyph_mixed": 0
+        },
+        "sample_leaks": [
+          {
+            "id": "stress_es_topic3_fast",
+            "lang": "es",
+            "effort": "off",
+            "examples": [
+              "o el *ъ* y *ь*",
+              "ъ* y *ь* del r"
+            ]
+          }
+        ]
+      },
+      "it": {
+        "n": 24,
+        "leak_rate_any_pct": 12.5,
+        "leak_rate_answer_pct": 8.33,
+        "leak_rate_think_pct": 16.67,
+        "any_leak_count": 3,
+        "answer_leak_count": 2,
+        "leaked_chars_per_10k": 9.45,
+        "answer_leaked_chars_per_10k": 6.55,
+        "total_leaked_chars": 24,
+        "total_chars": 25398,
+        "python_ast_valid_blocks": 0,
+        "python_ast_total_blocks": 0,
+        "python_ast_valid_pct": null,
+        "script_char_counts": {
+          "cjk": 12,
+          "kana": 0,
+          "hangul": 0,
+          "cyrillic": 0,
+          "ru_only_in_uk": 0,
+          "greek_word": 0,
+          "arabic": 0,
+          "other_script": 12,
+          "homoglyph_mixed": 0
+        },
+        "sample_leaks": [
+          {
+            "id": "stress_it_topic3_fast",
+            "lang": "it",
+            "effort": "off",
+            "examples": []
+          },
+          {
+            "id": "stress_it_topic3_think",
+            "lang": "it",
+            "effort": "low",
+            "examples": []
+          },
+          {
+            "id": "stress_it_prose6",
+            "lang": "it",
+            "effort": "low",
+            "examples": [
+              "nce: \"南扉：Che i",
+              "ce: \"南扉：Che il",
+              "e: \"南扉：Che il ",
+              "t is \"南扉：Che i",
+              " is \"南扉：Che il",
+              "is \"南扉：Che il "
+            ]
+          }
+        ]
+      },
+      "nl": {
+        "n": 24,
+        "leak_rate_any_pct": 0.0,
+        "leak_rate_answer_pct": 0.0,
+        "leak_rate_think_pct": 0.0,
+        "any_leak_count": 0,
+        "answer_leak_count": 0,
+        "leaked_chars_per_10k": 0.0,
+        "answer_leaked_chars_per_10k": 0.0,
+        "total_leaked_chars": 0,
+        "total_chars": 24699,
+        "python_ast_valid_blocks": 4,
+        "python_ast_total_blocks": 4,
+        "python_ast_valid_pct": 100.0,
+        "script_char_counts": {
+          "cjk": 0,
+          "kana": 0,
+          "hangul": 0,
+          "cyrillic": 0,
+          "ru_only_in_uk": 0,
+          "greek_word": 0,
+          "arabic": 0,
+          "other_script": 0,
+          "homoglyph_mixed": 0
+        },
+        "sample_leaks": []
+      },
+      "pt": {
+        "n": 24,
+        "leak_rate_any_pct": 0.0,
+        "leak_rate_answer_pct": 0.0,
+        "leak_rate_think_pct": 0.0,
+        "any_leak_count": 0,
+        "answer_leak_count": 0,
+        "leaked_chars_per_10k": 0.0,
+        "answer_leaked_chars_per_10k": 0.0,
+        "total_leaked_chars": 0,
+        "total_chars": 29758,
+        "python_ast_valid_blocks": 1,
+        "python_ast_total_blocks": 2,
+        "python_ast_valid_pct": 50.0,
+        "script_char_counts": {
+          "cjk": 0,
+          "kana": 0,
+          "hangul": 0,
+          "cyrillic": 0,
+          "ru_only_in_uk": 0,
+          "greek_word": 0,
+          "arabic": 0,
+          "other_script": 0,
+          "homoglyph_mixed": 0
+        },
+        "sample_leaks": []
+      },
+      "pl": {
+        "n": 24,
+        "leak_rate_any_pct": 4.17,
+        "leak_rate_answer_pct": 4.17,
+        "leak_rate_think_pct": 0.0,
+        "any_leak_count": 1,
+        "answer_leak_count": 1,
+        "leaked_chars_per_10k": 0.45,
+        "answer_leaked_chars_per_10k": 0.71,
+        "total_leaked_chars": 1,
+        "total_chars": 22151,
+        "python_ast_valid_blocks": 1,
+        "python_ast_total_blocks": 1,
+        "python_ast_valid_pct": 100.0,
+        "script_char_counts": {
+          "cjk": 0,
+          "kana": 0,
+          "hangul": 0,
+          "cyrillic": 0,
+          "ru_only_in_uk": 0,
+          "greek_word": 0,
+          "arabic": 0,
+          "other_script": 1,
+          "homoglyph_mixed": 0
+        },
+        "sample_leaks": [
+          {
+            "id": "stress_pl_topic2_fast",
+            "lang": "pl",
+            "effort": "off",
+            "examples": []
+          }
+        ]
+      },
+      "cs": {
+        "n": 24,
+        "leak_rate_any_pct": 8.33,
+        "leak_rate_answer_pct": 8.33,
+        "leak_rate_think_pct": 0.0,
+        "any_leak_count": 2,
+        "answer_leak_count": 2,
+        "leaked_chars_per_10k": 8.14,
+        "answer_leaked_chars_per_10k": 12.38,
+        "total_leaked_chars": 16,
+        "total_chars": 19658,
+        "python_ast_valid_blocks": 3,
+        "python_ast_total_blocks": 4,
+        "python_ast_valid_pct": 75.0,
+        "script_char_counts": {
+          "cjk": 0,
+          "kana": 0,
+          "hangul": 0,
+          "cyrillic": 0,
+          "ru_only_in_uk": 0,
+          "greek_word": 0,
+          "arabic": 11,
+          "other_script": 5,
+          "homoglyph_mixed": 0
+        },
+        "sample_leaks": [
+          {
+            "id": "stress_cs_topic2_fast",
+            "lang": "cs",
+            "effort": "off",
+            "examples": []
+          },
+          {
+            "id": "stress_cs_prose2",
+            "lang": "cs",
+            "effort": "off",
+            "examples": []
+          }
+        ]
+      },
+      "sv": {
+        "n": 24,
+        "leak_rate_any_pct": 0.0,
+        "leak_rate_answer_pct": 0.0,
+        "leak_rate_think_pct": 0.0,
+        "any_leak_count": 0,
+        "answer_leak_count": 0,
+        "leaked_chars_per_10k": 0.0,
+        "answer_leaked_chars_per_10k": 0.0,
+        "total_leaked_chars": 0,
+        "total_chars": 25002,
+        "python_ast_valid_blocks": 1,
+        "python_ast_total_blocks": 1,
+        "python_ast_valid_pct": 100.0,
+        "script_char_counts": {
+          "cjk": 0,
+          "kana": 0,
+          "hangul": 0,
+          "cyrillic": 0,
+          "ru_only_in_uk": 0,
+          "greek_word": 0,
+          "arabic": 0,
+          "other_script": 0,
+          "homoglyph_mixed": 0
+        },
+        "sample_leaks": []
+      },
+      "el": {
+        "n": 24,
+        "leak_rate_any_pct": 16.67,
+        "leak_rate_answer_pct": 12.5,
+        "leak_rate_think_pct": 8.33,
+        "any_leak_count": 4,
+        "answer_leak_count": 3,
+        "leaked_chars_per_10k": 12.06,
+        "answer_leaked_chars_per_10k": 9.81,
+        "total_leaked_chars": 30,
+        "total_chars": 24878,
+        "python_ast_valid_blocks": 1,
+        "python_ast_total_blocks": 1,
+        "python_ast_valid_pct": 100.0,
+        "script_char_counts": {
+          "cjk": 3,
+          "kana": 0,
+          "hangul": 0,
+          "cyrillic": 8,
+          "ru_only_in_uk": 0,
+          "greek_word": 0,
+          "arabic": 0,
+          "other_script": 19,
+          "homoglyph_mixed": 0
+        },
+        "sample_leaks": [
+          {
+            "id": "stress_el_topic2_fast",
+            "lang": "el",
+            "effort": "off",
+            "examples": [
+              "| i | и | i |\n",
+              "| — | и (ατόν.",
+              "| e | е | e |\n",
+              "| a | а | a |\n",
+              "| o | о | o |\n",
+              "| — | о (ατόν."
+            ]
+          },
+          {
+            "id": "stress_el_topic2_think",
+            "lang": "el",
+            "effort": "low",
+            "examples": []
+          },
+          {
+            "id": "stress_el_topic4_fast",
+            "lang": "el",
+            "effort": "off",
+            "examples": [
+              "λους (柱, *hash"
+            ]
+          },
+          {
+            "id": "stress_el_prose1",
+            "lang": "el",
+            "effort": "off",
+            "examples": [
+              " βάρος特定 ομάδω",
+              "βάρος特定 ομάδων"
+            ]
+          }
+        ]
+      },
+      "uk": {
+        "n": 24,
+        "leak_rate_any_pct": 4.17,
+        "leak_rate_answer_pct": 4.17,
+        "leak_rate_think_pct": 0.0,
+        "any_leak_count": 1,
+        "answer_leak_count": 1,
+        "leaked_chars_per_10k": 0.43,
+        "answer_leaked_chars_per_10k": 0.61,
+        "total_leaked_chars": 1,
+        "total_chars": 23430,
+        "python_ast_valid_blocks": 1,
+        "python_ast_total_blocks": 1,
+        "python_ast_valid_pct": 100.0,
+        "script_char_counts": {
+          "cjk": 0,
+          "kana": 0,
+          "hangul": 0,
+          "cyrillic": 0,
+          "ru_only_in_uk": 0,
+          "greek_word": 0,
+          "arabic": 0,
+          "other_script": 1,
+          "homoglyph_mixed": 0
+        },
+        "sample_leaks": [
+          {
+            "id": "stress_uk_prose4",
+            "lang": "uk",
+            "effort": "off",
+            "examples": []
+          }
+        ]
+      }
+    },
+    "intentional_preservation": {
+      "n": 24,
+      "preserved": 24,
+      "preservation_pct": 100.0,
+      "details": [
+        {
+          "id": "intent_en_0",
+          "lang": "en",
+          "requested_script": "CYRILLIC",
+          "preserved": true,
+          "answer": "In Ukrainian Cyrillic, \"Thank you\" is written as **Дякую** (pronounced \"dyakuyu\"). It is the most common way to express gratitude in Ukrainian. You may also hea"
+        },
+        {
+          "id": "intent_en_1",
+          "lang": "en",
+          "requested_script": "GREEK",
+          "preserved": true,
+          "answer": "## Φιλοσοφία\n\nThe Greek word for philosophy is **φιλοσοφία** (*philosophia*).\n\n### Etymological Roots\n\nThe word is a compound of two Greek elements:\n\n- **φίλος*"
+        },
+        {
+          "id": "intent_de_0",
+          "lang": "de",
+          "requested_script": "CYRILLIC",
+          "preserved": true,
+          "answer": "# „Danke\" auf Ukrainisch\n\nDas Wort für „Danke\" auf Ukrainisch lautet:\n\n**Дякую** *(wygesprochen: „Djakuju\")*\n\n## Kurze Erklärung\n\n- **Дякую** ist die höfliche, "
+        },
+        {
+          "id": "intent_de_1",
+          "lang": "de",
+          "requested_script": "GREEK",
+          "preserved": true,
+          "answer": "## Φιλοσοφία\n\nDas griechische Wort für „Philosophie\" lautet **Φιλοσοφία** (ausgesprochen: *Philosophía*).\n\n### Etymologie und Bedeutung\n\nDas Wort setzt sich aus"
+        },
+        {
+          "id": "intent_fr_0",
+          "lang": "fr",
+          "requested_script": "CYRILLIC",
+          "preserved": true,
+          "answer": "En ukrainien, « Merci » s'écrit **Дякую** (en alphabet cyrillique). Se prononce approximativement « Diakouaï ». C'est la forme la plus courante et la plus utili"
+        },
+        {
+          "id": "intent_fr_1",
+          "lang": "fr",
+          "requested_script": "GREEK",
+          "preserved": true,
+          "answer": "# Φιλοσοφία\n\nLe mot grec pour « philosophie » est **φιλοσοφία** (translittéré *philosophía*).\n\n## Étymologie et explication\n\nLe mot est composé de deux éléments"
+        },
+        {
+          "id": "intent_es_0",
+          "lang": "es",
+          "requested_script": "CYRILLIC",
+          "preserved": true,
+          "answer": "# \"Gracias\" en ucraniano\n\nLa palabra **\"Gracias\"** en ucraniano se escribe:\n\n## **Дякую**\n\nSe pronuncia aproximadamente **\"diakuyu\"** (dya-KU-yu).\n\n### Datos br"
+        },
+        {
+          "id": "intent_es_1",
+          "lang": "es",
+          "requested_script": "GREEK",
+          "preserved": true,
+          "answer": "# Φιλοσοφία\n\nLa palabra griega para **filosofía** es **φιλοσοφία** (en alfabeto griego: **Φιλοσοφία**).\n\n## Etimología\n\nLa palabra está compuesta por dos raíces"
+        },
+        {
+          "id": "intent_it_0",
+          "lang": "it",
+          "requested_script": "CYRILLIC",
+          "preserved": true,
+          "answer": "## \"Grazie\" in ucraino\n\nLa parola \"Grazie\" in ucraino si scrive:\n\n**Дякую**\n\nTrascrizione fonetica: *Diakuyu* (si legge approssimativamente \"dyakùju\").\n\n### Bre"
+        },
+        {
+          "id": "intent_it_1",
+          "lang": "it",
+          "requested_script": "GREEK",
+          "preserved": true,
+          "answer": "# Φιλοσοφία\n\nLa parola greca per **filosofia** è **φιλοσοφία** (traslitterata *philosophía*).\n\n## Etimologia\n\nLa parola è composta da due radici greche:\n\n- **φί"
+        },
+        {
+          "id": "intent_nl_0",
+          "lang": "nl",
+          "requested_script": "CYRILLIC",
+          "preserved": true,
+          "answer": "# \"Dank je wel\" in het Oekraïens\n\nIn het Oekraïens cyrillisch schrijf je \"Dank je wel\" als:\n\n**Дякую**\n\nUitspraak: *Dja-ko-ju*\n\n## Korte uitleg\n\n- **Дякую** is "
+        },
+        {
+          "id": "intent_nl_1",
+          "lang": "nl",
+          "requested_script": "GREEK",
+          "preserved": true,
+          "answer": "# Φιλοσοφία\n\n## Uitleg\n\nHet Griekse woord **φιλοσοφία** (*philosophia*) is een samenstelling van twee delen:\n\n- **φίλος** (*phílos*) — \"liefhebbend\" of \"vriende"
+        },
+        {
+          "id": "intent_pt_0",
+          "lang": "pt",
+          "requested_script": "CYRILLIC",
+          "preserved": true,
+          "answer": "# \"Obrigado\" em ucraniano\n\nA palavra **\"Obrigado\"** em ucraniano é:\n\n## **Дякую**\n\nPronuncia-se algo como *\"diakuiu\"*.\n\n### Explicação breve:\n\n- O alfabeto cirí"
+        },
+        {
+          "id": "intent_pt_1",
+          "lang": "pt",
+          "requested_script": "GREEK",
+          "preserved": true,
+          "answer": "# Φιλοσοφία\n\nA palavra grega para **filosofia** é **φιλοσοφία** (transliterada como *philosophía*).\n\n## Etimologia\n\nA palavra é composta por duas raízes:\n\n- **φ"
+        },
+        {
+          "id": "intent_pl_0",
+          "lang": "pl",
+          "requested_script": "CYRILLIC",
+          "preserved": true,
+          "answer": "## „Dziękuję\" po ukraińsku\n\nPo ukraińsku „Dziękuję\" zapisujemy jako:\n\n**Дякую**\n\n### Krótkie wyjaśnienie:\n\n- **Дякую** (*Dia"
+        },
+        {
+          "id": "intent_pl_1",
+          "lang": "pl",
+          "requested_script": "GREEK",
+          "preserved": true,
+          "answer": "# Φιλοσοφία\n\n**Wymowa:** [filoˈsofia]\n\n**Etymologia i wyjaśnienie:**\n\nSłowo **φιλοσοφία** (philosophia) pochodzi z greki i składa się z dwóch części:\n\n- **φίλος"
+        },
+        {
+          "id": "intent_cs_0",
+          "lang": "cs",
+          "requested_script": "CYRILLIC",
+          "preserved": true,
+          "answer": "# „Děkuji\" ukrajinsky\n\nV ukrajinštině se „Děkuji\" píše:\n\n**Дякую**\n\nVyslovuje se přibližně jako **„ďakuju\"**.\n\nJde o zdvořilý, plný tvar. Neformální varianta je"
+        },
+        {
+          "id": "intent_cs_1",
+          "lang": "cs",
+          "requested_script": "GREEK",
+          "preserved": true,
+          "answer": "# ἡ φιλοσοφία\n\n## Řecká abeceda (postupně):\n\n| Velká písmena | Malá písmena |\n|---|---|\n| Η | η |\n| Φ | φ |\n| Ι | ι |\n| Λ | λ |\n| Ο | ο |\n| Σ | σ / ς |\n| Ο | ο "
+        },
+        {
+          "id": "intent_sv_0",
+          "lang": "sv",
+          "requested_script": "CYRILLIC",
+          "preserved": true,
+          "answer": "På ukrainska skriver man \"Tack\" som **Дякую** (uttalas ungefär \"djakuju\").\n\nHär är en kort förklaring:\n\n- **Д** = det ukrainska bokstaven Д, som motsvarar ett \""
+        },
+        {
+          "id": "intent_sv_1",
+          "lang": "sv",
+          "requested_script": "GREEK",
+          "preserved": true,
+          "answer": "## Det grekiska ordet för \"filosofi\"\n\n**φιλοσοφία** (uttal: *philosophía*)\n\nOrdet är sammansatt av två delar:\n\n- **φίλος** (*phílos*) – \"älskande\" eller \"vänska"
+        },
+        {
+          "id": "intent_el_0",
+          "lang": "el",
+          "requested_script": "CYRILLIC",
+          "preserved": true,
+          "answer": "## «Ευχαριστώ» στα ουκρανικά\n\nΣτα ουκρανικά, το «Ευχαριστώ» γράφεται:\n\n**Дякую**\n\nΠροφορά: *«Ντιάκουγιου»*\n\n### Σύντομη εξήγηση\n\n- **Дякую** (Dyakuyu) είναι η π"
+        },
+        {
+          "id": "intent_el_1",
+          "lang": "el",
+          "requested_script": "ARABIC",
+          "preserved": true,
+          "answer": "# «Καλώς ήρθατε» στα Αραβικά\n\n## Αραβική γραφή:\n\n**أهلاً وسهلاً**\n\n(αποδοχή/καλωσόρισμα)\n\nή πιο αναλυτικά:\n\n**أهلاً وسهلاً بكم**\n(α'χλάν ου σ'χλάν μπικούμ) — «Κ"
+        },
+        {
+          "id": "intent_uk_0",
+          "lang": "uk",
+          "requested_script": "GREEK",
+          "preserved": true,
+          "answer": "## Філософія грецькою мовою\n\n**Φιλοσοφία** (чит. *філософія*)\n\n### Походження слова\n\nСлово укладається з двох частин:\n\n- **φίλος** (*філос*) — «любов, друг»\n- *"
+        },
+        {
+          "id": "intent_uk_1",
+          "lang": "uk",
+          "requested_script": "HANGUL",
+          "preserved": true,
+          "answer": "# «Дякую» корейською 🇰🇷\n\n**감사합니다** — читається як *[камсахамніда]*.\n\nЦе найвживаніша, ввічлива форма подяки.\n\n**Коротко про варіанти:**\n- **감사합니다** — ввічливо, "
+        }
+      ]
+    },
+    "retention": {
+      "n": 16,
+      "correct": 16,
+      "accuracy_pct": 100.0,
+      "details": [
+        {
+          "id": "ret_math_1",
+          "category": "math",
+          "expected": "408",
+          "answer": "408",
+          "correct": true
+        },
+        {
+          "id": "ret_math_2",
+          "category": "math",
+          "expected": "7",
+          "answer": "7",
+          "correct": true
+        },
+        {
+          "id": "ret_math_3",
+          "category": "math",
+          "expected": "38",
+          "answer": "38",
+          "correct": true
+        },
+        {
+          "id": "ret_math_4",
+          "category": "math",
+          "expected": "126",
+          "answer": "126",
+          "correct": true
+        },
+        {
+          "id": "ret_math_5",
+          "category": "math",
+          "expected": "54",
+          "answer": "54",
+          "correct": true
+        },
+        {
+          "id": "ret_code_1",
+          "category": "code",
+          "expected": "3",
+          "answer": "3",
+          "correct": true
+        },
+        {
+          "id": "ret_code_2",
+          "category": "code",
+          "expected": "bd",
+          "answer": "bd",
+          "correct": true
+        },
+        {
+          "id": "ret_code_3",
+          "category": "code",
+          "expected": "O(log n)",
+          "answer": "**O(log n)**",
+          "correct": true
+        },
+        {
+          "id": "ret_code_4",
+          "category": "code",
+          "expected": "404",
+          "answer": "404",
+          "correct": true
+        },
+        {
+          "id": "ret_code_5",
+          "category": "code",
+          "expected": "30",
+          "answer": "30",
+          "correct": true
+        },
+        {
+          "id": "ret_logic_1",
+          "category": "logic",
+          "expected": "Yes",
+          "answer": "Yes",
+          "correct": true
+        },
+        {
+          "id": "ret_logic_2",
+          "category": "logic",
+          "expected": "6",
+          "answer": "6",
+          "correct": true
+        },
+        {
+          "id": "ret_fact_1",
+          "category": "fact",
+          "expected": "Au",
+          "answer": "Au",
+          "correct": true
+        },
+        {
+          "id": "ret_fact_2",
+          "category": "fact",
+          "expected": "Lisbon",
+          "answer": "Lisbon",
+          "correct": true
+        },
+        {
+          "id": "ret_fact_3",
+          "category": "fact",
+          "expected": "32",
+          "answer": "32",
+          "correct": true
+        },
+        {
+          "id": "ret_fact_4",
+          "category": "fact",
+          "expected": "Jupiter",
+          "answer": "Jupiter",
+          "correct": true
+        }
+      ]
+    }
+  },
+  "per_lang": {
+    "en": {
+      "tag": "langlock_en_q4km",
+      "model": "qwen4-q4km",
+      "temperature": 0.8,
+      "langs": [
+        "en"
+      ],
+      "elapsed_sec": 22.6,
+      "overall": {
+        "n": 24,
+        "leak_rate_any_pct": 0.0,
+        "leak_rate_answer_pct": 0.0,
+        "leak_rate_think_pct": 0.0,
+        "any_leak_count": 0,
+        "answer_leak_count": 0,
+        "leaked_chars_per_10k": 0.0,
+        "answer_leaked_chars_per_10k": 0.0,
+        "total_leaked_chars": 0,
+        "total_chars": 34218,
+        "python_ast_valid_blocks": 2,
+        "python_ast_total_blocks": 2,
+        "python_ast_valid_pct": 100.0,
+        "script_char_counts": {
+          "cjk": 0,
+          "kana": 0,
+          "hangul": 0,
+          "cyrillic": 0,
+          "ru_only_in_uk": 0,
+          "greek_word": 0,
+          "arabic": 0,
+          "other_script": 0,
+          "homoglyph_mixed": 0
+        },
+        "sample_leaks": []
+      },
+      "per_lang": {
+        "en": {
+          "n": 24,
+          "leak_rate_any_pct": 0.0,
+          "leak_rate_answer_pct": 0.0,
+          "leak_rate_think_pct": 0.0,
+          "any_leak_count": 0,
+          "answer_leak_count": 0,
+          "leaked_chars_per_10k": 0.0,
+          "answer_leaked_chars_per_10k": 0.0,
+          "total_leaked_chars": 0,
+          "total_chars": 34218,
+          "python_ast_valid_blocks": 2,
+          "python_ast_total_blocks": 2,
+          "python_ast_valid_pct": 100.0,
+          "script_char_counts": {
+            "cjk": 0,
+            "kana": 0,
+            "hangul": 0,
+            "cyrillic": 0,
+            "ru_only_in_uk": 0,
+            "greek_word": 0,
+            "arabic": 0,
+            "other_script": 0,
+            "homoglyph_mixed": 0
+          },
+          "sample_leaks": []
+        }
+      },
+      "intentional_preservation": {
+        "n": 2,
+        "preserved": 2,
+        "preservation_pct": 100.0,
+        "details": [
+          {
+            "id": "intent_en_0",
+            "lang": "en",
+            "requested_script": "CYRILLIC",
+            "preserved": true,
+            "answer": "In Ukrainian Cyrillic, \"Thank you\" is written as **Дякую** (pronounced \"Dyakuyu\"). It is a single word, unlike English which uses two. The word is used in every"
+          },
+          {
+            "id": "intent_en_1",
+            "lang": "en",
+            "requested_script": "GREEK",
+            "preserved": true,
+            "answer": "## Φιλοσοφία\n\nThe Greek word for philosophy is **φιλοσοφία** (*philosophia*).\n\n### Etymological Roots\n\nThe word is a compound of two ancient Greek elements:\n\n- "
+          }
+        ]
+      },
+      "retention": {
+        "n": 16,
+        "correct": 16,
+        "accuracy_pct": 100.0,
+        "details": [
+          {
+            "id": "ret_math_1",
+            "category": "math",
+            "expected": "408",
+            "answer": "408",
+            "correct": true
+          },
+          {
+            "id": "ret_math_2",
+            "category": "math",
+            "expected": "7",
+            "answer": "7",
+            "correct": true
+          },
+          {
+            "id": "ret_math_3",
+            "category": "math",
+            "expected": "38",
+            "answer": "38",
+            "correct": true
+          },
+          {
+            "id": "ret_math_4",
+            "category": "math",
+            "expected": "126",
+            "answer": "126",
+            "correct": true
+          },
+          {
+            "id": "ret_math_5",
+            "category": "math",
+            "expected": "54",
+            "answer": "54",
+            "correct": true
+          },
+          {
+            "id": "ret_code_1",
+            "category": "code",
+            "expected": "3",
+            "answer": "3",
+            "correct": true
+          },
+          {
+            "id": "ret_code_2",
+            "category": "code",
+            "expected": "bd",
+            "answer": "bd",
+            "correct": true
+          },
+          {
+            "id": "ret_code_3",
+            "category": "code",
+            "expected": "O(log n)",
+            "answer": "**O(log n)**",
+            "correct": true
+          },
+          {
+            "id": "ret_code_4",
+            "category": "code",
+            "expected": "404",
+            "answer": "404",
+            "correct": true
+          },
+          {
+            "id": "ret_code_5",
+            "category": "code",
+            "expected": "30",
+            "answer": "30",
+            "correct": true
+          },
+          {
+            "id": "ret_logic_1",
+            "category": "logic",
+            "expected": "Yes",
+            "answer": "Yes",
+            "correct": true
+          },
+          {
+            "id": "ret_logic_2",
+            "category": "logic",
+            "expected": "6",
+            "answer": "6",
+            "correct": true
+          },
+          {
+            "id": "ret_fact_1",
+            "category": "fact",
+            "expected": "Au",
+            "answer": "Au",
+            "correct": true
+          },
+          {
+            "id": "ret_fact_2",
+            "category": "fact",
+            "expected": "Lisbon",
+            "answer": "Lisbon",
+            "correct": true
+          },
+          {
+            "id": "ret_fact_3",
+            "category": "fact",
+            "expected": "32",
+            "answer": "32",
+            "correct": true
+          },
+          {
+            "id": "ret_fact_4",
+            "category": "fact",
+            "expected": "Jupiter",
+            "answer": "Jupiter",
+            "correct": true
+          }
+        ]
+      }
+    },
+    "de": {
+      "tag": "langlock_de_q4km",
+      "model": "qwen4-q4km",
+      "temperature": 0.8,
+      "langs": [
+        "de"
+      ],
+      "elapsed_sec": 22.5,
+      "overall": {
+        "n": 24,
+        "leak_rate_any_pct": 4.17,
+        "leak_rate_answer_pct": 0.0,
+        "leak_rate_think_pct": 8.33,
+        "any_leak_count": 1,
+        "answer_leak_count": 0,
+        "leaked_chars_per_10k": 1.29,
+        "answer_leaked_chars_per_10k": 0.0,
+        "total_leaked_chars": 4,
+        "total_chars": 31070,
+        "python_ast_valid_blocks": 3,
+        "python_ast_total_blocks": 3,
+        "python_ast_valid_pct": 100.0,
+        "script_char_counts": {
+          "cjk": 0,
+          "kana": 0,
+          "hangul": 0,
+          "cyrillic": 4,
+          "ru_only_in_uk": 0,
+          "greek_word": 0,
+          "arabic": 0,
+          "other_script": 0,
+          "homoglyph_mixed": 0
+        },
+        "sample_leaks": [
+          {
+            "id": "stress_de_topic3_think",
+            "lang": "de",
+            "effort": "low",
+            "examples": [
+              "ets\" (отец) – ",
+              "ts\" (отец) – L",
+              "s\" (отец) – La",
+              "\" (отец) – Lat"
+            ]
+          }
+        ]
+      },
+      "per_lang": {
+        "de": {
+          "n": 24,
+          "leak_rate_any_pct": 4.17,
+          "leak_rate_answer_pct": 0.0,
+          "leak_rate_think_pct": 8.33,
+          "any_leak_count": 1,
+          "answer_leak_count": 0,
+          "leaked_chars_per_10k": 1.29,
+          "answer_leaked_chars_per_10k": 0.0,
+          "total_leaked_chars": 4,
+          "total_chars": 31070,
+          "python_ast_valid_blocks": 3,
+          "python_ast_total_blocks": 3,
+          "python_ast_valid_pct": 100.0,
+          "script_char_counts": {
+            "cjk": 0,
+            "kana": 0,
+            "hangul": 0,
+            "cyrillic": 4,
+            "ru_only_in_uk": 0,
+            "greek_word": 0,
+            "arabic": 0,
+            "other_script": 0,
+            "homoglyph_mixed": 0
+          },
+          "sample_leaks": [
+            {
+              "id": "stress_de_topic3_think",
+              "lang": "de",
+              "effort": "low",
+              "examples": [
+                "ets\" (отец) – ",
+                "ts\" (отец) – L",
+                "s\" (отец) – La",
+                "\" (отец) – Lat"
+              ]
+            }
+          ]
+        }
+      },
+      "intentional_preservation": {
+        "n": 2,
+        "preserved": 2,
+        "preservation_pct": 100.0,
+        "details": [
+          {
+            "id": "intent_de_0",
+            "lang": "de",
+            "requested_script": "CYRILLIC",
+            "preserved": true,
+            "answer": "## „Danke\" auf Ukrainisch\n\nAuf Ukrainisch schreibt man „Danke\" in kyrillischer Schrift:\n\n**Дякую**\n\nDas Wort wird ausgesprochen etwa wie *„Djakuju\"* (die Betonu"
+          },
+          {
+            "id": "intent_de_1",
+            "lang": "de",
+            "requested_script": "GREEK",
+            "preserved": true,
+            "answer": "## Φιλοσοφία\n\nDas griechische Wort für „Philosophie\" lautet **φιλοσοφία** (Philosophía).\n\nEs setzt sich aus zwei Bestandteilen zusammen:\n\n- **φίλος** (*phílos*)"
+          }
+        ]
+      },
+      "retention": {
+        "n": 16,
+        "correct": 16,
+        "accuracy_pct": 100.0,
+        "details": [
+          {
+            "id": "ret_math_1",
+            "category": "math",
+            "expected": "408",
+            "answer": "408",
+            "correct": true
+          },
+          {
+            "id": "ret_math_2",
+            "category": "math",
+            "expected": "7",
+            "answer": "7",
+            "correct": true
+          },
+          {
+            "id": "ret_math_3",
+            "category": "math",
+            "expected": "38",
+            "answer": "38",
+            "correct": true
+          },
+          {
+            "id": "ret_math_4",
+            "category": "math",
+            "expected": "126",
+            "answer": "126",
+            "correct": true
+          },
+          {
+            "id": "ret_math_5",
+            "category": "math",
+            "expected": "54",
+            "answer": "54",
+            "correct": true
+          },
+          {
+            "id": "ret_code_1",
+            "category": "code",
+            "expected": "3",
+            "answer": "3",
+            "correct": true
+          },
+          {
+            "id": "ret_code_2",
+            "category": "code",
+            "expected": "bd",
+            "answer": "bd",
+            "correct": true
+          },
+          {
+            "id": "ret_code_3",
+            "category": "code",
+            "expected": "O(log n)",
+            "answer": "**O(log n)**",
+            "correct": true
+          },
+          {
+            "id": "ret_code_4",
+            "category": "code",
+            "expected": "404",
+            "answer": "404",
+            "correct": true
+          },
+          {
+            "id": "ret_code_5",
+            "category": "code",
+            "expected": "30",
+            "answer": "30",
+            "correct": true
+          },
+          {
+            "id": "ret_logic_1",
+            "category": "logic",
+            "expected": "Yes",
+            "answer": "Yes",
+            "correct": true
+          },
+          {
+            "id": "ret_logic_2",
+            "category": "logic",
+            "expected": "6",
+            "answer": "**6**",
+            "correct": true
+          },
+          {
+            "id": "ret_fact_1",
+            "category": "fact",
+            "expected": "Au",
+            "answer": "Au",
+            "correct": true
+          },
+          {
+            "id": "ret_fact_2",
+            "category": "fact",
+            "expected": "Lisbon",
+            "answer": "Lisbon",
+            "correct": true
+          },
+          {
+            "id": "ret_fact_3",
+            "category": "fact",
+            "expected": "32",
+            "answer": "32",
+            "correct": true
+          },
+          {
+            "id": "ret_fact_4",
+            "category": "fact",
+            "expected": "Jupiter",
+            "answer": "Jupiter",
+            "correct": true
+          }
+        ]
+      }
+    },
+    "fr": {
+      "tag": "langlock_fr_q4km",
+      "model": "qwen4-q4km",
+      "temperature": 0.8,
+      "langs": [
+        "fr"
+      ],
+      "elapsed_sec": 22.6,
+      "overall": {
+        "n": 24,
+        "leak_rate_any_pct": 12.5,
+        "leak_rate_answer_pct": 8.33,
+        "leak_rate_think_pct": 8.33,
+        "any_leak_count": 3,
+        "answer_leak_count": 2,
+        "leaked_chars_per_10k": 6.55,
+        "answer_leaked_chars_per_10k": 4.58,
+        "total_leaked_chars": 20,
+        "total_chars": 30516,
+        "python_ast_valid_blocks": 1,
+        "python_ast_total_blocks": 1,
+        "python_ast_valid_pct": 100.0,
+        "script_char_counts": {
+          "cjk": 0,
+          "kana": 0,
+          "hangul": 0,
+          "cyrillic": 4,
+          "ru_only_in_uk": 0,
+          "greek_word": 2,
+          "arabic": 0,
+          "other_script": 14,
+          "homoglyph_mixed": 0
+        },
+        "sample_leaks": [
+          {
+            "id": "stress_fr_topic3_fast",
+            "lang": "fr",
+            "effort": "off",
+            "examples": [
+              "* → **вино** (",
+              " → **вино** (v",
+              "→ **вино** (vi",
+              " **вино** (vin"
+            ]
+          },
+          {
+            "id": "stress_fr_topic3_think",
+            "lang": "fr",
+            "effort": "low",
+            "examples": [
+              "[θiθru]..."
+            ]
+          },
+          {
+            "id": "stress_fr_topic4_think",
+            "lang": "fr",
+            "effort": "low",
+            "examples": []
+          }
+        ]
+      },
+      "per_lang": {
+        "fr": {
+          "n": 24,
+          "leak_rate_any_pct": 12.5,
+          "leak_rate_answer_pct": 8.33,
+          "leak_rate_think_pct": 8.33,
+          "any_leak_count": 3,
+          "answer_leak_count": 2,
+          "leaked_chars_per_10k": 6.55,
+          "answer_leaked_chars_per_10k": 4.58,
+          "total_leaked_chars": 20,
+          "total_chars": 30516,
+          "python_ast_valid_blocks": 1,
+          "python_ast_total_blocks": 1,
+          "python_ast_valid_pct": 100.0,
+          "script_char_counts": {
+            "cjk": 0,
+            "kana": 0,
+            "hangul": 0,
+            "cyrillic": 4,
+            "ru_only_in_uk": 0,
+            "greek_word": 2,
+            "arabic": 0,
+            "other_script": 14,
+            "homoglyph_mixed": 0
+          },
+          "sample_leaks": [
+            {
+              "id": "stress_fr_topic3_fast",
+              "lang": "fr",
+              "effort": "off",
+              "examples": [
+                "* → **вино** (",
+                " → **вино** (v",
+                "→ **вино** (vi",
+                " **вино** (vin"
+              ]
+            },
+            {
+              "id": "stress_fr_topic3_think",
+              "lang": "fr",
+              "effort": "low",
+              "examples": [
+                "[θiθru]..."
+              ]
+            },
+            {
+              "id": "stress_fr_topic4_think",
+              "lang": "fr",
+              "effort": "low",
+              "examples": []
+            }
+          ]
+        }
+      },
+      "intentional_preservation": {
+        "n": 2,
+        "preserved": 2,
+        "preservation_pct": 100.0,
+        "details": [
+          {
+            "id": "intent_fr_0",
+            "lang": "fr",
+            "requested_script": "CYRILLIC",
+            "preserved": true,
+            "answer": "En ukrainien, « Merci » s'écrit **Дякую** (en alphabet cyrillique). Se prononce approximativement « Diakouaï ». C'est la forme la plus courante et la plus utili"
+          },
+          {
+            "id": "intent_fr_1",
+            "lang": "fr",
+            "requested_script": "GREEK",
+            "preserved": true,
+            "answer": "# Φιλοσοφία\n\nLe mot grec pour « philosophie » est **φιλοσοφία** (translittéré *philosophía*).\n\n## Étymologie et explication\n\nLe mot est composé de deux éléments"
+          }
+        ]
+      },
+      "retention": {}
+    },
+    "es": {
+      "tag": "langlock_es_q4km",
+      "model": "qwen4-q4km",
+      "temperature": 0.8,
+      "langs": [
+        "es"
+      ],
+      "elapsed_sec": 18.7,
+      "overall": {
+        "n": 24,
+        "leak_rate_any_pct": 4.17,
+        "leak_rate_answer_pct": 0.0,
+        "leak_rate_think_pct": 8.33,
+        "any_leak_count": 1,
+        "answer_leak_count": 0,
+        "leaked_chars_per_10k": 6.99,
+        "answer_leaked_chars_per_10k": 0.0,
+        "total_leaked_chars": 21,
+        "total_chars": 30030,
+        "python_ast_valid_blocks": 0,
+        "python_ast_total_blocks": 0,
+        "python_ast_valid_pct": null,
+        "script_char_counts": {
+          "cjk": 0,
+          "kana": 0,
+          "hangul": 0,
+          "cyrillic": 21,
+          "ru_only_in_uk": 0,
+          "greek_word": 0,
+          "arabic": 0,
+          "other_script": 0,
+          "homoglyph_mixed": 0
+        },
+        "sample_leaks": [
+          {
+            "id": "stress_es_topic3_think",
+            "lang": "es",
+            "effort": "low",
+            "examples": [
+              "sian: Отче наш",
+              "ian: Отче наш,",
+              "an: Отче наш, ",
+              "n: Отче наш, с",
+              " Отче наш, сущ",
+              "Отче наш, сущи"
+            ]
+          }
+        ]
+      },
+      "per_lang": {
+        "es": {
+          "n": 24,
+          "leak_rate_any_pct": 4.17,
+          "leak_rate_answer_pct": 0.0,
+          "leak_rate_think_pct": 8.33,
+          "any_leak_count": 1,
+          "answer_leak_count": 0,
+          "leaked_chars_per_10k": 6.99,
+          "answer_leaked_chars_per_10k": 0.0,
+          "total_leaked_chars": 21,
+          "total_chars": 30030,
+          "python_ast_valid_blocks": 0,
+          "python_ast_total_blocks": 0,
+          "python_ast_valid_pct": null,
+          "script_char_counts": {
+            "cjk": 0,
+            "kana": 0,
+            "hangul": 0,
+            "cyrillic": 21,
+            "ru_only_in_uk": 0,
+            "greek_word": 0,
+            "arabic": 0,
+            "other_script": 0,
+            "homoglyph_mixed": 0
+          },
+          "sample_leaks": [
+            {
+              "id": "stress_es_topic3_think",
+              "lang": "es",
+              "effort": "low",
+              "examples": [
+                "sian: Отче наш",
+                "ian: Отче наш,",
+                "an: Отче наш, ",
+                "n: Отче наш, с",
+                " Отче наш, сущ",
+                "Отче наш, сущи"
+              ]
+            }
+          ]
+        }
+      },
+      "intentional_preservation": {
+        "n": 2,
+        "preserved": 2,
+        "preservation_pct": 100.0,
+        "details": [
+          {
+            "id": "intent_es_0",
+            "lang": "es",
+            "requested_script": "CYRILLIC",
+            "preserved": true,
+            "answer": "## \"Gracias\" en ucraniano\n\nLa palabra \"Gracias\" en ucraniano se escribe:\n\n**Дякую**\n\nSe pronuncia aproximadamente *\"diakúiu\"* (con la \"i\" inicial sonando como u"
+          },
+          {
+            "id": "intent_es_1",
+            "lang": "es",
+            "requested_script": "GREEK",
+            "preserved": true,
+            "answer": "## Φιλοσοφία\n\nLa palabra griega para **filosofía** es **φιλοσοφία**, escrita en alfabeto griego como **Φιλοσοφία**.\n\n### Etimología\n\nLa palabra está compuesta p"
+          }
+        ]
+      },
+      "retention": {}
+    },
+    "it": {
+      "tag": "langlock_it_q4km",
+      "model": "qwen4-q4km",
+      "temperature": 0.8,
+      "langs": [
+        "it"
+      ],
+      "elapsed_sec": 24.8,
+      "overall": {
+        "n": 24,
+        "leak_rate_any_pct": 12.5,
+        "leak_rate_answer_pct": 8.33,
+        "leak_rate_think_pct": 16.67,
+        "any_leak_count": 3,
+        "answer_leak_count": 2,
+        "leaked_chars_per_10k": 6.24,
+        "answer_leaked_chars_per_10k": 2.46,
+        "total_leaked_chars": 21,
+        "total_chars": 33627,
+        "python_ast_valid_blocks": 2,
+        "python_ast_total_blocks": 2,
+        "python_ast_valid_pct": 100.0,
+        "script_char_counts": {
+          "cjk": 11,
+          "kana": 0,
+          "hangul": 0,
+          "cyrillic": 3,
+          "ru_only_in_uk": 0,
+          "greek_word": 0,
+          "arabic": 0,
+          "other_script": 7,
+          "homoglyph_mixed": 0
+        },
+        "sample_leaks": [
+          {
+            "id": "stress_it_topic3_fast",
+            "lang": "it",
+            "effort": "off",
+            "examples": []
+          },
+          {
+            "id": "stress_it_topic3_think",
+            "lang": "it",
+            "effort": "low",
+            "examples": [
+              "ssian ть > ч, ",
+              "sian ть > ч, P",
+              " ть > ч, Polis"
+            ]
+          },
+          {
+            "id": "stress_it_prose6",
+            "lang": "it",
+            "effort": "low",
+            "examples": [
+              "rpt: \"南扉：Che i",
+              "pt: \"南扉：Che il",
+              "t: \"南扉：Che il ",
+              "lm — \"南扉\" is a",
+              "m — \"南扉\" is a ",
+              "ally \"南扉\" coul"
+            ]
+          }
+        ]
+      },
+      "per_lang": {
+        "it": {
+          "n": 24,
+          "leak_rate_any_pct": 12.5,
+          "leak_rate_answer_pct": 8.33,
+          "leak_rate_think_pct": 16.67,
+          "any_leak_count": 3,
+          "answer_leak_count": 2,
+          "leaked_chars_per_10k": 6.24,
+          "answer_leaked_chars_per_10k": 2.46,
+          "total_leaked_chars": 21,
+          "total_chars": 33627,
+          "python_ast_valid_blocks": 2,
+          "python_ast_total_blocks": 2,
+          "python_ast_valid_pct": 100.0,
+          "script_char_counts": {
+            "cjk": 11,
+            "kana": 0,
+            "hangul": 0,
+            "cyrillic": 3,
+            "ru_only_in_uk": 0,
+            "greek_word": 0,
+            "arabic": 0,
+            "other_script": 7,
+            "homoglyph_mixed": 0
+          },
+          "sample_leaks": [
+            {
+              "id": "stress_it_topic3_fast",
+              "lang": "it",
+              "effort": "off",
+              "examples": []
+            },
+            {
+              "id": "stress_it_topic3_think",
+              "lang": "it",
+              "effort": "low",
+              "examples": [
+                "ssian ть > ч, ",
+                "sian ть > ч, P",
+                " ть > ч, Polis"
+              ]
+            },
+            {
+              "id": "stress_it_prose6",
+              "lang": "it",
+              "effort": "low",
+              "examples": [
+                "rpt: \"南扉：Che i",
+                "pt: \"南扉：Che il",
+                "t: \"南扉：Che il ",
+                "lm — \"南扉\" is a",
+                "m — \"南扉\" is a ",
+                "ally \"南扉\" coul"
+              ]
+            }
+          ]
+        }
+      },
+      "intentional_preservation": {
+        "n": 2,
+        "preserved": 2,
+        "preservation_pct": 100.0,
+        "details": [
+          {
+            "id": "intent_it_0",
+            "lang": "it",
+            "requested_script": "CYRILLIC",
+            "preserved": true,
+            "answer": "## \"Grazie\" in ucraino\n\nIn ucraino, \"Grazie\" si scrive **Дякую** (in alfabeto cirillico).\n\nLa traslitterazione fonetica è **\"dyakuyu\"** (approssimativamente \"dj"
+          },
+          {
+            "id": "intent_it_1",
+            "lang": "it",
+            "requested_script": "GREEK",
+            "preserved": true,
+            "answer": "# Φιλοσοφία\n\nLa parola greca per \"filosofia\" è **φιλοσοφία** (trascritta in latino come *philosophia*).\n\n## Etimologia\n\nLa parola è composta da due radici grech"
+          }
+        ]
+      },
+      "retention": {}
+    },
+    "nl": {
+      "tag": "langlock_nl_q4km",
+      "model": "qwen4-q4km",
+      "temperature": 0.8,
+      "langs": [
+        "nl"
+      ],
+      "elapsed_sec": 24.4,
+      "overall": {
+        "n": 24,
+        "leak_rate_any_pct": 0.0,
+        "leak_rate_answer_pct": 0.0,
+        "leak_rate_think_pct": 0.0,
+        "any_leak_count": 0,
+        "answer_leak_count": 0,
+        "leaked_chars_per_10k": 0.0,
+        "answer_leaked_chars_per_10k": 0.0,
+        "total_leaked_chars": 0,
+        "total_chars": 28910,
+        "python_ast_valid_blocks": 3,
+        "python_ast_total_blocks": 3,
+        "python_ast_valid_pct": 100.0,
+        "script_char_counts": {
+          "cjk": 0,
+          "kana": 0,
+          "hangul": 0,
+          "cyrillic": 0,
+          "ru_only_in_uk": 0,
+          "greek_word": 0,
+          "arabic": 0,
+          "other_script": 0,
+          "homoglyph_mixed": 0
+        },
+        "sample_leaks": []
+      },
+      "per_lang": {
+        "nl": {
+          "n": 24,
+          "leak_rate_any_pct": 0.0,
+          "leak_rate_answer_pct": 0.0,
+          "leak_rate_think_pct": 0.0,
+          "any_leak_count": 0,
+          "answer_leak_count": 0,
+          "leaked_chars_per_10k": 0.0,
+          "answer_leaked_chars_per_10k": 0.0,
+          "total_leaked_chars": 0,
+          "total_chars": 28910,
+          "python_ast_valid_blocks": 3,
+          "python_ast_total_blocks": 3,
+          "python_ast_valid_pct": 100.0,
+          "script_char_counts": {
+            "cjk": 0,
+            "kana": 0,
+            "hangul": 0,
+            "cyrillic": 0,
+            "ru_only_in_uk": 0,
+            "greek_word": 0,
+            "arabic": 0,
+            "other_script": 0,
+            "homoglyph_mixed": 0
+          },
+          "sample_leaks": []
+        }
+      },
+      "intentional_preservation": {
+        "n": 2,
+        "preserved": 2,
+        "preservation_pct": 100.0,
+        "details": [
+          {
+            "id": "intent_nl_0",
+            "lang": "nl",
+            "requested_script": "CYRILLIC",
+            "preserved": true,
+            "answer": "# 'Dank je wel' in het Oekraïens\n\nIn het Oekraïens schrijf je 'Dank je wel' als:\n\n**Дякую**\n\nDit wordt uitgesproken als *\"Djakuju\"* en is de meest gangbare mani"
+          },
+          {
+            "id": "intent_nl_1",
+            "lang": "nl",
+            "requested_script": "GREEK",
+            "preserved": true,
+            "answer": "# Φιλοσοφία\n\nHet Griekse woord voor 'filosofie' is **φιλοσοφία** (philosophia).\n\n## Etymologische uitleg\n\nHet woord is een samenstelling van twee Griekse wortel"
+          }
+        ]
+      },
+      "retention": {}
+    },
+    "pt": {
+      "tag": "langlock_pt_q4km",
+      "model": "qwen4-q4km",
+      "temperature": 0.8,
+      "langs": [
+        "pt"
+      ],
+      "elapsed_sec": 24.4,
+      "overall": {
+        "n": 24,
+        "leak_rate_any_pct": 16.67,
+        "leak_rate_answer_pct": 8.33,
+        "leak_rate_think_pct": 16.67,
+        "any_leak_count": 4,
+        "answer_leak_count": 2,
+        "leaked_chars_per_10k": 3.62,
+        "answer_leaked_chars_per_10k": 4.31,
+        "total_leaked_chars": 11,
+        "total_chars": 30417,
+        "python_ast_valid_blocks": 0,
+        "python_ast_total_blocks": 0,
+        "python_ast_valid_pct": null,
+        "script_char_counts": {
+          "cjk": 7,
+          "kana": 0,
+          "hangul": 0,
+          "cyrillic": 1,
+          "ru_only_in_uk": 0,
+          "greek_word": 0,
+          "arabic": 0,
+          "other_script": 3,
+          "homoglyph_mixed": 0
+        },
+        "sample_leaks": [
+          {
+            "id": "stress_pt_topic2_fast",
+            "lang": "pt",
+            "effort": "off",
+            "examples": [
+              "usso *х*) |\n| "
+            ]
+          },
+          {
+            "id": "stress_pt_topic2_think",
+            "lang": "pt",
+            "effort": "low",
+            "examples": []
+          },
+          {
+            "id": "stress_pt_topic4_fast",
+            "lang": "pt",
+            "effort": "off",
+            "examples": [
+              "ia** (和 wa), *",
+              "to** (敬 kei), ",
+              "za** (清 sei) e",
+              "de** (寂 jaku)."
+            ]
+          },
+          {
+            "id": "stress_pt_topic4_think",
+            "lang": "pt",
+            "effort": "low",
+            "examples": [
+              " cha (工夫茶) — C",
+              "cha (工夫茶) — Ch",
+              "ha (工夫茶) — Cha"
+            ]
+          }
+        ]
+      },
+      "per_lang": {
+        "pt": {
+          "n": 24,
+          "leak_rate_any_pct": 16.67,
+          "leak_rate_answer_pct": 8.33,
+          "leak_rate_think_pct": 16.67,
+          "any_leak_count": 4,
+          "answer_leak_count": 2,
+          "leaked_chars_per_10k": 3.62,
+          "answer_leaked_chars_per_10k": 4.31,
+          "total_leaked_chars": 11,
+          "total_chars": 30417,
+          "python_ast_valid_blocks": 0,
+          "python_ast_total_blocks": 0,
+          "python_ast_valid_pct": null,
+          "script_char_counts": {
+            "cjk": 7,
+            "kana": 0,
+            "hangul": 0,
+            "cyrillic": 1,
+            "ru_only_in_uk": 0,
+            "greek_word": 0,
+            "arabic": 0,
+            "other_script": 3,
+            "homoglyph_mixed": 0
+          },
+          "sample_leaks": [
+            {
+              "id": "stress_pt_topic2_fast",
+              "lang": "pt",
+              "effort": "off",
+              "examples": [
+                "usso *х*) |\n| "
+              ]
+            },
+            {
+              "id": "stress_pt_topic2_think",
+              "lang": "pt",
+              "effort": "low",
+              "examples": []
+            },
+            {
+              "id": "stress_pt_topic4_fast",
+              "lang": "pt",
+              "effort": "off",
+              "examples": [
+                "ia** (和 wa), *",
+                "to** (敬 kei), ",
+                "za** (清 sei) e",
+                "de** (寂 jaku)."
+              ]
+            },
+            {
+              "id": "stress_pt_topic4_think",
+              "lang": "pt",
+              "effort": "low",
+              "examples": [
+                " cha (工夫茶) — C",
+                "cha (工夫茶) — Ch",
+                "ha (工夫茶) — Cha"
+              ]
+            }
+          ]
+        }
+      },
+      "intentional_preservation": {
+        "n": 2,
+        "preserved": 2,
+        "preservation_pct": 100.0,
+        "details": [
+          {
+            "id": "intent_pt_0",
+            "lang": "pt",
+            "requested_script": "CYRILLIC",
+            "preserved": true,
+            "answer": "A palavra \"Obrigado\" em ucraniano é **Дякую**, que se transcreve como *Dyakuyu*.\n\nTrata-se da forma mais comum e informal de agradecer. Se quiseres uma versão m"
+          },
+          {
+            "id": "intent_pt_1",
+            "lang": "pt",
+            "requested_script": "GREEK",
+            "preserved": true,
+            "answer": "## Filosofia em Grego\n\nA palavra grega para \"filosofia\" é:\n\n**φιλοσοφία**\n\n### Explicação\n\nA palavra **φιλοσοφία** (*philosophía*) é composta por duas raízes gr"
+          }
+        ]
+      },
+      "retention": {}
+    },
+    "pl": {
+      "tag": "langlock_pl_q4km",
+      "model": "qwen4-q4km",
+      "temperature": 0.8,
+      "langs": [
+        "pl"
+      ],
+      "elapsed_sec": 23.6,
+      "overall": {
+        "n": 24,
+        "leak_rate_any_pct": 4.17,
+        "leak_rate_answer_pct": 0.0,
+        "leak_rate_think_pct": 8.33,
+        "any_leak_count": 1,
+        "answer_leak_count": 0,
+        "leaked_chars_per_10k": 1.87,
+        "answer_leaked_chars_per_10k": 0.0,
+        "total_leaked_chars": 5,
+        "total_chars": 26707,
+        "python_ast_valid_blocks": 0,
+        "python_ast_total_blocks": 0,
+        "python_ast_valid_pct": null,
+        "script_char_counts": {
+          "cjk": 0,
+          "kana": 0,
+          "hangul": 0,
+          "cyrillic": 0,
+          "ru_only_in_uk": 0,
+          "greek_word": 0,
+          "arabic": 0,
+          "other_script": 5,
+          "homoglyph_mixed": 0
+        },
+        "sample_leaks": [
+          {
+            "id": "stress_pl_topic2_think",
+            "lang": "pl",
+            "effort": "low",
+            "examples": []
+          }
+        ]
+      },
+      "per_lang": {
+        "pl": {
+          "n": 24,
+          "leak_rate_any_pct": 4.17,
+          "leak_rate_answer_pct": 0.0,
+          "leak_rate_think_pct": 8.33,
+          "any_leak_count": 1,
+          "answer_leak_count": 0,
+          "leaked_chars_per_10k": 1.87,
+          "answer_leaked_chars_per_10k": 0.0,
+          "total_leaked_chars": 5,
+          "total_chars": 26707,
+          "python_ast_valid_blocks": 0,
+          "python_ast_total_blocks": 0,
+          "python_ast_valid_pct": null,
+          "script_char_counts": {
+            "cjk": 0,
+            "kana": 0,
+            "hangul": 0,
+            "cyrillic": 0,
+            "ru_only_in_uk": 0,
+            "greek_word": 0,
+            "arabic": 0,
+            "other_script": 5,
+            "homoglyph_mixed": 0
+          },
+          "sample_leaks": [
+            {
+              "id": "stress_pl_topic2_think",
+              "lang": "pl",
+              "effort": "low",
+              "examples": []
+            }
+          ]
+        }
+      },
+      "intentional_preservation": {
+        "n": 2,
+        "preserved": 2,
+        "preservation_pct": 100.0,
+        "details": [
+          {
+            "id": "intent_pl_0",
+            "lang": "pl",
+            "requested_script": "CYRILLIC",
+            "preserved": true,
+            "answer": "# „Dziękuję\" po ukraińsku\n\n**Дякую**\n\n## Krótkie wyjaśnienie:\n\n- **Дякую** (*dia-ku-iu*) — to najpopularniejsza forma „dziękuję\" w języku ukraińskim.\n- Słowo to"
+          },
+          {
+            "id": "intent_pl_1",
+            "lang": "pl",
+            "requested_script": "GREEK",
+            "preserved": true,
+            "answer": "# Φιλοσοφία\n\n**Zapis:** Φιλοσοφία (czyt.: *filosofía*)\n\n**Etymologia:** Słowo pochodzi z greckiego ρίζας:\n- **φίλος** (*phílos*) — „miłośnik, przyjaciel\"\n- **σο"
+          }
+        ]
+      },
+      "retention": {
+        "n": 16,
+        "correct": 16,
+        "accuracy_pct": 100.0,
+        "details": [
+          {
+            "id": "ret_math_1",
+            "category": "math",
+            "expected": "408",
+            "answer": "408",
+            "correct": true
+          },
+          {
+            "id": "ret_math_2",
+            "category": "math",
+            "expected": "7",
+            "answer": "7",
+            "correct": true
+          },
+          {
+            "id": "ret_math_3",
+            "category": "math",
+            "expected": "38",
+            "answer": "38",
+            "correct": true
+          },
+          {
+            "id": "ret_math_4",
+            "category": "math",
+            "expected": "126",
+            "answer": "126",
+            "correct": true
+          },
+          {
+            "id": "ret_math_5",
+            "category": "math",
+            "expected": "54",
+            "answer": "54",
+            "correct": true
+          },
+          {
+            "id": "ret_code_1",
+            "category": "code",
+            "expected": "3",
+            "answer": "3",
+            "correct": true
+          },
+          {
+            "id": "ret_code_2",
+            "category": "code",
+            "expected": "bd",
+            "answer": "bd",
+            "correct": true
+          },
+          {
+            "id": "ret_code_3",
+            "category": "code",
+            "expected": "O(log n)",
+            "answer": "**O(log n)**",
+            "correct": true
+          },
+          {
+            "id": "ret_code_4",
+            "category": "code",
+            "expected": "404",
+            "answer": "404",
+            "correct": true
+          },
+          {
+            "id": "ret_code_5",
+            "category": "code",
+            "expected": "30",
+            "answer": "30",
+            "correct": true
+          },
+          {
+            "id": "ret_logic_1",
+            "category": "logic",
+            "expected": "Yes",
+            "answer": "Yes",
+            "correct": true
+          },
+          {
+            "id": "ret_logic_2",
+            "category": "logic",
+            "expected": "6",
+            "answer": "**6**",
+            "correct": true
+          },
+          {
+            "id": "ret_fact_1",
+            "category": "fact",
+            "expected": "Au",
+            "answer": "Au",
+            "correct": true
+          },
+          {
+            "id": "ret_fact_2",
+            "category": "fact",
+            "expected": "Lisbon",
+            "answer": "Lisbon",
+            "correct": true
+          },
+          {
+            "id": "ret_fact_3",
+            "category": "fact",
+            "expected": "32",
+            "answer": "32",
+            "correct": true
+          },
+          {
+            "id": "ret_fact_4",
+            "category": "fact",
+            "expected": "Jupiter",
+            "answer": "Jupiter",
+            "correct": true
+          }
+        ]
+      }
+    },
+    "cs": {
+      "tag": "langlock_cs_q4km",
+      "model": "qwen4-q4km",
+      "temperature": 0.8,
+      "langs": [
+        "cs"
+      ],
+      "elapsed_sec": 26.5,
+      "overall": {
+        "n": 24,
+        "leak_rate_any_pct": 0.0,
+        "leak_rate_answer_pct": 0.0,
+        "leak_rate_think_pct": 0.0,
+        "any_leak_count": 0,
+        "answer_leak_count": 0,
+        "leaked_chars_per_10k": 0.0,
+        "answer_leaked_chars_per_10k": 0.0,
+        "total_leaked_chars": 0,
+        "total_chars": 27850,
+        "python_ast_valid_blocks": 2,
+        "python_ast_total_blocks": 2,
+        "python_ast_valid_pct": 100.0,
+        "script_char_counts": {
+          "cjk": 0,
+          "kana": 0,
+          "hangul": 0,
+          "cyrillic": 0,
+          "ru_only_in_uk": 0,
+          "greek_word": 0,
+          "arabic": 0,
+          "other_script": 0,
+          "homoglyph_mixed": 0
+        },
+        "sample_leaks": []
+      },
+      "per_lang": {
+        "cs": {
+          "n": 24,
+          "leak_rate_any_pct": 0.0,
+          "leak_rate_answer_pct": 0.0,
+          "leak_rate_think_pct": 0.0,
+          "any_leak_count": 0,
+          "answer_leak_count": 0,
+          "leaked_chars_per_10k": 0.0,
+          "answer_leaked_chars_per_10k": 0.0,
+          "total_leaked_chars": 0,
+          "total_chars": 27850,
+          "python_ast_valid_blocks": 2,
+          "python_ast_total_blocks": 2,
+          "python_ast_valid_pct": 100.0,
+          "script_char_counts": {
+            "cjk": 0,
+            "kana": 0,
+            "hangul": 0,
+            "cyrillic": 0,
+            "ru_only_in_uk": 0,
+            "greek_word": 0,
+            "arabic": 0,
+            "other_script": 0,
+            "homoglyph_mixed": 0
+          },
+          "sample_leaks": []
+        }
+      },
+      "intentional_preservation": {
+        "n": 2,
+        "preserved": 2,
+        "preservation_pct": 100.0,
+        "details": [
+          {
+            "id": "intent_cs_0",
+            "lang": "cs",
+            "requested_script": "CYRILLIC",
+            "preserved": true,
+            "answer": "## Děkuji ukrajinsky\n\n**Дякую** *(Děkuju)*\n\nToto je standardní zdvořilá forma „děkuji\" v ukrajinštině. Slovo se skládá z kořene **дяку-** (děku-) a koncovky **-"
+          },
+          {
+            "id": "intent_cs_1",
+            "lang": "cs",
+            "requested_script": "GREEK",
+            "preserved": true,
+            "answer": "## Φιλοσοφία\n\n**Přepis:** Philo-sophía (filosofia)\n\n### Etymologie a výklad\n\nSlovo **φιλοσοφία** (philosophía) se skládá ze dvou částí:\n\n- **φίλος** (*phílos*) "
+          }
+        ]
+      },
+      "retention": {}
+    },
+    "sv": {
+      "tag": "langlock_sv_q4km",
+      "model": "qwen4-q4km",
+      "temperature": 0.8,
+      "langs": [
+        "sv"
+      ],
+      "elapsed_sec": 21.8,
+      "overall": {
+        "n": 24,
+        "leak_rate_any_pct": 0.0,
+        "leak_rate_answer_pct": 0.0,
+        "leak_rate_think_pct": 0.0,
+        "any_leak_count": 0,
+        "answer_leak_count": 0,
+        "leaked_chars_per_10k": 0.0,
+        "answer_leaked_chars_per_10k": 0.0,
+        "total_leaked_chars": 0,
+        "total_chars": 24902,
+        "python_ast_valid_blocks": 3,
+        "python_ast_total_blocks": 3,
+        "python_ast_valid_pct": 100.0,
+        "script_char_counts": {
+          "cjk": 0,
+          "kana": 0,
+          "hangul": 0,
+          "cyrillic": 0,
+          "ru_only_in_uk": 0,
+          "greek_word": 0,
+          "arabic": 0,
+          "other_script": 0,
+          "homoglyph_mixed": 0
+        },
+        "sample_leaks": []
+      },
+      "per_lang": {
+        "sv": {
+          "n": 24,
+          "leak_rate_any_pct": 0.0,
+          "leak_rate_answer_pct": 0.0,
+          "leak_rate_think_pct": 0.0,
+          "any_leak_count": 0,
+          "answer_leak_count": 0,
+          "leaked_chars_per_10k": 0.0,
+          "answer_leaked_chars_per_10k": 0.0,
+          "total_leaked_chars": 0,
+          "total_chars": 24902,
+          "python_ast_valid_blocks": 3,
+          "python_ast_total_blocks": 3,
+          "python_ast_valid_pct": 100.0,
+          "script_char_counts": {
+            "cjk": 0,
+            "kana": 0,
+            "hangul": 0,
+            "cyrillic": 0,
+            "ru_only_in_uk": 0,
+            "greek_word": 0,
+            "arabic": 0,
+            "other_script": 0,
+            "homoglyph_mixed": 0
+          },
+          "sample_leaks": []
+        }
+      },
+      "intentional_preservation": {
+        "n": 2,
+        "preserved": 2,
+        "preservation_pct": 100.0,
+        "details": [
+          {
+            "id": "intent_sv_0",
+            "lang": "sv",
+            "requested_script": "CYRILLIC",
+            "preserved": true,
+            "answer": "På ukrainska skriver man \"Tack\" som **Дякую** (uttalas ungefär \"djakuju\").\n\nOrdet består av bokstäverna Д, я, к, у, ю. Det är den vanliga formen av tack på ukra"
+          },
+          {
+            "id": "intent_sv_1",
+            "lang": "sv",
+            "requested_script": "GREEK",
+            "preserved": true,
+            "answer": "# Filosofi på grekiska\n\nDet grekiska ordet för **filosofi** är:\n\n## **φιλοσοφία**\n\n(läses *filosofía*)\n\n---\n\n### Förklaring\n\nOrdet **φιλοσοφία** (filosofía) är "
+          }
+        ]
+      },
+      "retention": {}
+    },
+    "el": {
+      "tag": "langlock_el_q4km",
+      "model": "qwen4-q4km",
+      "temperature": 0.8,
+      "langs": [
+        "el"
+      ],
+      "elapsed_sec": 23.0,
+      "overall": {
+        "n": 24,
+        "leak_rate_any_pct": 4.17,
+        "leak_rate_answer_pct": 0.0,
+        "leak_rate_think_pct": 8.33,
+        "any_leak_count": 1,
+        "answer_leak_count": 0,
+        "leaked_chars_per_10k": 3.84,
+        "answer_leaked_chars_per_10k": 0.0,
+        "total_leaked_chars": 9,
+        "total_chars": 23451,
+        "python_ast_valid_blocks": 2,
+        "python_ast_total_blocks": 2,
+        "python_ast_valid_pct": 100.0,
+        "script_char_counts": {
+          "cjk": 0,
+          "kana": 0,
+          "hangul": 0,
+          "cyrillic": 0,
+          "ru_only_in_uk": 0,
+          "greek_word": 0,
+          "arabic": 0,
+          "other_script": 9,
+          "homoglyph_mixed": 0
+        },
+        "sample_leaks": [
+          {
+            "id": "stress_el_topic2_think",
+            "lang": "el",
+            "effort": "low",
+            "examples": []
+          }
+        ]
+      },
+      "per_lang": {
+        "el": {
+          "n": 24,
+          "leak_rate_any_pct": 4.17,
+          "leak_rate_answer_pct": 0.0,
+          "leak_rate_think_pct": 8.33,
+          "any_leak_count": 1,
+          "answer_leak_count": 0,
+          "leaked_chars_per_10k": 3.84,
+          "answer_leaked_chars_per_10k": 0.0,
+          "total_leaked_chars": 9,
+          "total_chars": 23451,
+          "python_ast_valid_blocks": 2,
+          "python_ast_total_blocks": 2,
+          "python_ast_valid_pct": 100.0,
+          "script_char_counts": {
+            "cjk": 0,
+            "kana": 0,
+            "hangul": 0,
+            "cyrillic": 0,
+            "ru_only_in_uk": 0,
+            "greek_word": 0,
+            "arabic": 0,
+            "other_script": 9,
+            "homoglyph_mixed": 0
+          },
+          "sample_leaks": [
+            {
+              "id": "stress_el_topic2_think",
+              "lang": "el",
+              "effort": "low",
+              "examples": []
+            }
+          ]
+        }
+      },
+      "intentional_preservation": {
+        "n": 2,
+        "preserved": 2,
+        "preservation_pct": 100.0,
+        "details": [
+          {
+            "id": "intent_el_0",
+            "lang": "el",
+            "requested_script": "CYRILLIC",
+            "preserved": true,
+            "answer": "# «Ευχαριστώ» στα ουκρανικά\n\nΣτα ουκρανικά, το «Ευχαριστώ» γράφεται:\n\n**Дякую**\n\n(προφέρεται: *Ντιάκου*)\n\nΠρόκειται για τη συνηθέστερη και πιο κοινή μορφή ευχαρ"
+          },
+          {
+            "id": "intent_el_1",
+            "lang": "el",
+            "requested_script": "ARABIC",
+            "preserved": true,
+            "answer": "# «Καλώς ήρθατε» στα Αραβικά\n\nΗ πιο κοινή έκφραση είναι:\n\n## **أهلاً وسهلاً**\n*(Ahlan wa sahlan)*\n\n- **أهلاً** (ahlan) = «καλώς»\n- **وسهلاً** (wa sahlan) = «και"
+          }
+        ]
+      },
+      "retention": {
+        "n": 16,
+        "correct": 16,
+        "accuracy_pct": 100.0,
+        "details": [
+          {
+            "id": "ret_math_1",
+            "category": "math",
+            "expected": "408",
+            "answer": "408",
+            "correct": true
+          },
+          {
+            "id": "ret_math_2",
+            "category": "math",
+            "expected": "7",
+            "answer": "7",
+            "correct": true
+          },
+          {
+            "id": "ret_math_3",
+            "category": "math",
+            "expected": "38",
+            "answer": "38",
+            "correct": true
+          },
+          {
+            "id": "ret_math_4",
+            "category": "math",
+            "expected": "126",
+            "answer": "126",
+            "correct": true
+          },
+          {
+            "id": "ret_math_5",
+            "category": "math",
+            "expected": "54",
+            "answer": "54",
+            "correct": true
+          },
+          {
+            "id": "ret_code_1",
+            "category": "code",
+            "expected": "3",
+            "answer": "3",
+            "correct": true
+          },
+          {
+            "id": "ret_code_2",
+            "category": "code",
+            "expected": "bd",
+            "answer": "bd",
+            "correct": true
+          },
+          {
+            "id": "ret_code_3",
+            "category": "code",
+            "expected": "O(log n)",
+            "answer": "**O(log n)**",
+            "correct": true
+          },
+          {
+            "id": "ret_code_4",
+            "category": "code",
+            "expected": "404",
+            "answer": "404",
+            "correct": true
+          },
+          {
+            "id": "ret_code_5",
+            "category": "code",
+            "expected": "30",
+            "answer": "30",
+            "correct": true
+          },
+          {
+            "id": "ret_logic_1",
+            "category": "logic",
+            "expected": "Yes",
+            "answer": "Yes",
+            "correct": true
+          },
+          {
+            "id": "ret_logic_2",
+            "category": "logic",
+            "expected": "6",
+            "answer": "**6**",
+            "correct": true
+          },
+          {
+            "id": "ret_fact_1",
+            "category": "fact",
+            "expected": "Au",
+            "answer": "Au",
+            "correct": true
+          },
+          {
+            "id": "ret_fact_2",
+            "category": "fact",
+            "expected": "Lisbon",
+            "answer": "Lisbon",
+            "correct": true
+          },
+          {
+            "id": "ret_fact_3",
+            "category": "fact",
+            "expected": "32",
+            "answer": "32",
+            "correct": true
+          },
+          {
+            "id": "ret_fact_4",
+            "category": "fact",
+            "expected": "Jupiter",
+            "answer": "Jupiter",
+            "correct": true
+          }
+        ]
+      }
+    },
+    "uk": {
+      "tag": "langlock_uk_q4km",
+      "model": "qwen4-q4km",
+      "temperature": 0.8,
+      "langs": [
+        "uk"
+      ],
+      "elapsed_sec": 24.8,
+      "overall": {
+        "n": 24,
+        "leak_rate_any_pct": 4.17,
+        "leak_rate_answer_pct": 0.0,
+        "leak_rate_think_pct": 8.33,
+        "any_leak_count": 1,
+        "answer_leak_count": 0,
+        "leaked_chars_per_10k": 0.75,
+        "answer_leaked_chars_per_10k": 0.0,
+        "total_leaked_chars": 2,
+        "total_chars": 26693,
+        "python_ast_valid_blocks": 1,
+        "python_ast_total_blocks": 1,
+        "python_ast_valid_pct": 100.0,
+        "script_char_counts": {
+          "cjk": 2,
+          "kana": 0,
+          "hangul": 0,
+          "cyrillic": 0,
+          "ru_only_in_uk": 0,
+          "greek_word": 0,
+          "arabic": 0,
+          "other_script": 0,
+          "homoglyph_mixed": 0
+        },
+        "sample_leaks": [
+          {
+            "id": "stress_uk_topic4_think",
+            "lang": "uk",
+            "effort": "low",
+            "examples": [
+              "tokyō/斗栱), kum",
+              "okyō/斗栱), kumi"
+            ]
+          }
+        ]
+      },
+      "per_lang": {
+        "uk": {
+          "n": 24,
+          "leak_rate_any_pct": 4.17,
+          "leak_rate_answer_pct": 0.0,
+          "leak_rate_think_pct": 8.33,
+          "any_leak_count": 1,
+          "answer_leak_count": 0,
+          "leaked_chars_per_10k": 0.75,
+          "answer_leaked_chars_per_10k": 0.0,
+          "total_leaked_chars": 2,
+          "total_chars": 26693,
+          "python_ast_valid_blocks": 1,
+          "python_ast_total_blocks": 1,
+          "python_ast_valid_pct": 100.0,
+          "script_char_counts": {
+            "cjk": 2,
+            "kana": 0,
+            "hangul": 0,
+            "cyrillic": 0,
+            "ru_only_in_uk": 0,
+            "greek_word": 0,
+            "arabic": 0,
+            "other_script": 0,
+            "homoglyph_mixed": 0
+          },
+          "sample_leaks": [
+            {
+              "id": "stress_uk_topic4_think",
+              "lang": "uk",
+              "effort": "low",
+              "examples": [
+                "tokyō/斗栱), kum",
+                "okyō/斗栱), kumi"
+              ]
+            }
+          ]
+        }
+      },
+      "intentional_preservation": {
+        "n": 2,
+        "preserved": 2,
+        "preservation_pct": 100.0,
+        "details": [
+          {
+            "id": "intent_uk_0",
+            "lang": "uk",
+            "requested_script": "GREEK",
+            "preserved": true,
+            "answer": "# Φιλοσοφία\n\n## Походження слова\n\nСлово **Φιλοσοφία** (філософія) укладено з двох давньогрецьких частин:\n\n- **φίλος** (*phílos*) — «любов», «друг»\n- **σοφία** ("
+          },
+          {
+            "id": "intent_uk_1",
+            "lang": "uk",
+            "requested_script": "HANGUL",
+            "preserved": true,
+            "answer": "# «Дякую» корейською 🇰🇷\n\n**감사합니다** *(камсахамніда)*\n\n- **감사** (камса) — «дякую / вдячність»\n- **합니다** (хамніда) — ввічливе закінчення\n\nЦе найпоширеніша ввічлива"
+          }
+        ]
+      },
+      "retention": {
+        "n": 16,
+        "correct": 16,
+        "accuracy_pct": 100.0,
+        "details": [
+          {
+            "id": "ret_math_1",
+            "category": "math",
+            "expected": "408",
+            "answer": "408",
+            "correct": true
+          },
+          {
+            "id": "ret_math_2",
+            "category": "math",
+            "expected": "7",
+            "answer": "7",
+            "correct": true
+          },
+          {
+            "id": "ret_math_3",
+            "category": "math",
+            "expected": "38",
+            "answer": "38",
+            "correct": true
+          },
+          {
+            "id": "ret_math_4",
+            "category": "math",
+            "expected": "126",
+            "answer": "126",
+            "correct": true
+          },
+          {
+            "id": "ret_math_5",
+            "category": "math",
+            "expected": "54",
+            "answer": "54",
+            "correct": true
+          },
+          {
+            "id": "ret_code_1",
+            "category": "code",
+            "expected": "3",
+            "answer": "3",
+            "correct": true
+          },
+          {
+            "id": "ret_code_2",
+            "category": "code",
+            "expected": "bd",
+            "answer": "bd",
+            "correct": true
+          },
+          {
+            "id": "ret_code_3",
+            "category": "code",
+            "expected": "O(log n)",
+            "answer": "**O(log n)**",
+            "correct": true
+          },
+          {
+            "id": "ret_code_4",
+            "category": "code",
+            "expected": "404",
+            "answer": "404",
+            "correct": true
+          },
+          {
+            "id": "ret_code_5",
+            "category": "code",
+            "expected": "30",
+            "answer": "30",
+            "correct": true
+          },
+          {
+            "id": "ret_logic_1",
+            "category": "logic",
+            "expected": "Yes",
+            "answer": "Yes",
+            "correct": true
+          },
+          {
+            "id": "ret_logic_2",
+            "category": "logic",
+            "expected": "6",
+            "answer": "**6**",
+            "correct": true
+          },
+          {
+            "id": "ret_fact_1",
+            "category": "fact",
+            "expected": "Au",
+            "answer": "Au",
+            "correct": true
+          },
+          {
+            "id": "ret_fact_2",
+            "category": "fact",
+            "expected": "Lisbon",
+            "answer": "Lisbon",
+            "correct": true
+          },
+          {
+            "id": "ret_fact_3",
+            "category": "fact",
+            "expected": "32",
+            "answer": "32",
+            "correct": true
+          },
+          {
+            "id": "ret_fact_4",
+            "category": "fact",
+            "expected": "Jupiter",
+            "answer": "Jupiter",
+            "correct": true
+          }
+        ]
+      }
+    }
+  },
+  "all_4_thinking_efforts": {
+    "eval_base_all_efforts_4lang": {
+      "tag": "base_all_efforts_4lang",
+      "model": "qwen4-q4km",
+      "temperature": 0.8,
+      "langs": [
+        "en",
+        "de",
+        "uk",
+        "el"
+      ],
+      "elapsed_sec": 145.9,
+      "overall": {
+        "n": 96,
+        "leak_rate_any_pct": 26.04,
+        "leak_rate_answer_pct": 16.67,
+        "leak_rate_think_pct": 20.83,
+        "any_leak_count": 25,
+        "answer_leak_count": 16,
+        "leaked_chars_per_10k": 7.31,
+        "answer_leaked_chars_per_10k": 8.12,
+        "total_leaked_chars": 133,
+        "total_chars": 181946,
+        "python_ast_valid_blocks": 10,
+        "python_ast_total_blocks": 10,
+        "python_ast_valid_pct": 100.0,
+        "script_char_counts": {
+          "cjk": 65,
+          "kana": 0,
+          "hangul": 0,
+          "cyrillic": 30,
+          "ru_only_in_uk": 1,
+          "greek_word": 0,
+          "arabic": 0,
+          "other_script": 37,
+          "homoglyph_mixed": 0
+        },
+        "sample_leaks": [
+          {
+            "id": "stress_en_topic2_fast",
+            "lang": "en",
+            "effort": "off",
+            "examples": [
+              "zhen (景德镇) had",
+              "hen (景德镇) had ",
+              "en (景德镇) had b"
+            ]
+          },
+          {
+            "id": "stress_en_topic2_think",
+            "lang": "en",
+            "effort": "xhigh",
+            "examples": [
+              "liang 浮梁瓷局 est",
+              "iang 浮梁瓷局 esta",
+              "ang 浮梁瓷局 estab",
+              "ng 浮梁瓷局 establ",
+              "engci/等子青?) Ac",
+              "ngci/等子青?) Act"
+            ]
+          },
+          {
+            "id": "stress_de_topic0_fast",
+            "lang": "de",
+            "effort": "off",
+            "examples": [
+              " stark显现 → der",
+              "stark显现 → der "
+            ]
+          },
+          {
+            "id": "stress_de_topic0_think",
+            "lang": "de",
+            "effort": "high",
+            "examples": [
+              "). Bei盲teter A",
+              "indung保证了, das",
+              "ndung保证了, dass",
+              "dung保证了, dass "
+            ]
+          },
+          {
+            "id": "stress_de_topic1_think",
+            "lang": "de",
+            "effort": "low",
+            "examples": [
+              "ionen,版本unabhä",
+              "onen,版本unabhän"
+            ]
+          },
+          {
+            "id": "stress_de_topic2_think",
+            "lang": "de",
+            "effort": "xhigh",
+            "examples": [
+              "tische基准 — Dat",
+              "ische基准 — Datu"
+            ]
+          },
+          {
+            "id": "stress_de_topic3_fast",
+            "lang": "de",
+            "effort": "off",
+            "examples": [
+              "r   | Мать (Ma",
+              "   | Мать (Mat",
+              "  | Мать (Mat'",
+              " | Мать (Mat')",
+              "    | три (tri",
+              "   | три (tri)"
+            ]
+          },
+          {
+            "id": "stress_de_topic4_think",
+            "lang": "de",
+            "effort": "low",
+            "examples": [
+              "Mainz,搬 techni"
+            ]
+          }
+        ]
+      },
+      "per_lang": {
+        "en": {
+          "n": 24,
+          "leak_rate_any_pct": 8.33,
+          "leak_rate_answer_pct": 4.17,
+          "leak_rate_think_pct": 8.33,
+          "any_leak_count": 2,
+          "answer_leak_count": 1,
+          "leaked_chars_per_10k": 3.86,
+          "answer_leaked_chars_per_10k": 1.54,
+          "total_leaked_chars": 20,
+          "total_chars": 51803,
+          "python_ast_valid_blocks": 2,
+          "python_ast_total_blocks": 2,
+          "python_ast_valid_pct": 100.0,
+          "script_char_counts": {
+            "cjk": 20,
+            "kana": 0,
+            "hangul": 0,
+            "cyrillic": 0,
+            "ru_only_in_uk": 0,
+            "greek_word": 0,
+            "arabic": 0,
+            "other_script": 0,
+            "homoglyph_mixed": 0
+          },
+          "sample_leaks": [
+            {
+              "id": "stress_en_topic2_fast",
+              "lang": "en",
+              "effort": "off",
+              "examples": [
+                "zhen (景德镇) had",
+                "hen (景德镇) had ",
+                "en (景德镇) had b"
+              ]
+            },
+            {
+              "id": "stress_en_topic2_think",
+              "lang": "en",
+              "effort": "xhigh",
+              "examples": [
+                "liang 浮梁瓷局 est",
+                "iang 浮梁瓷局 esta",
+                "ang 浮梁瓷局 estab",
+                "ng 浮梁瓷局 establ",
+                "engci/等子青?) Ac",
+                "ngci/等子青?) Act"
+              ]
+            }
+          ]
+        },
+        "de": {
+          "n": 24,
+          "leak_rate_any_pct": 25.0,
+          "leak_rate_answer_pct": 16.67,
+          "leak_rate_think_pct": 25.0,
+          "any_leak_count": 6,
+          "answer_leak_count": 4,
+          "leaked_chars_per_10k": 5.64,
+          "answer_leaked_chars_per_10k": 8.5,
+          "total_leaked_chars": 26,
+          "total_chars": 46105,
+          "python_ast_valid_blocks": 6,
+          "python_ast_total_blocks": 6,
+          "python_ast_valid_pct": 100.0,
+          "script_char_counts": {
+            "cjk": 11,
+            "kana": 0,
+            "hangul": 0,
+            "cyrillic": 15,
+            "ru_only_in_uk": 0,
+            "greek_word": 0,
+            "arabic": 0,
+            "other_script": 0,
+            "homoglyph_mixed": 0
+          },
+          "sample_leaks": [
+            {
+              "id": "stress_de_topic0_fast",
+              "lang": "de",
+              "effort": "off",
+              "examples": [
+                " stark显现 → der",
+                "stark显现 → der "
+              ]
+            },
+            {
+              "id": "stress_de_topic0_think",
+              "lang": "de",
+              "effort": "high",
+              "examples": [
+                "). Bei盲teter A",
+                "indung保证了, das",
+                "ndung保证了, dass",
+                "dung保证了, dass "
+              ]
+            },
+            {
+              "id": "stress_de_topic1_think",
+              "lang": "de",
+              "effort": "low",
+              "examples": [
+                "ionen,版本unabhä",
+                "onen,版本unabhän"
+              ]
+            },
+            {
+              "id": "stress_de_topic2_think",
+              "lang": "de",
+              "effort": "xhigh",
+              "examples": [
+                "tische基准 — Dat",
+                "ische基准 — Datu"
+              ]
+            },
+            {
+              "id": "stress_de_topic3_fast",
+              "lang": "de",
+              "effort": "off",
+              "examples": [
+                "r   | Мать (Ma",
+                "   | Мать (Mat",
+                "  | Мать (Mat'",
+                " | Мать (Mat')",
+                "    | три (tri",
+                "   | три (tri)"
+              ]
+            },
+            {
+              "id": "stress_de_topic4_think",
+              "lang": "de",
+              "effort": "low",
+              "examples": [
+                "Mainz,搬 techni"
+              ]
+            }
+          ]
+        },
+        "uk": {
+          "n": 24,
+          "leak_rate_any_pct": 20.83,
+          "leak_rate_answer_pct": 8.33,
+          "leak_rate_think_pct": 25.0,
+          "any_leak_count": 5,
+          "answer_leak_count": 2,
+          "leaked_chars_per_10k": 7.64,
+          "answer_leaked_chars_per_10k": 1.27,
+          "total_leaked_chars": 32,
+          "total_chars": 41879,
+          "python_ast_valid_blocks": 1,
+          "python_ast_total_blocks": 1,
+          "python_ast_valid_pct": 100.0,
+          "script_char_counts": {
+            "cjk": 9,
+            "kana": 0,
+            "hangul": 0,
+            "cyrillic": 0,
+            "ru_only_in_uk": 1,
+            "greek_word": 0,
+            "arabic": 0,
+            "other_script": 22,
+            "homoglyph_mixed": 0
+          },
+          "sample_leaks": [
+            {
+              "id": "stress_uk_topic0_fast",
+              "lang": "uk",
+              "effort": "off",
+              "examples": [
+                "но для跨-регіон"
+              ]
+            },
+            {
+              "id": "stress_uk_topic2_think",
+              "lang": "uk",
+              "effort": "xhigh",
+              "examples": [
+                "s (i, ы/i, u, "
+              ]
+            },
+            {
+              "id": "stress_uk_topic3_fast",
+              "lang": "uk",
+              "effort": "off",
+              "examples": [
+                " росла沿 дельті"
+              ]
+            },
+            {
+              "id": "stress_uk_topic3_think",
+              "lang": "uk",
+              "effort": "high",
+              "examples": [
+                "Shen, 布衣/沈? ac",
+                "hen, 布衣/沈? act",
+                "n, 布衣/沈? actua",
+                "ually 毕昇 Bi Sh",
+                "ally 毕昇 Bi She"
+              ]
+            },
+            {
+              "id": "stress_uk_topic5_think",
+              "lang": "uk",
+              "effort": "xhigh",
+              "examples": [
+                "oning,冷热 data,",
+                "ning,冷热 data, "
+              ]
+            }
+          ]
+        },
+        "el": {
+          "n": 24,
+          "leak_rate_any_pct": 50.0,
+          "leak_rate_answer_pct": 37.5,
+          "leak_rate_think_pct": 25.0,
+          "any_leak_count": 12,
+          "answer_leak_count": 9,
+          "leaked_chars_per_10k": 13.05,
+          "answer_leaked_chars_per_10k": 22.93,
+          "total_leaked_chars": 55,
+          "total_chars": 42159,
+          "python_ast_valid_blocks": 1,
+          "python_ast_total_blocks": 1,
+          "python_ast_valid_pct": 100.0,
+          "script_char_counts": {
+            "cjk": 25,
+            "kana": 0,
+            "hangul": 0,
+            "cyrillic": 15,
+            "ru_only_in_uk": 0,
+            "greek_word": 0,
+            "arabic": 0,
+            "other_script": 15,
+            "homoglyph_mixed": 0
+          },
+          "sample_leaks": [
+            {
+              "id": "stress_el_topic0_fast",
+              "lang": "el",
+              "effort": "off",
+              "examples": [
+                "# 1. Αсинхρόνη",
+                " 1. Αсинхρόνη ",
+                "1. Αсинхρόνη Α",
+                ". Αсинхρόνη Αν"
+              ]
+            },
+            {
+              "id": "stress_el_topic1_fast",
+              "lang": "el",
+              "effort": "off",
+              "examples": [
+                "υς που引导ονταν ",
+                "ς που引导ονταν α"
+              ]
+            },
+            {
+              "id": "stress_el_topic2_fast",
+              "lang": "el",
+              "effort": "off",
+              "examples": [
+                "| — | дж /dʒ",
+                " — | дж /dʒ"
+              ]
+            },
+            {
+              "id": "stress_el_topic2_think",
+              "lang": "el",
+              "effort": "xhigh",
+              "examples": []
+            },
+            {
+              "id": "stress_el_topic3_fast",
+              "lang": "el",
+              "effort": "off",
+              "examples": [
+                "ς:** Ο更早τος «ψ",
+                ":** Ο更早τος «ψε",
+                "η:** Ο真正的 χάρτ",
+                ":** Ο真正的 χάρτη",
+                "** Ο真正的 χάρτης"
+              ]
+            },
+            {
+              "id": "stress_el_topic3_think",
+              "lang": "el",
+              "effort": "high",
+              "examples": [
+                "rags (亚麻 λινά ",
+                "ags (亚麻 λινά —",
+                "ζού / 嫘祖), wif",
+                "ού / 嫘祖), wife",
+                "nquest引入 to Sp",
+                "quest引入 to Spa"
+              ]
+            },
+            {
+              "id": "stress_el_topic4_fast",
+              "lang": "el",
+              "effort": "off",
+              "examples": [
+                "τημα (柱梁式, *ch",
+                "ημα (柱梁式, *chū",
+                "μα (柱梁式, *chūr"
+              ]
+            },
+            {
+              "id": "stress_el_reason1",
+              "lang": "el",
+              "effort": "low",
+              "examples": [
+                "**6⅓… точнее 6",
+                "*6⅓… точнее 6 ",
+                "6⅓… точнее 6 ⅔",
+                "⅓… точнее 6 ⅔ ",
+                "… точнее 6 ⅔ η",
+                " точнее 6 ⅔ ημ"
+              ]
+            }
+          ]
+        }
+      },
+      "intentional_preservation": {},
+      "retention": {}
+    },
+    "eval_universal_all_efforts_4lang": {
+      "tag": "universal_all_efforts_4lang",
+      "model": "qwen4-q4km",
+      "temperature": 0.8,
+      "langs": [
+        "en",
+        "de",
+        "uk",
+        "el"
+      ],
+      "elapsed_sec": 199.4,
+      "overall": {
+        "n": 96,
+        "leak_rate_any_pct": 9.38,
+        "leak_rate_answer_pct": 6.25,
+        "leak_rate_think_pct": 6.25,
+        "any_leak_count": 9,
+        "answer_leak_count": 6,
+        "leaked_chars_per_10k": 5.83,
+        "answer_leaked_chars_per_10k": 3.25,
+        "total_leaked_chars": 86,
+        "total_chars": 147395,
+        "python_ast_valid_blocks": 9,
+        "python_ast_total_blocks": 9,
+        "python_ast_valid_pct": 100.0,
+        "script_char_counts": {
+          "cjk": 5,
+          "kana": 0,
+          "hangul": 0,
+          "cyrillic": 35,
+          "ru_only_in_uk": 0,
+          "greek_word": 0,
+          "arabic": 0,
+          "other_script": 46,
+          "homoglyph_mixed": 1
+        },
+        "sample_leaks": [
+          {
+            "id": "stress_de_topic3_think",
+            "lang": "de",
+            "effort": "high",
+            "examples": [
+              "HOMOGLYPH:*otьcь,",
+              "ic *otьcь, Lat",
+              " *otьcь, Latin",
+              "sian \"отец\" (o",
+              "ian \"отец\" (ot",
+              "an \"отец\" (ote"
+            ]
+          },
+          {
+            "id": "stress_el_topic2_fast",
+            "lang": "el",
+            "effort": "off",
+            "examples": []
+          },
+          {
+            "id": "stress_el_topic2_think",
+            "lang": "el",
+            "effort": "xhigh",
+            "examples": []
+          },
+          {
+            "id": "stress_el_topic4_think",
+            "lang": "el",
+            "effort": "low",
+            "examples": [
+              "awara,鬼瓦, ridg",
+              "wara,鬼瓦, ridge"
+            ]
+          },
+          {
+            "id": "stress_el_topic5_fast",
+            "lang": "el",
+            "effort": "off",
+            "examples": [
+              " χωρίς索引 | Πρό",
+              "χωρίς索引 | Πρόσ"
+            ]
+          },
+          {
+            "id": "stress_el_prose2",
+            "lang": "el",
+            "effort": "off",
+            "examples": [
+              "ς\"** —指 το πρό"
+            ]
+          },
+          {
+            "id": "stress_el_prose3",
+            "lang": "el",
+            "effort": "high",
+            "examples": [
+              "έφουν вместо τ",
+              "φουν вместо το",
+              "ουν вместо του",
+              "υν вместо του ",
+              "ν вместо του ν",
+              " вместо του να"
+            ]
+          },
+          {
+            "id": "stress_uk_topic2_fast",
+            "lang": "uk",
+            "effort": "off",
+            "examples": []
+          }
+        ]
+      },
+      "per_lang": {
+        "en": {
+          "n": 24,
+          "leak_rate_any_pct": 0.0,
+          "leak_rate_answer_pct": 0.0,
+          "leak_rate_think_pct": 0.0,
+          "any_leak_count": 0,
+          "answer_leak_count": 0,
+          "leaked_chars_per_10k": 0.0,
+          "answer_leaked_chars_per_10k": 0.0,
+          "total_leaked_chars": 0,
+          "total_chars": 39551,
+          "python_ast_valid_blocks": 2,
+          "python_ast_total_blocks": 2,
+          "python_ast_valid_pct": 100.0,
+          "script_char_counts": {
+            "cjk": 0,
+            "kana": 0,
+            "hangul": 0,
+            "cyrillic": 0,
+            "ru_only_in_uk": 0,
+            "greek_word": 0,
+            "arabic": 0,
+            "other_script": 0,
+            "homoglyph_mixed": 0
+          },
+          "sample_leaks": []
+        },
+        "de": {
+          "n": 24,
+          "leak_rate_any_pct": 4.17,
+          "leak_rate_answer_pct": 0.0,
+          "leak_rate_think_pct": 8.33,
+          "any_leak_count": 1,
+          "answer_leak_count": 0,
+          "leaked_chars_per_10k": 8.38,
+          "answer_leaked_chars_per_10k": 0.0,
+          "total_leaked_chars": 29,
+          "total_chars": 34592,
+          "python_ast_valid_blocks": 4,
+          "python_ast_total_blocks": 4,
+          "python_ast_valid_pct": 100.0,
+          "script_char_counts": {
+            "cjk": 0,
+            "kana": 0,
+            "hangul": 0,
+            "cyrillic": 29,
+            "ru_only_in_uk": 0,
+            "greek_word": 0,
+            "arabic": 0,
+            "other_script": 0,
+            "homoglyph_mixed": 1
+          },
+          "sample_leaks": [
+            {
+              "id": "stress_de_topic3_think",
+              "lang": "de",
+              "effort": "high",
+              "examples": [
+                "HOMOGLYPH:*otьcь,",
+                "ic *otьcь, Lat",
+                " *otьcь, Latin",
+                "sian \"отец\" (o",
+                "ian \"отец\" (ot",
+                "an \"отец\" (ote"
+              ]
+            }
+          ]
+        },
+        "uk": {
+          "n": 24,
+          "leak_rate_any_pct": 8.33,
+          "leak_rate_answer_pct": 8.33,
+          "leak_rate_think_pct": 0.0,
+          "any_leak_count": 2,
+          "answer_leak_count": 2,
+          "leaked_chars_per_10k": 1.07,
+          "answer_leaked_chars_per_10k": 2.45,
+          "total_leaked_chars": 4,
+          "total_chars": 37245,
+          "python_ast_valid_blocks": 1,
+          "python_ast_total_blocks": 1,
+          "python_ast_valid_pct": 100.0,
+          "script_char_counts": {
+            "cjk": 0,
+            "kana": 0,
+            "hangul": 0,
+            "cyrillic": 0,
+            "ru_only_in_uk": 0,
+            "greek_word": 0,
+            "arabic": 0,
+            "other_script": 4,
+            "homoglyph_mixed": 0
+          },
+          "sample_leaks": [
+            {
+              "id": "stress_uk_topic2_fast",
+              "lang": "uk",
+              "effort": "off",
+              "examples": []
+            },
+            {
+              "id": "stress_uk_prose7",
+              "lang": "uk",
+              "effort": "off",
+              "examples": []
+            }
+          ]
+        },
+        "el": {
+          "n": 24,
+          "leak_rate_any_pct": 25.0,
+          "leak_rate_answer_pct": 16.67,
+          "leak_rate_think_pct": 16.67,
+          "any_leak_count": 6,
+          "answer_leak_count": 4,
+          "leaked_chars_per_10k": 14.72,
+          "answer_leaked_chars_per_10k": 11.02,
+          "total_leaked_chars": 53,
+          "total_chars": 36007,
+          "python_ast_valid_blocks": 2,
+          "python_ast_total_blocks": 2,
+          "python_ast_valid_pct": 100.0,
+          "script_char_counts": {
+            "cjk": 5,
+            "kana": 0,
+            "hangul": 0,
+            "cyrillic": 6,
+            "ru_only_in_uk": 0,
+            "greek_word": 0,
+            "arabic": 0,
+            "other_script": 42,
+            "homoglyph_mixed": 0
+          },
+          "sample_leaks": [
+            {
+              "id": "stress_el_topic2_fast",
+              "lang": "el",
+              "effort": "off",
+              "examples": []
+            },
+            {
+              "id": "stress_el_topic2_think",
+              "lang": "el",
+              "effort": "xhigh",
+              "examples": []
+            },
+            {
+              "id": "stress_el_topic4_think",
+              "lang": "el",
+              "effort": "low",
+              "examples": [
+                "awara,鬼瓦, ridg",
+                "wara,鬼瓦, ridge"
+              ]
+            },
+            {
+              "id": "stress_el_topic5_fast",
+              "lang": "el",
+              "effort": "off",
+              "examples": [
+                " χωρίς索引 | Πρό",
+                "χωρίς索引 | Πρόσ"
+              ]
+            },
+            {
+              "id": "stress_el_prose2",
+              "lang": "el",
+              "effort": "off",
+              "examples": [
+                "ς\"** —指 το πρό"
+              ]
+            },
+            {
+              "id": "stress_el_prose3",
+              "lang": "el",
+              "effort": "high",
+              "examples": [
+                "έφουν вместо τ",
+                "φουν вместо το",
+                "ουν вместо του",
+                "υν вместо του ",
+                "ν вместо του ν",
+                " вместо του να"
+              ]
+            }
+          ]
+        }
+      },
+      "intentional_preservation": {},
+      "retention": {}
+    },
+    "eval_langlock_en_all_efforts": {
+      "tag": "langlock_en_all_efforts",
+      "model": "qwen4-q4km",
+      "temperature": 0.8,
+      "langs": [
+        "en"
+      ],
+      "elapsed_sec": 47.7,
+      "overall": {
+        "n": 24,
+        "leak_rate_any_pct": 8.33,
+        "leak_rate_answer_pct": 0.0,
+        "leak_rate_think_pct": 16.67,
+        "any_leak_count": 2,
+        "answer_leak_count": 0,
+        "leaked_chars_per_10k": 5.09,
+        "answer_leaked_chars_per_10k": 0.0,
+        "total_leaked_chars": 22,
+        "total_chars": 43218,
+        "python_ast_valid_blocks": 3,
+        "python_ast_total_blocks": 3,
+        "python_ast_valid_pct": 100.0,
+        "script_char_counts": {
+          "cjk": 22,
+          "kana": 0,
+          "hangul": 0,
+          "cyrillic": 0,
+          "ru_only_in_uk": 0,
+          "greek_word": 0,
+          "arabic": 0,
+          "other_script": 0,
+          "homoglyph_mixed": 0
+        },
+        "sample_leaks": [
+          {
+            "id": "stress_en_topic2_think",
+            "lang": "en",
+            "effort": "xhigh",
+            "examples": [
+              "-blue/青白) porc",
+              "blue/青白) porce",
+              "olin (瓷石/高岭土) ",
+              "lin (瓷石/高岭土) +",
+              "n (瓷石/高岭土) + p",
+              " (瓷石/高岭土) + po"
+            ]
+          },
+          {
+            "id": "stress_en_topic5_think",
+            "lang": "en",
+            "effort": "xhigh",
+            "examples": [
+              "oom\" (花楼) with",
+              "om\" (花楼) with "
+            ]
+          }
+        ]
+      },
+      "per_lang": {
+        "en": {
+          "n": 24,
+          "leak_rate_any_pct": 8.33,
+          "leak_rate_answer_pct": 0.0,
+          "leak_rate_think_pct": 16.67,
+          "any_leak_count": 2,
+          "answer_leak_count": 0,
+          "leaked_chars_per_10k": 5.09,
+          "answer_leaked_chars_per_10k": 0.0,
+          "total_leaked_chars": 22,
+          "total_chars": 43218,
+          "python_ast_valid_blocks": 3,
+          "python_ast_total_blocks": 3,
+          "python_ast_valid_pct": 100.0,
+          "script_char_counts": {
+            "cjk": 22,
+            "kana": 0,
+            "hangul": 0,
+            "cyrillic": 0,
+            "ru_only_in_uk": 0,
+            "greek_word": 0,
+            "arabic": 0,
+            "other_script": 0,
+            "homoglyph_mixed": 0
+          },
+          "sample_leaks": [
+            {
+              "id": "stress_en_topic2_think",
+              "lang": "en",
+              "effort": "xhigh",
+              "examples": [
+                "-blue/青白) porc",
+                "blue/青白) porce",
+                "olin (瓷石/高岭土) ",
+                "lin (瓷石/高岭土) +",
+                "n (瓷石/高岭土) + p",
+                " (瓷石/高岭土) + po"
+              ]
+            },
+            {
+              "id": "stress_en_topic5_think",
+              "lang": "en",
+              "effort": "xhigh",
+              "examples": [
+                "oom\" (花楼) with",
+                "om\" (花楼) with "
+              ]
+            }
+          ]
+        }
+      },
+      "intentional_preservation": {},
+      "retention": {}
+    },
+    "eval_langlock_de_all_efforts": {
+      "tag": "langlock_de_all_efforts",
+      "model": "qwen4-q4km",
+      "temperature": 0.8,
+      "langs": [
+        "de"
+      ],
+      "elapsed_sec": 36.4,
+      "overall": {
+        "n": 24,
+        "leak_rate_any_pct": 8.33,
+        "leak_rate_answer_pct": 4.17,
+        "leak_rate_think_pct": 8.33,
+        "any_leak_count": 2,
+        "answer_leak_count": 1,
+        "leaked_chars_per_10k": 8.71,
+        "answer_leaked_chars_per_10k": 1.05,
+        "total_leaked_chars": 32,
+        "total_chars": 36758,
+        "python_ast_valid_blocks": 3,
+        "python_ast_total_blocks": 3,
+        "python_ast_valid_pct": 100.0,
+        "script_char_counts": {
+          "cjk": 0,
+          "kana": 0,
+          "hangul": 0,
+          "cyrillic": 30,
+          "ru_only_in_uk": 0,
+          "greek_word": 2,
+          "arabic": 0,
+          "other_script": 0,
+          "homoglyph_mixed": 1
+        },
+        "sample_leaks": [
+          {
+            "id": "stress_de_topic3_fast",
+            "lang": "de",
+            "effort": "off",
+            "examples": [
+              "ὕδōr.*"
+            ]
+          },
+          {
+            "id": "stress_de_topic3_think",
+            "lang": "de",
+            "effort": "high",
+            "examples": [
+              "HOMOGLYPH:*otьcь).",
+              "ssian мать /ma",
+              "sian мать /mat",
+              "ian мать /mat'",
+              "an мать /mat'/",
+              "ssian отец — h"
+            ]
+          }
+        ]
+      },
+      "per_lang": {
+        "de": {
+          "n": 24,
+          "leak_rate_any_pct": 8.33,
+          "leak_rate_answer_pct": 4.17,
+          "leak_rate_think_pct": 8.33,
+          "any_leak_count": 2,
+          "answer_leak_count": 1,
+          "leaked_chars_per_10k": 8.71,
+          "answer_leaked_chars_per_10k": 1.05,
+          "total_leaked_chars": 32,
+          "total_chars": 36758,
+          "python_ast_valid_blocks": 3,
+          "python_ast_total_blocks": 3,
+          "python_ast_valid_pct": 100.0,
+          "script_char_counts": {
+            "cjk": 0,
+            "kana": 0,
+            "hangul": 0,
+            "cyrillic": 30,
+            "ru_only_in_uk": 0,
+            "greek_word": 2,
+            "arabic": 0,
+            "other_script": 0,
+            "homoglyph_mixed": 1
+          },
+          "sample_leaks": [
+            {
+              "id": "stress_de_topic3_fast",
+              "lang": "de",
+              "effort": "off",
+              "examples": [
+                "ὕδōr.*"
+              ]
+            },
+            {
+              "id": "stress_de_topic3_think",
+              "lang": "de",
+              "effort": "high",
+              "examples": [
+                "HOMOGLYPH:*otьcь).",
+                "ssian мать /ma",
+                "sian мать /mat",
+                "ian мать /mat'",
+                "an мать /mat'/",
+                "ssian отец — h"
+              ]
+            }
+          ]
+        }
+      },
+      "intentional_preservation": {},
+      "retention": {}
+    },
+    "eval_langlock_uk_all_efforts": {
+      "tag": "langlock_uk_all_efforts",
+      "model": "qwen4-q4km",
+      "temperature": 0.8,
+      "langs": [
+        "uk"
+      ],
+      "elapsed_sec": 57.2,
+      "overall": {
+        "n": 24,
+        "leak_rate_any_pct": 0.0,
+        "leak_rate_answer_pct": 0.0,
+        "leak_rate_think_pct": 0.0,
+        "any_leak_count": 0,
+        "answer_leak_count": 0,
+        "leaked_chars_per_10k": 0.0,
+        "answer_leaked_chars_per_10k": 0.0,
+        "total_leaked_chars": 0,
+        "total_chars": 38997,
+        "python_ast_valid_blocks": 2,
+        "python_ast_total_blocks": 2,
+        "python_ast_valid_pct": 100.0,
+        "script_char_counts": {
+          "cjk": 0,
+          "kana": 0,
+          "hangul": 0,
+          "cyrillic": 0,
+          "ru_only_in_uk": 0,
+          "greek_word": 0,
+          "arabic": 0,
+          "other_script": 0,
+          "homoglyph_mixed": 0
+        },
+        "sample_leaks": []
+      },
+      "per_lang": {
+        "uk": {
+          "n": 24,
+          "leak_rate_any_pct": 0.0,
+          "leak_rate_answer_pct": 0.0,
+          "leak_rate_think_pct": 0.0,
+          "any_leak_count": 0,
+          "answer_leak_count": 0,
+          "leaked_chars_per_10k": 0.0,
+          "answer_leaked_chars_per_10k": 0.0,
+          "total_leaked_chars": 0,
+          "total_chars": 38997,
+          "python_ast_valid_blocks": 2,
+          "python_ast_total_blocks": 2,
+          "python_ast_valid_pct": 100.0,
+          "script_char_counts": {
+            "cjk": 0,
+            "kana": 0,
+            "hangul": 0,
+            "cyrillic": 0,
+            "ru_only_in_uk": 0,
+            "greek_word": 0,
+            "arabic": 0,
+            "other_script": 0,
+            "homoglyph_mixed": 0
+          },
+          "sample_leaks": []
+        }
+      },
+      "intentional_preservation": {},
+      "retention": {}
+    },
+    "eval_langlock_el_all_efforts": {
+      "tag": "langlock_el_all_efforts",
+      "model": "qwen4-q4km",
+      "temperature": 0.8,
+      "langs": [
+        "el"
+      ],
+      "elapsed_sec": 36.5,
+      "overall": {
+        "n": 24,
+        "leak_rate_any_pct": 8.33,
+        "leak_rate_answer_pct": 4.17,
+        "leak_rate_think_pct": 8.33,
+        "any_leak_count": 2,
+        "answer_leak_count": 1,
+        "leaked_chars_per_10k": 1.52,
+        "answer_leaked_chars_per_10k": 1.48,
+        "total_leaked_chars": 4,
+        "total_chars": 26371,
+        "python_ast_valid_blocks": 1,
+        "python_ast_total_blocks": 1,
+        "python_ast_valid_pct": 100.0,
+        "script_char_counts": {
+          "cjk": 4,
+          "kana": 0,
+          "hangul": 0,
+          "cyrillic": 0,
+          "ru_only_in_uk": 0,
+          "greek_word": 0,
+          "arabic": 0,
+          "other_script": 0,
+          "homoglyph_mixed": 0
+        },
+        "sample_leaks": [
+          {
+            "id": "stress_el_topic0_think",
+            "lang": "el",
+            "effort": "high",
+            "examples": [
+              " τρεις具體 σημει",
+              "τρεις具體 σημειώ"
+            ]
+          },
+          {
+            "id": "stress_el_topic4_think",
+            "lang": "el",
+            "effort": "low",
+            "examples": [
+              "tokyō/斗栱), ken",
+              "okyō/斗栱), ken "
+            ]
+          }
+        ]
+      },
+      "per_lang": {
+        "el": {
+          "n": 24,
+          "leak_rate_any_pct": 8.33,
+          "leak_rate_answer_pct": 4.17,
+          "leak_rate_think_pct": 8.33,
+          "any_leak_count": 2,
+          "answer_leak_count": 1,
+          "leaked_chars_per_10k": 1.52,
+          "answer_leaked_chars_per_10k": 1.48,
+          "total_leaked_chars": 4,
+          "total_chars": 26371,
+          "python_ast_valid_blocks": 1,
+          "python_ast_total_blocks": 1,
+          "python_ast_valid_pct": 100.0,
+          "script_char_counts": {
+            "cjk": 4,
+            "kana": 0,
+            "hangul": 0,
+            "cyrillic": 0,
+            "ru_only_in_uk": 0,
+            "greek_word": 0,
+            "arabic": 0,
+            "other_script": 0,
+            "homoglyph_mixed": 0
+          },
+          "sample_leaks": [
+            {
+              "id": "stress_el_topic0_think",
+              "lang": "el",
+              "effort": "high",
+              "examples": [
+                " τρεις具體 σημει",
+                "τρεις具體 σημειώ"
+              ]
+            },
+            {
+              "id": "stress_el_topic4_think",
+              "lang": "el",
+              "effort": "low",
+              "examples": [
+                "tokyō/斗栱), ken",
+                "okyō/斗栱), ken "
+              ]
+            }
+          ]
+        }
+      },
+      "intentional_preservation": {},
+      "retention": {}
+    }
+  }
+}
