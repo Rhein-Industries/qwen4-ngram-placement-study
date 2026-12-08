@@ -1,0 +1,56 @@
+{
+  "source_repo": "RadixArk/Qwen4-35B-A3B-NVFP4",
+  "source_rev": "b5e5f103",
+  "repos": {
+    "RheinIndustries/Qwen4-35B-A3B-EuroGEC-v2-NVFP4": {
+      "total_keys_shard10": 21230,
+      "non_mtp_keys_verified_bit_exact": 21204,
+      "mtp_keys_grafted_shard10": 26,
+      "mtp_keys_actually_changed": 26,
+      "mean_mtp_delta_l2": 7.83526,
+      "out_bytes": 4783456936,
+      "shard11_mtp_keys": 5,
+      "elapsed_sec": 358.0
+    },
+    "RheinIndustries/Qwen4-35B-A3B-EuroMT-v2-NVFP4": {
+      "total_keys_shard10": 21230,
+      "non_mtp_keys_verified_bit_exact": 21204,
+      "mtp_keys_grafted_shard10": 26,
+      "mtp_keys_actually_changed": 26,
+      "mean_mtp_delta_l2": 7.83526,
+      "out_bytes": 4783456936,
+      "shard11_mtp_keys": 5,
+      "elapsed_sec": 84.4
+    },
+    "RheinIndustries/Qwen4-35B-A3B-EuroGEC-QSA-NVFP4": {
+      "total_keys_shard10": 21230,
+      "non_mtp_keys_verified_bit_exact": 21204,
+      "mtp_keys_grafted_shard10": 26,
+      "mtp_keys_actually_changed": 26,
+      "mean_mtp_delta_l2": 7.83526,
+      "out_bytes": 4783456936,
+      "shard11_mtp_keys": 5,
+      "elapsed_sec": 85.8
+    },
+    "RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA-NVFP4": {
+      "total_keys_shard10": 21230,
+      "non_mtp_keys_verified_bit_exact": 21204,
+      "mtp_keys_grafted_shard10": 26,
+      "mtp_keys_actually_changed": 26,
+      "mean_mtp_delta_l2": 7.83526,
+      "out_bytes": 4783456936,
+      "shard11_mtp_keys": 5,
+      "elapsed_sec": 82.3
+    },
+    "RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-QSA-Shared-PLE-NVFP4": {
+      "total_keys_shard10": 21230,
+      "non_mtp_keys_verified_bit_exact": 21204,
+      "mtp_keys_grafted_shard10": 26,
+      "mtp_keys_actually_changed": 26,
+      "mean_mtp_delta_l2": 7.83526,
+      "out_bytes": 4783456936,
+      "shard11_mtp_keys": 5,
+      "elapsed_sec": 82.9
+    }
+  }
+}

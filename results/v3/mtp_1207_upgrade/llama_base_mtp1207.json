@@ -1,0 +1,17 @@
+{
+  "tag": "base_mtp1207",
+  "mode": "langlock",
+  "vram_used_gib": 23.42,
+  "total_generated_tokens": 2640,
+  "mean_decode_tok_s": 203.19,
+  "p50_decode_tok_s": 207.92,
+  "mean_prefill_tok_s": 195.73,
+  "draft_tokens": 3318,
+  "draft_accepted": 1510,
+  "draft_accept_rate_pct": 45.51,
+  "quality": {
+    "n_prompts": 12,
+    "any_leak_pct": 0.0,
+    "visible_leak_pct": 0.0
+  }
+}

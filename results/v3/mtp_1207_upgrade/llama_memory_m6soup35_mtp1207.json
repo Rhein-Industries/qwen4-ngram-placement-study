@@ -1,0 +1,45 @@
+{
+  "tag": "memory_m6soup35_mtp1207",
+  "mode": "memory",
+  "vram_used_gib": 23.46,
+  "total_generated_tokens": 406,
+  "mean_decode_tok_s": 184.09,
+  "p50_decode_tok_s": 183.3,
+  "mean_prefill_tok_s": 269.78,
+  "draft_tokens": 561,
+  "draft_accepted": 215,
+  "draft_accept_rate_pct": 38.32,
+  "quality": {
+    "exact_url_hits": "4/5",
+    "exact_url_pct": 80.0,
+    "fake_404_count": 0,
+    "fake_404_pct": 0.0,
+    "samples": [
+      {
+        "expected_url": "https://github.com/tailwindlabs/tailwindcss/releases/tag/v4.3.3",
+        "exact_hit": true,
+        "preview": "tailwindlabs/tailwindcss v4.3.3 was published on 2026-07-09. Main release highlight: Support --watch --poll[=ms] in CLI when filesystem event notification is un"
+      },
+      {
+        "expected_url": "https://github.com/oven-sh/bun/releases/tag/bun-v1.4.5",
+        "exact_hit": true,
+        "preview": "oven-sh/bun release bun-v1.4.5 was published on 2026-07-09. Main change: To install Bun v1.4.5 Windows: To upgrade to Bun v1.4.5: Read Bun v1.4.5's release note"
+      },
+      {
+        "expected_url": "https://github.com/duckdb/duckdb/releases/tag/v2.0.1",
+        "exact_hit": true,
+        "preview": "duckdb/duckdb release v2.0.1 was published on 2026-12-03. Main change: Merge pull request 21033 from @h4nsmuller/patch-1. Canonical URL: https://github.com/duck"
+      },
+      {
+        "expected_url": "https://github.com/ml-explore/mlx-lm/releases/tag/v0.32.2",
+        "exact_hit": true,
+        "preview": "ml-explore/mlx-lm v0.32.2 was published on 2026-11-19. Main release highlight: Honor the left-padding mask in MiniCPM3 and Phixtral batches by @bhaskargurram-ai"
+      },
+      {
+        "expected_url": "https://github.com/oven-sh/bun/releases/tag/bun-v1.4.4",
+        "exact_hit": false,
+        "preview": "I cannot verify that from my knowledge base and will not guess a URL."
+      }
+    ]
+  }
+}

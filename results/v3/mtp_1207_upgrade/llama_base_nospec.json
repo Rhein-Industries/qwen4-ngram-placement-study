@@ -1,0 +1,17 @@
+{
+  "tag": "base_nospec",
+  "mode": "langlock",
+  "vram_used_gib": 22.58,
+  "total_generated_tokens": 2640,
+  "mean_decode_tok_s": 192.04,
+  "p50_decode_tok_s": 191.97,
+  "mean_prefill_tok_s": 233.13,
+  "draft_tokens": 0,
+  "draft_accepted": 0,
+  "draft_accept_rate_pct": 0.0,
+  "quality": {
+    "n_prompts": 12,
+    "any_leak_pct": 8.3,
+    "visible_leak_pct": 8.3
+  }
+}

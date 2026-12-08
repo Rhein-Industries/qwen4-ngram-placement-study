@@ -49,7 +49,10 @@ Every production, architecture-ablation, specialist, and NVFP4 model in this stu
 - [`RheinIndustries/qwen4-ngram-placement-study`](https://huggingface.co/spaces/RheinIndustries/qwen4-ngram-placement-study)
 
 ### Public Models (`Apache-2.0`)
-See [`docs/HF_COMPATIBILITY_AND_MODEL_INDEX.md`](HF_COMPATIBILITY_AND_MODEL_INDEX.md) for full compatibility tables, exact YAML specs, and serving commands for every adapter, NVFP4 merge, and DFlash2 drafter.
+See [`docs/HF_COMPATIBILITY_AND_MODEL_INDEX.md`](HF_COMPATIBILITY_AND_MODEL_INDEX.md) for full compatibility tables, exact YAML specs (`base_model_relation`), `1207` MTP upgrade notes, `vLLM #72149` FP8 thinking-loop workaround, and serving commands for every adapter, NVFP4 merge, and DFlash2 drafter.
+
+### Companion Standalone Study
+- **Long-Term Factual & Verbatim Web-Citation Memory Placement:** [`Rhein-Industries/qwen4-longterm-memory-study`](https://github.com/Rhein-Industries/qwen4-longterm-memory-study) (Zero-Forgetting Cold-MoE Doc-Experts `72.67%` Exact URL / `0.00pp` forgetting, 40L Fact-vs-URL gradient heatmap, and [`RheinIndustries/Qwen4-35B-A3B-MemoryCitation-LoRA`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-MemoryCitation-LoRA)).
 
 ---
 

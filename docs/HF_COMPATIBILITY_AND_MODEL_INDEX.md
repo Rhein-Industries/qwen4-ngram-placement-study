@@ -33,6 +33,8 @@ All models below are published publicly under **Apache 2.0** under the [`RheinIn
 - **Training BF16 kernels (RTX PRO 6000 / H100 / B200):** `torch >= 2.14.1+cu130`, `flash-linear-attention >= 0.6.1`, `causal-conv1d >= 1.7.0`
 - **Serving NVFP4 on 1× RTX 5090 (`32 GB`, `sm_120a`):** `sglang` `main` + `flashinfer >= 0.7.5.post1` + `export MAX_JOBS=4` (on 128 GB RAM) + `qwen4_exp` `config.json` mirror (until SGLang aliases `qwen4_moe` natively).
 - **Important `Qwen4` Chat Template Note:** Always pass `reasoning_effort="off"` (or `enable_thinking=False`) for fast direct GEC/MT output, and `reasoning_effort="low"` for concise Short-CoT; remember `</think>` is a special control token — split in token-ID space *before* `skip_special_tokens=True`.
+- **⚠️ Upstream `vLLM` Bug `#72149` (Dec 2026):** `Qwen4-35B-A3B-FP8` under `vLLM` can drop `reasoning_tokens` to `0` and enter infinite multi-turn tool-call loops when `reasoning_effort` is `low`/`high` (works cleanly with `reasoning_effort="none"`/`"off"`). Prefer `reasoning_effort="off"` or SGLang for agentic FP8/NVFP4 tool-calling until `#72149` merges.
+- **Official Qwen4 `1207` MTP Update (`e45bb952` / `RadixArk@b5e5f103`, Dec 7–8, 2026):** Alibaba updated only the 31 `mtp.*` tensors (backbone weights bit-exact identical) for `+15–20%` faster speculative decoding (`+33%` on Apple Silicon MLX). All pure-LoRA GGUF/MLX adapters work zero-retraining on updated `1207` base checkpoints, and our `patch_nvfp4_mtp_1207.py` surgically grafts the 31 `mtp.*` tensors onto NVFP4 merges with SHA-256 bit-exact backbone verification.
 
 ---
 
@@ -72,10 +74,11 @@ All four pure-LoRA adapters (`0` `modules_to_save` full tensors) now include rea
 | [`Qwen4-35B-A3B-AsymDropIn-rsLoRA`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-AsymDropIn-rsLoRA) | `Qwen4-35B-A3B-AsymDropIn-rsLoRA-f16.gguf` | `31.7 MB` / `207` | `max_err=3.7e-6`, `cos=1.000000` |
 
 ```bash
-# Run directly with llama.cpp (e.g., Unsloth / ggml-org / bartowski Qwen4-35B-A3B GGUF)
+# Run directly with llama.cpp + official 1207 MTP speculative decode & SSD/RAM Engram offload
 llama-server \
-  -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL \
-  --lora Qwen4-35B-A3B-EuroPolyglot-LoRA-f16.gguf
+  -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M \
+  --lora Qwen4-35B-A3B-EuroPolyglot-LoRA-f16.gguf \
+  --spec-type draft-mtp -ngl 99 -fa on --jinja --port 18080
 
 # Or convert any custom pure-LoRA Qwen4-35B-A3B PEFT adapter (supports rsLoRA + rank_pattern + fused attn_qkv_gate!)
 python scripts/v3/convert_qwen4_lora_to_gguf.py ./my_qwen4_peft_adapter \
@@ -99,7 +102,10 @@ hf download RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA --include "mlx/*" --
 mlx_lm.generate --model mlx-community/Qwen4-35B-A3B-4bit --adapter-path ./euro-lora/mlx --prompt "..."
 
 # Or convert any custom pure-LoRA Qwen4-35B-A3B PEFT adapter to MLX:
-python scripts/v3/convert_qwen4_lora_to_mlx.py ./my_qwen4_peft_adapter --out-dir ./my_qwen4_mlx
+#   --runtime mlx-lm  -> model.layers.* (mlx-lm, PR #2140 qwen4_moe -> qwen4_exp)
+#   --runtime mlx-vlm -> language_model.model.layers.* (mlx-vlm, oMLX, unsloth/Qwen4-35B-A3B-MLX-4bit)
+python scripts/v3/convert_qwen4_lora_to_mlx.py ./my_qwen4_peft_adapter --out-dir ./my_qwen4_mlx --runtime mlx-lm
+python scripts/v3/convert_qwen4_lora_to_mlx.py ./my_qwen4_peft_adapter --out-dir ./my_qwen4_mlx_vlm --runtime mlx-vlm
 ```
 
 ### Surgically Merging Any Adapter (Including `rsLoRA` + `rank_pattern`) Onto NVFP4

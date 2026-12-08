@@ -1,0 +1,17 @@
+{
+  "tag": "eurolanglock_mtp1207",
+  "mode": "langlock",
+  "vram_used_gib": 23.44,
+  "total_generated_tokens": 2402,
+  "mean_decode_tok_s": 156.66,
+  "p50_decode_tok_s": 177.2,
+  "mean_prefill_tok_s": 165.3,
+  "draft_tokens": 3101,
+  "draft_accepted": 1348,
+  "draft_accept_rate_pct": 43.47,
+  "quality": {
+    "n_prompts": 12,
+    "any_leak_pct": 0.0,
+    "visible_leak_pct": 0.0
+  }
+}

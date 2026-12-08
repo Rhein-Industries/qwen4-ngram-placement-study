@@ -439,6 +439,15 @@ class TestQwen4V3Speedups(unittest.TestCase):
             self.assertEqual(tuple(sd["model.layers.3.self_attn.q_proj.lora_b"].shape), (8, 32))
             self.assertTrue(torch.allclose(sd["model.layers.3.self_attn.q_proj.lora_a"][:, 4:], torch.zeros(16, 4)))
 
+            # Verify mlx-vlm / oMLX / unsloth Qwen4-35B-A3B-MLX-4bit nested language_model prefix
+            out_vlm = root / "mlx_vlm"
+            rep_vlm = convert_qwen4_peft_to_mlx(ad, out_vlm, dtype="f32", runtime="mlx-vlm")
+            self.assertEqual(rep_vlm["layer_prefix"], "language_model.model.layers")
+            sd_vlm = load_file(str(out_vlm / "adapters.safetensors"))
+            self.assertIn("language_model.model.layers.3.self_attn.q_proj.lora_a", sd_vlm)
+            self.assertIn("language_model.model.layers.11.self_attn.q_proj.lora_b", sd_vlm)
+            self.assertLess(rep_vlm["max_abs_delta_err"], 1e-5)
+
 
 if __name__ == "__main__":
     unittest.main()

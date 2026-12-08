@@ -50,9 +50,17 @@ def convert_qwen4_peft_to_mlx(
     dtype: str = "bf16",
     total_layers: int = 40,
     base_model_hint: str = "mlx-community/Qwen4-35B-A3B-4bit",
+    runtime: str = "mlx-lm",
 ) -> dict:
-    """Convert a pure-LoRA Qwen4-35B-A3B PEFT adapter directory to native `mlx-lm` adapter format."""
+    """Convert a pure-LoRA Qwen4-35B-A3B PEFT adapter directory to native MLX adapter format.
+
+    Supports both:
+      - `runtime="mlx-lm"`  -> `model.layers.{i}.*` (`mlx-lm`, PR #2140 `qwen4_moe` -> `qwen4_exp`)
+      - `runtime="mlx-vlm"` -> `language_model.model.layers.{i}.*` (`mlx-vlm`, `oMLX`, `unsloth/Qwen4-35B-A3B-MLX-4bit`)
+    """
     assert dtype in ("bf16", "f16", "f32"), f"Unsupported dtype: {dtype}"
+    assert runtime in ("mlx-lm", "mlx-vlm"), f"Unsupported runtime: {runtime}"
+    layer_prefix = "language_model.model.layers" if runtime == "mlx-vlm" else "model.layers"
     torch_dtype = {"bf16": torch.bfloat16, "f16": torch.float16, "f32": torch.float32}[dtype]
 
     adapter_dir = Path(adapter_dir)
@@ -139,7 +147,7 @@ def convert_qwen4_peft_to_mlx(
             min_cos = min(min_cos, cos)
         max_abs_err = max(max_abs_err, err)
 
-        prefix = f"model.layers.{bid}.{suf}"
+        prefix = f"{layer_prefix}.{bid}.{suf}"
         mlx_tensors[f"{prefix}.lora_a"] = a_cast
         mlx_tensors[f"{prefix}.lora_b"] = b_cast
 
@@ -164,6 +172,8 @@ def convert_qwen4_peft_to_mlx(
         "adapter_dir": str(adapter_dir),
         "out_dir": str(out_dir),
         "dtype": dtype,
+        "runtime": runtime,
+        "layer_prefix": layer_prefix,
         "fine_tune_type": "lora",
         "num_layers": num_layers,
         "target_rank": target_rank,
@@ -183,6 +193,7 @@ def main() -> int:
     ap.add_argument("adapter_dir", type=Path, help="PEFT adapter directory")
     ap.add_argument("--out-dir", type=Path, required=True, help="Output MLX adapter directory")
     ap.add_argument("--dtype", choices=["bf16", "f16", "f32"], default="bf16")
+    ap.add_argument("--runtime", choices=["mlx-lm", "mlx-vlm"], default="mlx-lm", help="Target MLX runtime key layout (model.layers vs language_model.model.layers)")
     ap.add_argument("--base-model-hint", default="mlx-community/Qwen4-35B-A3B-4bit")
     args = ap.parse_args()
 
@@ -191,6 +202,7 @@ def main() -> int:
         args.out_dir,
         dtype=args.dtype,
         base_model_hint=args.base_model_hint,
+        runtime=args.runtime,
     )
     print(json.dumps(rep, indent=2))
     return 0
