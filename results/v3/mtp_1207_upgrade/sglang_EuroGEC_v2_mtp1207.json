@@ -1,0 +1,16 @@
+{
+  "tag": "EuroGEC_v2_mtp1207",
+  "workload": "gec",
+  "n_requests": 24,
+  "total_tokens": 510,
+  "weighted_decode_tok_s": 424.84,
+  "p50_decode_tok_s": 429.84,
+  "p50_ttft_ms": 97.4,
+  "p50_itl_ms": 2.33,
+  "spec_accept_length_tau": 3.45,
+  "vram_used_gib": 30.15,
+  "metrics_delta": {
+    "accepted": 0.0,
+    "verify_ct": 0.0
+  }
+}

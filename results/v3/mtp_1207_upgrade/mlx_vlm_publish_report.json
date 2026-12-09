@@ -1,0 +1,26 @@
+{
+  "RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA": {
+    "adapters_uploaded": 1,
+    "total_tensors": 640
+  },
+  "RheinIndustries/Qwen4-35B-A3B-EuroGEC-QSA": {
+    "adapters_uploaded": 1,
+    "total_tensors": 100
+  },
+  "RheinIndustries/Qwen4-35B-A3B-MidQSA-D1": {
+    "adapters_uploaded": 1,
+    "total_tensors": 40
+  },
+  "RheinIndustries/Qwen4-35B-A3B-AsymDropIn-rsLoRA": {
+    "adapters_uploaded": 1,
+    "total_tensors": 478
+  },
+  "RheinIndustries/Qwen4-35B-A3B-MemoryCitation-LoRA": {
+    "adapters_uploaded": 2,
+    "total_tensors": 400
+  },
+  "RheinIndustries/Qwen4-35B-A3B-EuroLangLock-LoRA": {
+    "adapters_uploaded": 13,
+    "total_tensors": 4784
+  }
+}

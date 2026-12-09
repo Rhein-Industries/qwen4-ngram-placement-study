@@ -1,0 +1,16 @@
+{
+  "tag": "EuroMT_v2_mtp1207",
+  "workload": "mt",
+  "n_requests": 24,
+  "total_tokens": 561,
+  "weighted_decode_tok_s": 306.32,
+  "p50_decode_tok_s": 327.87,
+  "p50_ttft_ms": 69.1,
+  "p50_itl_ms": 3.05,
+  "spec_accept_length_tau": 2.75,
+  "vram_used_gib": 30.08,
+  "metrics_delta": {
+    "accepted": 0.0,
+    "verify_ct": 0.0
+  }
+}
