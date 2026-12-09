@@ -393,6 +393,7 @@
       <a href="#ch1-speed">Ch.1 Speed</a>
       <a href="#ch2-arch">Ch.2 Arch</a>
       <a href="#ch3-v2">Ch.3 v2 &amp; Soup</a>
+      <a href="#ch4-1207">Ch.4 &amp; 1207 MTP</a>
       <a href="#playbook">Tuning Playbook</a>
       <a href="#playbook-5090">5090 Playbook</a>
       <a href="#reference">Reference</a>
@@ -401,7 +402,7 @@
   </header>
 
   <section class="hero">
-    <div class="eyebrow">Empirical Study · Phases 1–4 + Chapters 1–3 Raw Engineering Report · 7 Dec 2026</div>
+    <div class="eyebrow">Empirical Study · Phases 1–4 + Chapters 1–4 Raw Engineering Report · Updated 8 Dec 2026 (<code>1207</code> MTP)</div>
     <h1>Where Does <code>Qwen4-35B-A3B</code> Actually React — and How Far Can Public Fine-Tuning, Rewarded Soups &amp; 1× RTX 5090 Serving Go?</h1>
     <p class="subtitle">
       A complete, unfiltered end-to-end causal study across every subsystem of <strong>Qwen4-35B-A3B</strong>
@@ -413,9 +414,9 @@
       (<strong><code>0.7779</code> 12L F0.5, <code>2.22%</code> OE, <code>99.2%</code> JSON, <code>97.5%</code> retention</strong>).
     </p>
     <div class="meta-strip">
-      <span><strong>Training &amp; Serving:</strong> <code>3.02×</code> Lossless BF16 + Zero-Error Surgical <code>NVFP4</code> (<code>305–309 tok/s</code> MTP3) + <code>llama.cpp</code> GGUF &amp; <code>mlx-lm</code> LoRAs</span>
+      <span><strong>Training &amp; Serving:</strong> <code>3.02×</code> Lossless BF16 + Zero-Error Surgical <code>NVFP4</code> (<code>305–309 tok/s</code> MTP3, <strong><code>429.84 tok/s</code></strong> with <code>1207</code> MTP) + <code>llama.cpp</code> GGUF, <code>mlx-lm</code> &amp; <code>mlx-vlm</code> LoRAs</span>
       <span><strong>Hardware &amp; Cost:</strong> <code>96 GB RTX PRO 6000</code> + <code>32 GB RTX 5090 sm_120a</code> · Entire Ch.1–3 Campaign: <code>$36.42</code></span>
-      <span><strong>15 Public HF Models:</strong> <code>EuroGEC-v2</code> · <code>EuroMT-v2</code> · <code>AsymPeak-rsLoRA</code> · <code>P0/P1/P2</code> (PEFT + NVFP4 + 4 GGUF + 4 MLX)</span>
+      <span><strong>15 Public HF Models:</strong> <code>EuroGEC-v2</code> · <code>EuroMT-v2</code> · <code>AsymPeak-rsLoRA</code> · <code>P0/P1/P2</code> · 6 pure-LoRA repos (<code>19</code> adapters in PEFT + GGUF + <code>mlx/</code> + <code>mlx_vlm/</code>)</span>
       <span><strong>100% Public Suite:</strong> <code>480</code> 12L GEC + <code>120</code> JSON GEC + <code>396</code> 66-Pair MT + <code>40</code> Retention (<code>CC BY-SA 4.0</code>), from the public <a class="hf-link" href="https://huggingface.co/datasets/RheinIndustries/EuroGEC-Real-12L" target="_blank" rel="noopener">EuroGEC-Real-12L</a> and <a class="hf-link" href="https://huggingface.co/datasets/RheinIndustries/EuroMT-Clean-12L" target="_blank" rel="noopener">EuroMT-Clean-12L</a> datasets</span>
     </div>
   </section>
@@ -1236,7 +1237,7 @@
       <div class="kpi emerald">
         <div class="kpi-label">Open Ecosystem · Apache-2.0</div>
         <div class="kpi-val">15 HF · GGUF · MLX</div>
-        <div class="kpi-desc">15 compatibility-configured HF repos + 4 verified <code>llama.cpp</code> GGUF LoRAs + 4 Metal-verified <code>mlx-lm</code> adapters + 6 raw cloud-agent docs + live HF Space — entire Ch.1–3 compute: <strong><code>$36.42</code></strong>!</div>
+        <div class="kpi-desc">15 compatibility-configured HF repos + 6 pure-LoRA repos (<code>19</code> adapters) with <code>llama.cpp</code> GGUF, <code>mlx/</code> and <code>mlx_vlm/</code> builds + 6 raw cloud-agent docs + live HF Space — entire Ch.1–3 compute: <strong><code>$36.42</code></strong>!</div>
       </div>
     </div>
 
@@ -1357,6 +1358,92 @@
   </section>
 
   <!-- SECTION 13: INTERACTIVE FINE-TUNING & FAST-SERVING PLAYBOOK -->
+  <!-- CHAPTER 4, 1207 MTP UPGRADE, PURE-LORA RUNTIMES & COMPANION STUDY -->
+  <section id="ch4-1207">
+    <div class="sec-head">
+      <div>
+        <h2>Chapter 4 &amp; the <code>1207</code> MTP Upgrade: <code>EuroLangLock</code>, Faster Speculative Decoding &amp; Four Adapter Formats</h2>
+        <p class="sec-lead">On Dec 7–8, 2026 Alibaba updated only the <code>31</code> <code>mtp.*</code> speculative-decoding tensors of <code>Qwen/Qwen4-35B-A3B</code> (<code>e45bb952</code>; NVFP4 mirror <code>RadixArk/Qwen4-35B-A3B-NVFP4@b5e5f103</code>). We grafted them onto all 5 published <code>-NVFP4</code> repos without retraining and re-ran live RTX 5090 benchmarks on SGLang and <code>llama-server</code>. Raw data: <code>results/v3/mtp_1207_upgrade/</code>.</p>
+      </div>
+    </div>
+
+    <div class="kpi-grid" style="margin-top:0;margin-bottom:20px">
+      <div class="kpi cobalt">
+        <div class="kpi-label">EuroGEC-v2-NVFP4 · SGLang MTP3</div>
+        <div class="kpi-val">429.84 tok/s</div>
+        <div class="kpi-desc"><strong>+40.8%</strong> vs pre-<code>1207</code> (<code>305.18</code>), <code>τ = 3.45</code>, <code>2.33 ms</code> p50 ITL, <code>30.15 GiB</code>.</div>
+      </div>
+      <div class="kpi emerald">
+        <div class="kpi-label">EuroMT-v2-NVFP4 · SGLang MTP3</div>
+        <div class="kpi-val">327.87 tok/s</div>
+        <div class="kpi-desc"><strong>+27.0%</strong> vs pre-<code>1207</code> (<code>258.23</code>), <code>τ = 2.75</code>, <code>3.05 ms</code> p50 ITL, <code>30.08 GiB</code>.</div>
+      </div>
+      <div class="kpi amber">
+        <div class="kpi-label">Backbone after the graft</div>
+        <div class="kpi-val">21,204 / 21,204</div>
+        <div class="kpi-desc">Non-MTP tensors in the rewritten shard 10 are bit-exact (<code>torch.equal</code>) in all 5 repos; shards 1–9 are not rewritten. <code>26 + 5</code> <code>mtp.*</code> tensors grafted, <code>mean Δ L2 = 7.83526</code>.</div>
+      </div>
+      <div class="kpi crimson">
+        <div class="kpi-label">EuroLangLock universal · llama-server</div>
+        <div class="kpi-val">177.20 tok/s · 0.0%</div>
+        <div class="kpi-desc"><code>UD-Q4_K_M</code> + <code>--spec-type draft-mtp</code>: <code>43.47%</code> draft accept, <code>0.0%</code> visible / <code>0.0%</code> any cross-script leak on <code>12</code> prompts.</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="chart-title"><span>12A. SGLang <code>MTP3</code> (<code>NEXTN 3/1/4</code>) before vs after <code>1207</code>, C=1</span><span class="badge b-pos">+40.8% GEC · +27.0% MT</span></div>
+        <p class="chart-sub">p50 decode tok/s on 1× RTX 5090, <code>24</code> requests per workload. Pre-<code>1207</code>: <code>results/v3/ch3_nvfp4_verify/</code>. Requires the 4-field <code>qwen4_exp</code> config mirror (<code>architectures</code>, <code>model_type</code>, <code>text_config.model_type = "qwen4_exp_text"</code>, <code>vision_config.model_type</code>).</p>
+        <div id="mtp1207SglChart"><svg viewBox="0 0 520 132" width="100%" role="img"><text x="182" y="22" text-anchor="end" font-size="10.8" font-weight="600" fill="var(--ink)">EuroGEC-v2 · pre-1207</text><rect x="190" y="9" width="159.2" height="19" rx="2" fill="var(--c-grey)" opacity=".9" onmousemove="showTip(event,'<strong>EuroGEC-v2 · pre-1207</strong><br>GEC p50 decode, τ 2.35')" onmouseleave="hideTip()"/><text x="355.2" y="22" font-size="10.5" font-family="var(--mono)" font-weight="700" fill="var(--ink)">305.18 tok/s</text><text x="182" y="52" text-anchor="end" font-size="10.8" font-weight="600" fill="var(--ink)">EuroGEC-v2 · 1207 MTP</text><rect x="190" y="39" width="224.3" height="19" rx="2" fill="var(--c-blue)" opacity=".9" onmousemove="showTip(event,'<strong>EuroGEC-v2 · 1207 MTP</strong><br>GEC p50 decode, τ 3.45, +40.8%')" onmouseleave="hideTip()"/><text x="420.3" y="52" font-size="10.5" font-family="var(--mono)" font-weight="700" fill="var(--ink)">429.84 tok/s</text><text x="182" y="82" text-anchor="end" font-size="10.8" font-weight="600" fill="var(--ink)">EuroMT-v2 · pre-1207</text><rect x="190" y="69" width="134.7" height="19" rx="2" fill="var(--c-grey)" opacity=".9" onmousemove="showTip(event,'<strong>EuroMT-v2 · pre-1207</strong><br>MT p50 decode, τ 2.25')" onmouseleave="hideTip()"/><text x="330.7" y="82" font-size="10.5" font-family="var(--mono)" font-weight="700" fill="var(--ink)">258.23 tok/s</text><text x="182" y="112" text-anchor="end" font-size="10.8" font-weight="600" fill="var(--ink)">EuroMT-v2 · 1207 MTP</text><rect x="190" y="99" width="171.1" height="19" rx="2" fill="var(--c-green)" opacity=".9" onmousemove="showTip(event,'<strong>EuroMT-v2 · 1207 MTP</strong><br>MT p50 decode, τ 2.75, +27.0%')" onmouseleave="hideTip()"/><text x="367.1" y="112" font-size="10.5" font-family="var(--mono)" font-weight="700" fill="var(--ink)">327.87 tok/s</text></svg></div>
+      </div>
+      <div class="card">
+        <div class="chart-title"><span>12B. <code>llama-server</code> <code>UD-Q4_K_M</code> + <code>--spec-type draft-mtp</code> with GGUF LoRAs</span><span class="badge b-info">Zero retraining</span></div>
+        <p class="chart-sub">p50 decode tok/s on 1× RTX 5090 with <code>unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M</code>. Hover a bar for draft acceptance and the quality gate.</p>
+        <div id="mtp1207LlamaChart"><svg viewBox="0 0 520 132" width="100%" role="img"><text x="182" y="22" text-anchor="end" font-size="10.8" font-weight="600" fill="var(--ink)">Base · no speculation</text><rect x="190" y="9" width="200.3" height="19" rx="2" fill="var(--c-grey)" opacity=".9" onmousemove="showTip(event,'<strong>Base · no speculation</strong><br>8.3% visible leak · 22.58 GiB')" onmouseleave="hideTip()"/><text x="396.3" y="22" font-size="10.5" font-family="var(--mono)" font-weight="700" fill="var(--ink)">191.97 tok/s</text><text x="182" y="52" text-anchor="end" font-size="10.8" font-weight="600" fill="var(--ink)">Base + draft-mtp</text><rect x="190" y="39" width="217.0" height="19" rx="2" fill="var(--c-blue)" opacity=".9" onmousemove="showTip(event,'<strong>Base + draft-mtp</strong><br>45.51% draft accept · 0.0% leak')" onmouseleave="hideTip()"/><text x="413.0" y="52" font-size="10.5" font-family="var(--mono)" font-weight="700" fill="var(--ink)">207.92 tok/s</text><text x="182" y="82" text-anchor="end" font-size="10.8" font-weight="600" fill="var(--ink)">+ EuroLangLock universal</text><rect x="190" y="69" width="184.9" height="19" rx="2" fill="var(--c-violet)" opacity=".9" onmousemove="showTip(event,'<strong>+ EuroLangLock universal</strong><br>43.47% draft accept · 0.0% any leak')" onmouseleave="hideTip()"/><text x="380.9" y="82" font-size="10.5" font-family="var(--mono)" font-weight="700" fill="var(--ink)">177.20 tok/s</text><text x="182" y="112" text-anchor="end" font-size="10.8" font-weight="600" fill="var(--ink)">+ MemoryCitation M6_Soup35</text><rect x="190" y="99" width="191.3" height="19" rx="2" fill="var(--c-amber)" opacity=".9" onmousemove="showTip(event,'<strong>+ MemoryCitation M6_Soup35</strong><br>38.32% draft accept · 4/5 exact URLs · 0 Fake-404')" onmouseleave="hideTip()"/><text x="387.3" y="112" font-size="10.5" font-family="var(--mono)" font-weight="700" fill="var(--ink)">183.30 tok/s</text></svg></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <div class="chart-title"><span>12C. Live <code>1207</code> results</span><span class="badge b-muted">results/v3/mtp_1207_upgrade/</span></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th class="l">Runtime · config</th><th class="r">p50 decode</th><th class="r">Speculation</th><th class="r">VRAM</th><th class="l">Quality gate</th></tr></thead>
+        <tbody>
+          <tr><td class="l w">SGLang · <code>EuroGEC-v2-NVFP4</code> (GEC)</td><td class="r"><code>429.84</code> (was <code>305.18</code>)</td><td class="r"><code>τ = 3.45</code></td><td class="r"><code>30.15 GiB</code></td><td class="l">Backbone unchanged; <code>97.4 ms</code> p50 TTFT</td></tr>
+          <tr><td class="l w">SGLang · <code>EuroMT-v2-NVFP4</code> (MT)</td><td class="r"><code>327.87</code> (was <code>258.23</code>)</td><td class="r"><code>τ = 2.75</code></td><td class="r"><code>30.08 GiB</code></td><td class="l">Backbone unchanged; <code>69.1 ms</code> p50 TTFT</td></tr>
+          <tr><td class="l w"><code>llama-server</code> · base, no speculation</td><td class="r"><code>191.97</code></td><td class="r">—</td><td class="r"><code>22.58 GiB</code></td><td class="l"><code>8.3%</code> visible leak</td></tr>
+          <tr><td class="l w"><code>llama-server</code> · base + <code>draft-mtp</code></td><td class="r"><code>207.92</code> (<code>+8.3%</code>)</td><td class="r"><code>45.51%</code> accept</td><td class="r"><code>23.42 GiB</code></td><td class="l"><code>0.0%</code> leak</td></tr>
+          <tr><td class="l w"><code>llama-server</code> · + <code>gguf/qwen4-langlock-universal.gguf</code></td><td class="r"><code>177.20</code></td><td class="r"><code>43.47%</code> accept</td><td class="r"><code>23.44 GiB</code></td><td class="l"><code>0.0%</code> visible / <code>0.0%</code> any leak</td></tr>
+          <tr><td class="l w"><code>llama-server</code> · + <code>gguf/M6_Soup35-f16.gguf</code></td><td class="r"><code>183.30</code></td><td class="r"><code>38.32%</code> accept</td><td class="r"><code>23.46 GiB</code></td><td class="l"><code>4/5</code> exact 2026 URLs, abstains on the 5th, <code>0</code> Fake-404s</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="grid-2" style="margin-top:20px">
+      <div class="card">
+        <div class="chart-title"><span>12D. Chapter 4 · <code>EuroLangLock</code> (12 EU languages + universal)</span><span class="badge b-pos">13 adapters</span></div>
+        <p class="chart-sub">Quantization-proof script-lock pure-LoRAs (<code>7.67M</code> params) for <code>UD-Q4_K_M</code>. Full write-up: <code>docs/EUROLANGLOCK_STUDY.md</code>; raw data: <code>results/eurolanglock_q4km_summary.json</code>.</p>
+        <ul class="ref-list">
+          <li>Cross-script leaks on <code>288</code> held-out prompts: <strong><code>16.3% → 5.2%</code></strong> any, <strong><code>10.1% → 2.1%</code></strong> visible with per-language adapters.</li>
+          <li><code>9/12</code> languages at <code>0.0%</code> visible leaks, <code>0/288</code> broken words, <code>100%</code> Python AST, retention and intentional foreign-script preservation.</li>
+          <li><code>uk</code>: <code>0.00%</code> leaks across all four thinking levels (<code>off/low/high/xhigh</code>).</li>
+          <li>Live on <code>1207</code> <code>llama-server</code>: <strong><code>177.20 tok/s</code></strong> p50, <code>43.47%</code> draft accept, <code>0.0%</code> leaks.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="chart-title"><span>12E. Six pure-LoRA repos in four formats</span><span class="badge b-pos">19 adapters</span></div>
+        <p class="chart-sub">Every repo ships PEFT, GGUF, <code>mlx/</code> and <code>mlx_vlm/</code>. <code>mlx/</code> targets <code>mlx-lm</code> (<code>model.layers.*</code>); <code>mlx_vlm/</code> targets <code>mlx-vlm</code>, <code>oMLX</code> and <code>unsloth/Qwen4-35B-A3B-MLX-4bit</code> (<code>language_model.model.layers.*</code>). Counts: <code>mlx_vlm_publish_report.json</code>.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th class="l">Hugging Face repo</th><th class="r">Adapters</th><th class="r"><code>mlx_vlm/</code> tensors</th></tr></thead>
+          <tbody><tr><td class="l w"><a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA" target="_blank" rel="noopener"><code>Qwen4-35B-A3B-EuroPolyglot-LoRA</code></a></td><td class="r"><code>1</code></td><td class="r"><code>640</code></td></tr><tr><td class="l w"><a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroGEC-QSA" target="_blank" rel="noopener"><code>Qwen4-35B-A3B-EuroGEC-QSA</code></a></td><td class="r"><code>1</code></td><td class="r"><code>100</code></td></tr><tr><td class="l w"><a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-MidQSA-D1" target="_blank" rel="noopener"><code>Qwen4-35B-A3B-MidQSA-D1</code></a></td><td class="r"><code>1</code></td><td class="r"><code>40</code></td></tr><tr><td class="l w"><a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-AsymDropIn-rsLoRA" target="_blank" rel="noopener"><code>Qwen4-35B-A3B-AsymDropIn-rsLoRA</code></a></td><td class="r"><code>1</code></td><td class="r"><code>478</code></td></tr><tr><td class="l w"><a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-MemoryCitation-LoRA" target="_blank" rel="noopener"><code>Qwen4-35B-A3B-MemoryCitation-LoRA</code></a></td><td class="r"><code>2</code></td><td class="r"><code>400</code></td></tr><tr><td class="l w"><a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroLangLock-LoRA" target="_blank" rel="noopener"><code>Qwen4-35B-A3B-EuroLangLock-LoRA</code></a></td><td class="r"><code>13</code></td><td class="r"><code>4,784</code></td></tr><tr><td class="l w"><strong>Total</strong></td><td class="r"><strong><code>19</code></strong></td><td class="r"><strong><code>6,442</code></strong></td></tr></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="callout emerald">
+      <strong>Companion study · Long-term factual &amp; verbatim URL memory.</strong> The memory-placement experiments now live in their own repository, <a class="hf-link" href="https://github.com/Rhein-Industries/qwen4-longterm-memory-study" target="_blank" rel="noopener">Rhein-Industries/qwen4-longterm-memory-study</a>, with adapters at <a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-MemoryCitation-LoRA" target="_blank" rel="noopener">RheinIndustries/Qwen4-35B-A3B-MemoryCitation-LoRA</a>. On <code>150</code> unseen paraphrases, <strong><code>M4_ColdMoE_Router</code></strong> reaches <strong><code>72.67%</code> exact URL</strong> (base <code>2.67%</code>) with <strong><code>0%</code> Fake-404</strong> and <strong><code>0.00pp</code> forgetting</strong> (<code>95.83%</code> retention), and the pure drop-in <strong><code>M6_Soup35</code></strong> (<code>22.3 MB</code>) reaches <strong><code>61.33%</code></strong> exact URL with <code>0%</code> Fake-404.
+    </div>
+  </section>
+
   <section id="playbook">
     <div class="sec-head">
       <div>
@@ -1401,12 +1488,17 @@
 <li><strong>Serving NVFP4 on 1× RTX 5090</strong> (32 GB, <code>sm_120a</code>): <code>sglang</code> <code>main</code> + <code>flashinfer &gt;= 0.7.5.post1</code> + <code>export MAX_JOBS=4</code> (on 128 GB RAM) + a <code>qwen4_exp</code> <code>config.json</code> mirror, until SGLang aliases <code>qwen4_moe</code> natively.</li>
 <li><strong>Chat template:</strong> pass <code>reasoning_effort="off"</code> (or <code>enable_thinking=False</code>) for fast direct GEC/MT output and <code>reasoning_effort="low"</code> for concise Short-CoT. <code>&lt;/think&gt;</code> is a special control token, so split in token-ID space before <code>skip_special_tokens=True</code>.</li>
 </ul></div></details>
-    <details class="card ref" open><summary><span class="ref-title">Apple Silicon: native <code>mlx-lm</code> LoRA adapters</span><span class="badge b-muted">4 adapters</span><span class="ref-chev" aria-hidden="true"></span></summary><div class="ref-body"><p class="chart-sub">All four pure-LoRA adapters ship a Metal-verified MLX adapter in an <code>mlx/</code> subfolder (<code>mlx/adapter_config.json</code> + <code>mlx/adapters.safetensors</code>), kept apart from the root <code>adapter_config.json</code> so PEFT and MLX never collide. They work with <code>mlx-community/Qwen4-35B-A3B-4bit</code>, <code>unsloth/Qwen4-35B-A3B-MLX-4bit</code>, <code>mlx-community/Qwen4-35B-A3B-oQ4e-mtp</code>, and the 6-bit and 8-bit builds.</p><pre class="recipe"># Download only the mlx/ subfolder and hot-load with mlx-lm (no merge required)
+    <details class="card ref" open><summary><span class="ref-title">Apple Silicon: <code>mlx/</code> (<code>mlx-lm</code>) &amp; <code>mlx_vlm/</code> (<code>mlx-vlm</code>) LoRA adapters</span><span class="badge b-muted">6 repos · 19 adapters</span><span class="ref-chev" aria-hidden="true"></span></summary><div class="ref-body"><p class="chart-sub">All 6 pure-LoRA repos (<code>19</code> adapters) ship both <code>mlx/</code> (<code>model.layers.*</code>, for <code>mlx-lm</code>) and <code>mlx_vlm/</code> (<code>language_model.model.layers.*</code>, for <code>mlx-vlm</code> / <code>oMLX</code>). The table lists the original four; <code>MemoryCitation-LoRA</code> and <code>EuroLangLock-LoRA</code> are in the Chapter 4 section above. Each ships a Metal-verified MLX adapter in an <code>mlx/</code> subfolder (<code>mlx/adapter_config.json</code> + <code>mlx/adapters.safetensors</code>), kept apart from the root <code>adapter_config.json</code> so PEFT and MLX never collide. They work with <code>mlx-community/Qwen4-35B-A3B-4bit</code>, <code>unsloth/Qwen4-35B-A3B-MLX-4bit</code>, <code>mlx-community/Qwen4-35B-A3B-oQ4e-mtp</code>, and the 6-bit and 8-bit builds.</p><pre class="recipe"># Download only the mlx/ subfolder and hot-load with mlx-lm (no merge required)
 hf download RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA --include "mlx/*" --local-dir ./euro-lora
 mlx_lm.generate --model mlx-community/Qwen4-35B-A3B-4bit --adapter-path ./euro-lora/mlx --prompt "..."
 
-# Or convert any custom pure-LoRA Qwen4-35B-A3B PEFT adapter to MLX
-python scripts/v3/convert_qwen4_lora_to_mlx.py ./my_qwen4_peft_adapter --out-dir ./my_qwen4_mlx</pre><div class="table-wrap"><table class="ref-table"><thead><tr><th class="l">Hugging Face Repo</th><th class="l"><code>mlx/</code> Subfolder (<code>BF16</code>)</th><th class="r">Pairs / Rank / Scale</th><th class="r">Verified Error vs PyTorch</th></tr></thead><tbody><tr><td class="l w"><a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA/tree/main/mlx" target="_blank" rel="noopener"><code>Qwen4-35B-A3B-EuroPolyglot-LoRA</code></a></td><td class="l"><code>mlx/adapters.safetensors</code> (<code>41.3 MB</code>)</td><td class="r"><code>320</code> / <code>r=16</code> / <code>scale=2.0</code></td><td class="r"><code>max_err=0.0</code>, <code>cos=0.9999995</code></td></tr><tr><td class="l w"><a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroGEC-QSA/tree/main/mlx" target="_blank" rel="noopener"><code>Qwen4-35B-A3B-EuroGEC-QSA</code></a></td><td class="l"><code>mlx/adapters.safetensors</code> (<code>7.4 MB</code>)</td><td class="r"><code>50</code> / <code>r=16</code> / <code>scale=2.0</code></td><td class="r"><code>max_err=0.0</code>, <code>cos=1.000000</code></td></tr><tr><td class="l w"><a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-MidQSA-D1/tree/main/mlx" target="_blank" rel="noopener"><code>Qwen4-35B-A3B-MidQSA-D1</code></a></td><td class="l"><code>mlx/adapters.safetensors</code> (<code>3.0 MB</code>)</td><td class="r"><code>20</code> / <code>r=16</code> / <code>scale=2.0</code></td><td class="r"><code>max_err=0.0</code>, <code>cos=1.000000</code></td></tr><tr><td class="l w"><a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-AsymDropIn-rsLoRA/tree/main/mlx" target="_blank" rel="noopener"><code>Qwen4-35B-A3B-AsymDropIn-rsLoRA</code></a></td><td class="l"><code>mlx/adapters.safetensors</code> (<code>62.2 MB</code>)</td><td class="r"><code>239</code> / <code>r=32</code> (padded <code>rsLoRA</code>) / <code>scale=1.0</code></td><td class="r"><code>max_err=3.0e-5</code>, <code>cos=0.9999983</code></td></tr></tbody></table></div></div></details>
+# mlx-vlm / oMLX / unsloth MLX-4bit: use the mlx_vlm/ subfolder
+hf download RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA --include "mlx_vlm/*" --local-dir ./euro-lora
+mlx_vlm.generate --model unsloth/Qwen4-35B-A3B-MLX-4bit --adapter-path ./euro-lora/mlx_vlm --prompt "..."
+
+# Or convert any custom pure-LoRA Qwen4-35B-A3B PEFT adapter (--runtime mlx-lm | mlx-vlm)
+python scripts/v3/convert_qwen4_lora_to_mlx.py ./my_qwen4_peft_adapter --out-dir ./my_qwen4_mlx --runtime mlx-lm
+python scripts/v3/convert_qwen4_lora_to_mlx.py ./my_qwen4_peft_adapter --out-dir ./my_qwen4_mlx_vlm --runtime mlx-vlm</pre><div class="table-wrap"><table class="ref-table"><thead><tr><th class="l">Hugging Face Repo</th><th class="l"><code>mlx/</code> Subfolder (<code>BF16</code>)</th><th class="r">Pairs / Rank / Scale</th><th class="r">Verified Error vs PyTorch</th></tr></thead><tbody><tr><td class="l w"><a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA/tree/main/mlx" target="_blank" rel="noopener"><code>Qwen4-35B-A3B-EuroPolyglot-LoRA</code></a></td><td class="l"><code>mlx/adapters.safetensors</code> (<code>41.3 MB</code>)</td><td class="r"><code>320</code> / <code>r=16</code> / <code>scale=2.0</code></td><td class="r"><code>max_err=0.0</code>, <code>cos=0.9999995</code></td></tr><tr><td class="l w"><a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroGEC-QSA/tree/main/mlx" target="_blank" rel="noopener"><code>Qwen4-35B-A3B-EuroGEC-QSA</code></a></td><td class="l"><code>mlx/adapters.safetensors</code> (<code>7.4 MB</code>)</td><td class="r"><code>50</code> / <code>r=16</code> / <code>scale=2.0</code></td><td class="r"><code>max_err=0.0</code>, <code>cos=1.000000</code></td></tr><tr><td class="l w"><a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-MidQSA-D1/tree/main/mlx" target="_blank" rel="noopener"><code>Qwen4-35B-A3B-MidQSA-D1</code></a></td><td class="l"><code>mlx/adapters.safetensors</code> (<code>3.0 MB</code>)</td><td class="r"><code>20</code> / <code>r=16</code> / <code>scale=2.0</code></td><td class="r"><code>max_err=0.0</code>, <code>cos=1.000000</code></td></tr><tr><td class="l w"><a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-AsymDropIn-rsLoRA/tree/main/mlx" target="_blank" rel="noopener"><code>Qwen4-35B-A3B-AsymDropIn-rsLoRA</code></a></td><td class="l"><code>mlx/adapters.safetensors</code> (<code>62.2 MB</code>)</td><td class="r"><code>239</code> / <code>r=32</code> (padded <code>rsLoRA</code>) / <code>scale=1.0</code></td><td class="r"><code>max_err=3.0e-5</code>, <code>cos=0.9999983</code></td></tr></tbody></table></div></div></details>
     <details class="card ref"><summary><span class="ref-title"><code>llama.cpp</code>: verified <code>F16</code> GGUF LoRAs</span><span class="badge b-muted">4 adapters</span><span class="ref-chev" aria-hidden="true"></span></summary><div class="ref-body"><p class="chart-sub">The same four adapters as ready-to-run GGUF LoRAs inside their Hugging Face repos, checked against PyTorch FP32.</p><div class="table-wrap"><table class="ref-table"><thead><tr><th class="l">Hugging Face Repo</th><th class="l">Included <code>llama.cpp</code> GGUF LoRA</th><th class="r">Size / Pairs</th><th class="r">Verified Error vs PyTorch</th></tr></thead><tbody><tr><td class="l w"><a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA" target="_blank" rel="noopener"><code>Qwen4-35B-A3B-EuroPolyglot-LoRA</code></a></td><td class="l"><code>Qwen4-35B-A3B-EuroPolyglot-LoRA-f16.gguf</code></td><td class="r"><code>53.2 MB</code> / <code>270</code></td><td class="r"><code>max_err=0.0</code>, <code>cos=0.999999</code></td></tr><tr><td class="l w"><a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroGEC-QSA" target="_blank" rel="noopener"><code>Qwen4-35B-A3B-EuroGEC-QSA</code></a></td><td class="l"><code>Qwen4-35B-A3B-EuroGEC-QSA-f16.gguf</code></td><td class="r"><code>8.0 MB</code> / <code>60</code></td><td class="r"><code>max_err=0.0</code>, <code>cos=1.000000</code></td></tr><tr><td class="l w"><a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-MidQSA-D1" target="_blank" rel="noopener"><code>Qwen4-35B-A3B-MidQSA-D1</code></a></td><td class="l"><code>Qwen4-35B-A3B-MidQSA-D1-f16.gguf</code></td><td class="r"><code>3.2 MB</code> / <code>24</code></td><td class="r"><code>max_err=0.0</code>, <code>cos=1.000000</code></td></tr><tr><td class="l w"><a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-AsymDropIn-rsLoRA" target="_blank" rel="noopener"><code>Qwen4-35B-A3B-AsymDropIn-rsLoRA</code></a></td><td class="l"><code>Qwen4-35B-A3B-AsymDropIn-rsLoRA-f16.gguf</code></td><td class="r"><code>31.7 MB</code> / <code>207</code></td><td class="r"><code>max_err=3.7e-6</code>, <code>cos=1.000000</code></td></tr></tbody></table></div></div></details>
 
     <h3 class="ref-group">Chapter 1 · Training speed</h3>
@@ -1428,7 +1520,7 @@ python scripts/v3/convert_qwen4_lora_to_mlx.py ./my_qwen4_peft_adapter --out-dir
   </section>
 
   <footer>
-    <span>Rhein Industries · Qwen4 Research Report (Phases 1–4 + Chapters 1–3 Raw Study · <a class="hf-link" href="https://github.com/Rhein-Industries/qwen4-ngram-placement-study" target="_blank" rel="noopener">GitHub Repo &amp; Cloud-Agent Docs</a>)</span>
+    <span>Rhein Industries · Qwen4 Research Report (Phases 1–4 + Chapters 1–4 Raw Study · <a class="hf-link" href="https://github.com/Rhein-Industries/qwen4-ngram-placement-study" target="_blank" rel="noopener">GitHub Repo &amp; Cloud-Agent Docs</a>)</span>
     <span>Flagship v2 Releases: <a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroGEC-v2-NVFP4" target="_blank" rel="noopener">EuroGEC-v2-NVFP4 (0.7779!)</a> · <a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroMT-v2-NVFP4" target="_blank" rel="noopener">EuroMT-v2-NVFP4 (62.77!)</a> · <a class="hf-link" href="https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA" target="_blank" rel="noopener">EuroPolyglot-LoRA (+GGUF)</a></span>
   </footer>
 </div>
@@ -2901,11 +2993,11 @@ python3 -m sglang.launch_server \\
   },
   {
     id: "mlx",
-    title: "Apple Silicon mlx-lm LoRA",
-    sub: "Metal-verified · 4 ready adapters",
+    title: "Apple Silicon mlx-lm + mlx-vlm LoRA",
+    sub: "6 repos · 19 adapters · mlx/ + mlx_vlm/",
     badge: '<span class="badge b-info">★ Native MLX LoRA adapters</span>',
     heading: "Hot-Load the Pure-LoRA Adapters on a Mac with mlx-lm",
-    body: "All four pure-LoRA HF repos ship an `mlx/` subfolder (`adapter_config.json` + `adapters.safetensors`) verified against PyTorch (cosine `0.9999983–1.000000`). It sits apart from the root PEFT config, loads on `mlx-community/Qwen4-35B-A3B-4bit` and the 6-bit / 8-bit builds, and needs no merge.",
+    body: "All 6 pure-LoRA HF repos (19 adapters) ship `mlx/` for mlx-lm and `mlx_vlm/` for mlx-vlm / oMLX. The `mlx/` subfolder (`adapter_config.json` + `adapters.safetensors`) verified against PyTorch (cosine `0.9999983–1.000000`). It sits apart from the root PEFT config, loads on `mlx-community/Qwen4-35B-A3B-4bit` and the 6-bit / 8-bit builds, and needs no merge.",
     code: `# 4 Ready-to-Load mlx-lm adapters on Hugging Face (mlx/adapters.safetensors):
 #   RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA   (41.3 MB · 320 pairs · r=16 · scale 2.0)
 #   RheinIndustries/Qwen4-35B-A3B-AsymDropIn-rsLoRA   (62.2 MB · 239 pairs · r=32 padded rsLoRA · scale 1.0)
@@ -2915,8 +3007,13 @@ python3 -m sglang.launch_server \\
 hf download RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA --include "mlx/*" --local-dir ./euro-lora
 mlx_lm.generate --model mlx-community/Qwen4-35B-A3B-4bit --adapter-path ./euro-lora/mlx --prompt "..."
 
+# mlx-vlm / oMLX: same weights under language_model.model.layers.*
+hf download RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA --include "mlx_vlm/*" --local-dir ./euro-lora
+mlx_vlm.generate --model unsloth/Qwen4-35B-A3B-MLX-4bit --adapter-path ./euro-lora/mlx_vlm --prompt "..."
+
 # Convert any custom pure-LoRA Qwen4-35B-A3B PEFT adapter to MLX:
-python scripts/v3/convert_qwen4_lora_to_mlx.py ./my_qwen4_peft_adapter --out-dir ./my_qwen4_mlx`
+python scripts/v3/convert_qwen4_lora_to_mlx.py ./my_qwen4_peft_adapter --out-dir ./my_qwen4_mlx --runtime mlx-lm
+python scripts/v3/convert_qwen4_lora_to_mlx.py ./my_qwen4_peft_adapter --out-dir ./my_qwen4_mlx_vlm --runtime mlx-vlm`
   }
 ];
 

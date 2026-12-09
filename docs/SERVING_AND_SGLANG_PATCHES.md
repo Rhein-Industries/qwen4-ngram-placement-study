@@ -48,7 +48,18 @@ export CMAKE_BUILD_PARALLEL_LEVEL=4
 ```
 
 ### Exact `SGLang` Config Mirror Note (`qwen4_exp`)
-As of SGLang `main` (Dec 2026), SGLang registers Qwen4 under `Qwen4ExpForConditionalGeneration` / `model_type: "qwen4_exp"` whereas Hugging Face Transformers checkpoints ship with `Qwen4MoeForConditionalGeneration` / `model_type: "qwen4_moe"`. Create a hardlinked mirror directory replacing only `config.json` (`architectures -> ["Qwen4ExpForConditionalGeneration"]`, `model_type -> "qwen4_exp"`, `text_config.model_type -> "qwen4_exp_text"`, `vision_config.model_type -> "qwen4_exp"`).
+As of SGLang `main` (Dec 2026), SGLang registers Qwen4 under `Qwen4ExpForConditionalGeneration` / `model_type: "qwen4_exp"` whereas Hugging Face Transformers checkpoints ship with `Qwen4MoeForConditionalGeneration` / `model_type: "qwen4_moe"`. Create a hardlinked mirror directory replacing only `config.json` (`architectures -> ["Qwen4ExpForConditionalGeneration"]`, `model_type -> "qwen4_exp"`, `text_config.model_type -> "qwen4_exp_text"`, `vision_config.model_type -> "qwen4_exp"`). All four fields are required: the `1207` MTP benchmarks below were run on exactly this mirror.
+
+```python
+import json, pathlib
+cfg_p = pathlib.Path("/path/to/mirror/config.json")  # hardlinked copy of the NVFP4 repo, config.json replaced
+cfg = json.loads(cfg_p.read_text())
+cfg["architectures"] = ["Qwen4ExpForConditionalGeneration"]
+cfg["model_type"] = "qwen4_exp"
+cfg["text_config"]["model_type"] = "qwen4_exp_text"
+cfg["vision_config"]["model_type"] = "qwen4_exp"
+cfg_p.write_text(json.dumps(cfg, indent=2))
+```
 
 ### Exact Proven `MTP3 + BF16 Mamba SSM` Server Command (`303–309 tok/s`, Lossless)
 ```bash
@@ -102,7 +113,15 @@ Community testing requested `llama.cpp` GGUF versions of our pure-LoRA adapters.
 
 - **Official `1207` MTP Weights (`Qwen/Qwen4-35B-A3B@e45bb952` / `RadixArk/Qwen4-35B-A3B-NVFP4@b5e5f103`):**
   - Updated all 31 `mtp.*` tensors (`26` in NVFP4 shard 10 + `5` in shard 11; `mean_mtp_delta_l2 = 7.835`) with zero changes to backbone weights.
-  - Our zero-retraining surgical grafter (`scripts/fast_rtx5090/patch_nvfp4_mtp_1207.py`) patched **all 5 published `-NVFP4` HF repos** (`EuroGEC-v2-NVFP4`, `EuroMT-v2-NVFP4`, `EuroGEC-QSA-NVFP4`, `EuroPolyglot-LoRA-NVFP4`, `EuroPolyglot-QSA-Shared-PLE-NVFP4`), mathematically verifying **`21,204 / 21,204` (`100.00%`) non-MTP backbone tensors bit-exact identical** (`results/v3/mtp_1207_upgrade/nvfp4_mtp_1207_patch_report.json`) alongside syncing updated `encoding_qwen4.py`/`tokenization_qwen4.py`/`tokenizer-compat/`.
+  - Our zero-retraining surgical grafter (`scripts/fast_rtx5090/patch_nvfp4_mtp_1207.py`) patched **all 5 published `-NVFP4` HF repos** (`EuroGEC-v2-NVFP4`, `EuroMT-v2-NVFP4`, `EuroGEC-QSA-NVFP4`, `EuroPolyglot-LoRA-NVFP4`, `EuroPolyglot-QSA-Shared-PLE-NVFP4`), verifying **`21,204 / 21,204` (`100.00%`) non-MTP tensors in the rewritten shard 10 bit-exact identical** (shards 1–9 are not rewritten) (`results/v3/mtp_1207_upgrade/nvfp4_mtp_1207_patch_report.json`) alongside syncing updated `encoding_qwen4.py`/`tokenization_qwen4.py`/`tokenizer-compat/`.
+- **Surgical grafting workflow (`patch_nvfp4_mtp_1207.py`):** (1) download shards 10 and 11 from `RadixArk/Qwen4-35B-A3B-NVFP4@b5e5f103` and check that shard 11 contains only `mtp.*` keys (`5`); (2) download only shard 10 of each target repo and replace its `26` `mtp.*` tensors (all `26` actually changed), leaving shards 1–9 untouched on the Hub; (3) re-read the written shard and compare every non-MTP tensor with the original via `torch.equal` (`21,204 / 21,204` identical in all 5 repos); (4) upload the new shard 10, the source shard 11 and the updated tokenizer files.
+- **Live RTX 5090 SGLang `MTP3` (`NEXTN 3/1/4`) before vs after `1207` (C=1, `24` requests, `results/v3/mtp_1207_upgrade/sglang_*_mtp1207.json` vs `results/v3/ch3_nvfp4_verify/bench_v2-*-nvfp4-mtp3.json`):**
+
+| `NVFP4` model | Workload | Pre-`1207` p50 | **`1207` p50** | Δ | p50 ITL | p50 TTFT | `τ` | VRAM |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `EuroGEC-v2-NVFP4` | GEC | `305.18` | **`429.84 tok/s`** | **`+40.8%`** | `2.33 ms` (was `8.98`) | `97.4 ms` (was `72.72`) | `3.45` (was `2.35`) | `30.15 GiB` |
+| `EuroMT-v2-NVFP4` | MT | `258.23` | **`327.87 tok/s`** | **`+27.0%`** | `3.05 ms` (was `9.01`) | `69.1 ms` (was `75.12`) | `2.75` (was `2.25`) | `30.08 GiB` |
+
 - **Live RTX 5090 (`32 GB`) `llama-server` `UD-Q4_K_M` (`1207` MTP) + GGUF LoRA Verification (`results/v3/mtp_1207_upgrade/`):**
 
 | Config (`1× RTX 5090`, `unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M`) | VRAM | p50 Decode tok/s | MTP Draft Accept% | Live Quality Gate |
@@ -110,7 +129,7 @@ Community testing requested `llama.cpp` GGUF versions of our pure-LoRA adapters.
 | Base `UD-Q4_K_M` (`NoSpec`) | `22.58 GiB` | `191.97` | `—` | `8.3%` visible cross-script leak |
 | Base `UD-Q4_K_M` + **`--spec-type draft-mtp` (`1207`)** | `23.42 GiB` | **`207.92`** (`+8.3%`) | `45.51%` | `0.0%` visible leak (`12` EU prompts) |
 | **`+ EuroLangLock-universal` GGUF + `draft-mtp`** | `23.44 GiB` | **`177.20`** | **`43.47%`** (`-2.0pp` vs Base) | **`0.0%` visible / `0.0%` any leaks (`12/12` clean)** |
-| **`+ MemoryCitation M6_Soup35` GGUF + `draft-mtp`** | `23.46 GiB` | **`183.30`** | **`38.32%`** | **`4/5` (`80%`) exact verbatim 2026 GitHub URLs + clean abstain + `0/3` (`0%`) Fake-404s** |
+| **`+ MemoryCitation M6_Soup35` GGUF + `draft-mtp`** | `23.46 GiB` | **`183.30`** | **`38.32%`** | **`4/5` (`80%`) exact verbatim 2026 GitHub URLs + clean abstain + `0` Fake-404s (`fake_404_pct = 0.0`)** |
 - **Active Upstream Serving PRs & Warnings (Dec 8, 2026):**
   - **`SGLang` `#55489`:** CUDA verify conv + ReplaySSM tiled commit + verify fusion for Qwen4's 30 Gated DeltaNet layers (directly speeds up `MTP3` verification on RTX 5090).
   - **`SGLang` `#56398` & `#55481`:** `HiSparseGlobalLRUBuffer` for 1M-ctx QSA and FP4 HiCache KV pooling.

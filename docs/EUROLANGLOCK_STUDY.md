@@ -1,6 +1,6 @@
 # Chapter 4: Quantization-Proof Cross-Script & Language-Lock Pure LoRAs (`EuroLangLock`, 12 EU Languages + Universal)
 
-> **Published Pack (Apache-2.0):** [`RheinIndustries/Qwen4-35B-A3B-EuroLangLock-LoRA`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroLangLock-LoRA) (`13` pure-LoRA adapters × `3` formats = **PEFT + `llama.cpp` GGUF + Apple Silicon `mlx-lm`**)
+> **Published Pack (Apache-2.0):** [`RheinIndustries/Qwen4-35B-A3B-EuroLangLock-LoRA`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroLangLock-LoRA) (`13` pure-LoRA adapters × `4` formats = **PEFT + `llama.cpp` GGUF + Apple Silicon `mlx/` (`mlx-lm`) + `mlx_vlm/` (`mlx-vlm` / `oMLX`)**)
 > **Code:** `scripts/v3/script_lock_vocab.py`, `scripts/v3/build_langlock_prompts.py`, `scripts/v3/train_langlock_lora.py`, `scripts/v3/eval_langlock_stress.py`, `scripts/v3/eval_gguf_pack_matrix.py`
 > **Raw Eval JSON:** `results/eurolanglock_q4km_summary.json`
 
@@ -43,3 +43,10 @@
   - `+ Universal`: **`9.38%` any (`-64%`) / `6.25%` visible (`-62%`) / `6.25%` `<think>` (`-70%`)**, `9/9` (`100%`) Python AST
   - `+ LangLock-uk`: **`0.00%` any / `0.00%` visible / `0.00%` `<think>`**, `2/2` (`100%`) Python AST
   - `+ LangLock-en`: **`0.00%` visible** across all 4 thinking levels, `3/3` (`100%`) Python AST
+
+---
+
+## 4. December 2026 Update: `mlx_vlm/` Subfolder & Live `1207` MTP `llama-server`
+
+- **Fourth format, `mlx_vlm/`:** next to `mlx/` (for `mlx-lm`, `model.layers.*` keys), the pack now ships `mlx_vlm/` with the same weights under `language_model.model.layers.*`, for `mlx-vlm`, `oMLX`, `unsloth/Qwen4-35B-A3B-MLX-4bit` and `mlx-community/Qwen4-35B-A3B-oQ4e-mtp`. All `13` adapters were uploaded (`4,784` tensors; [`results/v3/mtp_1207_upgrade/mlx_vlm_publish_report.json`](../results/v3/mtp_1207_upgrade/mlx_vlm_publish_report.json)). Build your own with `scripts/v3/convert_qwen4_lora_to_mlx.py --runtime mlx-vlm`.
+- **Live `1207` MTP on `llama-server`** (1× RTX 5090, `unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M`, `gguf/qwen4-langlock-universal.gguf`, `--spec-type draft-mtp`, `12` prompts; [`results/v3/mtp_1207_upgrade/llama_eurolanglock_mtp1207.json`](../results/v3/mtp_1207_upgrade/llama_eurolanglock_mtp1207.json)): **`177.20 tok/s` p50**, **`43.47%`** MTP draft acceptance, `23.44 GiB` VRAM, **`0.0%` visible / `0.0%` any cross-script leaks**. On the same probe the base model without speculation leaked on `8.3%` of prompts (`191.97 tok/s` p50), and the base with `draft-mtp` ran at `207.92 tok/s` (`45.51%` accept) and also showed `0.0%` leaks on this small `12`-prompt probe, so the `288`-prompt matrix in §3 remains the main evidence for the leak reduction.

@@ -16,11 +16,11 @@ This repository contains the complete, reproducible Apache-2.0 research code, Ru
 
 | Artifact | Type | Size | Key Public Test Scores | Link |
 |---|---|---:|---|---|
-| **Interactive Engineering Report** | Static Space | — | All 13 sections (Phases 1–4 + Ch.1–3 raw logs, Rewarded Soup & Playbook) | [RheinIndustries/qwen4-ngram-placement-study](https://huggingface.co/spaces/RheinIndustries/qwen4-ngram-placement-study) |
-| **`EuroGEC-v2` (`Soup35`)** ★ **#1 GEC** | Ch.3 `AsymPeak_rsLoRA` Rewarded Soup | `86.7 MB` (`45.4M`) | **`0.7779` 12L GEC (`2.22%` OE, `0%` on 8L!)**, **`0.7606` JSON (`99.2%` valid, `0%` OE)**, **`97.5%` Ret**, **`305.2 tok/s` MTP3** | [PEFT](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroGEC-v2) · [**NVFP4**](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroGEC-v2-NVFP4) |
-| **`EuroMT-v2` (`SFT`)** ★ **#1 MT** | Ch.3 `AsymPeak_rsLoRA` MT Specialist | `86.7 MB` (`45.4M`) | **`62.96` BF16 / `62.77` NVFP4 66P MT (`61.53` `X↔Y`, `70.39` `EN↔X`)**, **`97.5%` Ret**, **`258.2 tok/s` MTP3** | [PEFT](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroMT-v2) · [**NVFP4**](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroMT-v2-NVFP4) |
-| **`EuroLangLock` Pack (12 EU + Universal)** ★ | Ch.4 Fresh Pure-LoRA (`PEFT + GGUF + MLX`, `13` adapters) | `14.6–22.9 MB` (`7.67M`) | **Cuts `UD-Q4_K_M` cross-script leaks `16.3% → 5.2%` (`0/288` broken words, `9/12` at `0%` visible, `uk 0%` across `off/low/high/xhigh`)**, **`100%` Python AST / Ret / Intent!** | [**PEFT + GGUF + MLX (13 Adapters)**](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroLangLock-LoRA) |
-| **`MemoryCitation` Pack (`M2` & `M6_Soup35`)** ★ | Companion Study: Long-Term Factual & URL Memory (`PEFT + GGUF + MLX`) | `22.3–27.6 MB` (`11.7M`) | **Exact Verbatim URL `2.67% → 61.33%` (`0%` Fake-404; `M4 Cold-MoE` `72.67%` URL / `0pp` loss!)** — see [Standalone Repo](https://github.com/Rhein-Industries/qwen4-longterm-memory-study) | [**PEFT + GGUF + MLX + Dataset**](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-MemoryCitation-LoRA) |
+| **Interactive Engineering Report** | Static Space | — | Phases 1–4 + Ch.1–4 raw logs, Rewarded Soup, `1207` MTP upgrade, pure-LoRA runtimes & Playbook | [RheinIndustries/qwen4-ngram-placement-study](https://huggingface.co/spaces/RheinIndustries/qwen4-ngram-placement-study) |
+| **`EuroGEC-v2` (`Soup35`)** ★ **#1 GEC** | Ch.3 `AsymPeak_rsLoRA` Rewarded Soup | `86.7 MB` (`45.4M`) | **`0.7779` 12L GEC (`2.22%` OE, `0%` on 8L!)**, **`0.7606` JSON (`99.2%` valid, `0%` OE)**, **`97.5%` Ret**, **`429.84 tok/s` p50 MTP3 with `1207` MTP** (`τ=3.45`; was `305.2`) | [PEFT](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroGEC-v2) · [**NVFP4**](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroGEC-v2-NVFP4) |
+| **`EuroMT-v2` (`SFT`)** ★ **#1 MT** | Ch.3 `AsymPeak_rsLoRA` MT Specialist | `86.7 MB` (`45.4M`) | **`62.96` BF16 / `62.77` NVFP4 66P MT (`61.53` `X↔Y`, `70.39` `EN↔X`)**, **`97.5%` Ret**, **`327.87 tok/s` p50 MTP3 with `1207` MTP** (`τ=2.75`; was `258.2`) | [PEFT](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroMT-v2) · [**NVFP4**](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroMT-v2-NVFP4) |
+| **`EuroLangLock` Pack (12 EU + Universal)** ★ | Ch.4 Fresh Pure-LoRA (`PEFT + GGUF + mlx/ + mlx_vlm/`, `13` adapters) | `14.6–22.9 MB` (`7.67M`) | **Cuts `UD-Q4_K_M` cross-script leaks `16.3% → 5.2%` (`0/288` broken words, `9/12` at `0%` visible, `uk 0%` across `off/low/high/xhigh`)**, **`100%` Python AST / Ret / Intent!** · `universal` on `llama-server` `1207` `draft-mtp`: **`177.20 tok/s` p50, `0.0%` leaks** | [**PEFT + GGUF + MLX (13 Adapters)**](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroLangLock-LoRA) |
+| **`MemoryCitation` Pack (`M2` & `M6_Soup35`)** ★ | Companion Study: Long-Term Factual & URL Memory (`PEFT + GGUF + mlx/ + mlx_vlm/`) | `22.3–27.6 MB` (`11.7M`) | **Exact Verbatim URL `2.67% → 61.33%` (`0%` Fake-404; `M4 Cold-MoE` `72.67%` URL / `0pp` loss!)** — see [Standalone Repo](https://github.com/Rhein-Industries/qwen4-longterm-memory-study) | [**PEFT + GGUF + MLX + Dataset**](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-MemoryCitation-LoRA) |
 | **`P0` · EuroGEC-QSA** | Native PEFT (`10L Full QSA`) + **GGUF** + **MLX** | `7.4 MB` (`3.9M`) | `0.6975` 12L GEC, `0.7382` JSON, `97.5%` Ret, `8.0 MB` GGUF, `7.4 MB` MLX | [PEFT + GGUF + MLX](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroGEC-QSA) · [**NVFP4 (`309 tok/s`!)**](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroGEC-QSA-NVFP4) |
 | **`P2` · EuroPolyglot-LoRA** | Native PEFT (`QSA+Shared+DeltaNet 5e-5`) + **GGUF** + **MLX** | `41.2 MB` (`21.6M`) | `0.7224` 12L GEC (`0.0%` OE on 5L), **`0.7757` JSON & `307 tok/s` MTP3 in NVFP4!**, `53.2 MB` GGUF, `41.3 MB` MLX | [PEFT + GGUF + MLX](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA) · [**NVFP4**](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA-NVFP4) |
 | **`P1` · EuroPolyglot-QSA-Shared-PLE** | Native PEFT + Co-Adapted PLE | `97.0 MB` (`50.9M`) | `62.57` 66P MT, `0.7341` 12L GEC (`5.56%` OE) & **`303.9 tok/s` p50 MTP3 in NVFP4!** | [PEFT](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-QSA-Shared-PLE) · [**NVFP4**](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-QSA-Shared-PLE-NVFP4) |
@@ -34,6 +34,60 @@ This repository contains the complete, reproducible Apache-2.0 research code, Ru
 
 ---
 
+## December 7–8, 2026: Official Qwen4 `1207` MTP Upgrade (Live on 1× RTX 5090)
+
+Alibaba's `1207` update (`Qwen/Qwen4-35B-A3B@e45bb952`, NVFP4 mirror `RadixArk/Qwen4-35B-A3B-NVFP4@b5e5f103`) changed only the `31` `mtp.*` speculative-decoding tensors (`26` in shard 10 + `5` in shard 11). We grafted them onto all 5 published `-NVFP4` repos with [`scripts/fast_rtx5090/patch_nvfp4_mtp_1207.py`](scripts/fast_rtx5090/patch_nvfp4_mtp_1207.py) and verified **`21,204 / 21,204` non-MTP tensors in the rewritten shard 10 bit-exact** in every repo (`mean_mtp_delta_l2 = 7.83526`). Shards 1–9 are not rewritten, and shard 11 holds only `mtp.*` tensors. Raw JSON: [`results/v3/mtp_1207_upgrade/`](results/v3/mtp_1207_upgrade/).
+
+**SGLang `MTP3` (`NEXTN 3/1/4`), C=1, `24` requests per workload:**
+
+| `NVFP4` model | Workload | Pre-`1207` p50 | **`1207` p50** | Speed-up | Weighted | p50 ITL | p50 TTFT | `τ` | VRAM |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| [`EuroGEC-v2-NVFP4`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroGEC-v2-NVFP4) | GEC | `305.18` | **`429.84 tok/s`** | **`+40.8%`** | `424.84` | `2.33 ms` | `97.4 ms` | `3.45` | `30.15 GiB` |
+| [`EuroMT-v2-NVFP4`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroMT-v2-NVFP4) | MT | `258.23` | **`327.87 tok/s`** | **`+27.0%`** | `306.32` | `3.05 ms` | `69.1 ms` | `2.75` | `30.08 GiB` |
+
+Pre-`1207` baselines: `results/v3/ch3_nvfp4_verify/bench_v2-*-nvfp4-mtp3.json` (same `24`-request workloads and `NEXTN 3/1/4` settings). SGLang still needs the 4-field `qwen4_exp` `config.json` mirror (see [`docs/SERVING_AND_SGLANG_PATCHES.md`](docs/SERVING_AND_SGLANG_PATCHES.md#exact-sglang-config-mirror-note-qwen4_exp)).
+
+**`llama-server` on `unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M` with zero-retraining GGUF LoRAs:**
+
+| Config | p50 decode | MTP draft accept | VRAM | Quality gate |
+|---|---:|---:|---:|---|
+| Base, no speculation | `191.97 tok/s` | — | `22.58 GiB` | `8.3%` visible cross-script leak (`12` prompts) |
+| Base + `--spec-type draft-mtp` (`1207`) | **`207.92 tok/s`** (`+8.3%`) | `45.51%` | `23.42 GiB` | `0.0%` leak |
+| + `EuroLangLock` `universal` GGUF + `draft-mtp` | **`177.20 tok/s`** | `43.47%` | `23.44 GiB` | **`0.0%` visible / `0.0%` any leak** |
+| + `MemoryCitation` `M6_Soup35` GGUF + `draft-mtp` | **`183.30 tok/s`** | `38.32%` | `23.46 GiB` | **`4/5` exact 2026 GitHub release URLs, clean abstention on the 5th, `0` Fake-404s** |
+
+---
+
+## Pure-LoRA Adapter Packs: 6 Repos, 19 Adapters, 4 Formats
+
+Every pure-LoRA repo (`0` `modules_to_save`) ships **PEFT + `llama.cpp` GGUF + `mlx/` (`mlx-lm`) + `mlx_vlm/` (`mlx-vlm` / `oMLX`)**. The `mlx/` and `mlx_vlm/` subfolders hold the same weights with different key layouts (`model.layers.*` vs `language_model.model.layers.*`), produced by [`scripts/v3/convert_qwen4_lora_to_mlx.py`](scripts/v3/convert_qwen4_lora_to_mlx.py) `--runtime mlx-lm` / `--runtime mlx-vlm`. Upload counts: [`results/v3/mtp_1207_upgrade/mlx_vlm_publish_report.json`](results/v3/mtp_1207_upgrade/mlx_vlm_publish_report.json).
+
+| Hugging Face repo | Adapters | `mlx_vlm/` tensors |
+|---|---:|---:|
+| [`RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroPolyglot-LoRA) | `1` | `640` |
+| [`RheinIndustries/Qwen4-35B-A3B-EuroGEC-QSA`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroGEC-QSA) | `1` | `100` |
+| [`RheinIndustries/Qwen4-35B-A3B-MidQSA-D1`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-MidQSA-D1) | `1` | `40` |
+| [`RheinIndustries/Qwen4-35B-A3B-AsymDropIn-rsLoRA`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-AsymDropIn-rsLoRA) | `1` | `478` |
+| [`RheinIndustries/Qwen4-35B-A3B-MemoryCitation-LoRA`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-MemoryCitation-LoRA) | `2` (`M2`, `M6_Soup35`) | `400` |
+| [`RheinIndustries/Qwen4-35B-A3B-EuroLangLock-LoRA`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroLangLock-LoRA) | `13` (`universal` + 12 EU languages) | `4,784` |
+| **Total** | **`19`** | **`6,442`** |
+
+Copy-paste commands for every runtime: [`docs/HF_COMPATIBILITY_AND_MODEL_INDEX.md`](docs/HF_COMPATIBILITY_AND_MODEL_INDEX.md).
+
+---
+
+## Companion Study: Long-Term Factual & Verbatim URL Memory
+
+The memory-placement work now lives in its own standalone repository, **[`Rhein-Industries/qwen4-longterm-memory-study`](https://github.com/Rhein-Industries/qwen4-longterm-memory-study)** (code, tests and `results/memory_placement_summary.json`), with the adapters published as [`RheinIndustries/Qwen4-35B-A3B-MemoryCitation-LoRA`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-MemoryCitation-LoRA). Headline BF16 results on `150` unseen paraphrases, `40` held-out Fake-404 traps and `24` retention probes:
+
+| Arm | Fact | Exact URL | Both | Fake-404 | Retention |
+|---|---:|---:|---:|---:|---:|
+| `M0_Base` | `43.33%` | `2.67%` | `2.00%` | `20.00%` | `95.83%` |
+| **`M4_ColdMoE_Router`** (#1 overall; cold experts trained, hot experts frozen) | **`69.33%`** | **`72.67%`** | **`61.33%`** | **`0.00%`** | **`95.83%`** (`0.00pp` forgetting) |
+| **`M6_Soup35`** (#1 pure drop-in, `22.3 MB`) | `60.67%` | `61.33%` | `59.33%` | **`0.00%`** | `91.67%` |
+
+---
+
 ## Chapters 1–3 Knowledge Base (Raw Engineering Logs & Cloud-Agent Docs)
 
 Everything we discovered while training and serving `Qwen4-35B-A3B` on 100% public data — **the good, the bad, the broken, every OOM wall, every upstream SGLang bug, and every exact JSON** — is documented in clean Markdown for researchers and autonomous cloud agents:
@@ -44,7 +98,7 @@ Everything we discovered while training and serving `Qwen4-35B-A3B` on 100% publ
 - **[`docs/SERVING_AND_SGLANG_PATCHES.md`](docs/SERVING_AND_SGLANG_PATCHES.md)** — **Chapter 1B:** Full `P0/P1/P2` + `v2` `MTP3` matrix (`305–309 tok/s`), patched `PLE+NGRAM` (`466.3 tok/s` p50 vs `58.3%` ring-desync parity catch), 4-layer upstream SGLang `DFlash2` `mHC` bug trace, `FP8 KV` gate, `n=4` voting, `llama.cpp` Issue `#33843` exact block-diagonal GGUF LoRA converter, and [`patches/sglang_qwen4_speed.patch`](patches/sglang_qwen4_speed.patch)
 - **[`docs/ARCHITECTURE_AND_SPECIALIST_STUDY.md`](docs/ARCHITECTURE_AND_SPECIALIST_STUDY.md)** — **Chapters 2 & 3:** 7-arm controlled architecture ablation (`C2_AsymPeak_rsLoRA` winner + Dual-Mode Short-CoT), full-scale `EuroMT-v2` (`62.96` BF16 / `62.77` NVFP4, `97.5%` Ret) & `EuroGEC-v2` CPO Pareto Dial + **$0-cost Rewarded Soup breakthrough (`0.7779` 12L F0.5, `2.22%` OE, `99.2%` valid JSON, `97.5%` Ret!)**
 - **[`docs/EUROLANGLOCK_STUDY.md`](docs/EUROLANGLOCK_STUDY.md)** — **Chapter 4:** Root-cause analysis of quantized `Qwen4-35B-A3B` cross-script leaks (`43%` non-Latin vocab, Cyrillic homoglyphs `<5K`, `16.3%`→`26.0%` `UD-Q4_K_M` leaks) & **13 fresh Quantization-Proof `EuroLangLock` Pure-LoRAs** (`PEFT + GGUF + MLX`, `0/288` broken words, `100%` Python AST / Retention / Intentional foreign preservation)
-- **[`docs/HF_COMPATIBILITY_AND_MODEL_INDEX.md`](docs/HF_COMPATIBILITY_AND_MODEL_INDEX.md)** — Complete 17-repo Hugging Face Hub compatibility matrix (`PEFT`, `Transformers`, `SGLang`, `vLLM`, `llama.cpp` GGUF LoRA, **Apple Silicon `mlx-lm` MLX LoRA** via [`scripts/v3/convert_qwen4_lora_to_mlx.py`](scripts/v3/convert_qwen4_lora_to_mlx.py), `Surgical NVFP4`, `rsLoRA`) & copy-paste commands
+- **[`docs/HF_COMPATIBILITY_AND_MODEL_INDEX.md`](docs/HF_COMPATIBILITY_AND_MODEL_INDEX.md)** — Complete 17-repo Hugging Face Hub compatibility matrix (`PEFT`, `Transformers`, `SGLang`, `vLLM`, `llama.cpp` GGUF LoRA, **Apple Silicon `mlx-lm` + `mlx-vlm` MLX LoRA** via [`scripts/v3/convert_qwen4_lora_to_mlx.py`](scripts/v3/convert_qwen4_lora_to_mlx.py), `Surgical NVFP4`, `rsLoRA`) & copy-paste commands
 - **Companion Standalone Study — [`Rhein-Industries/qwen4-longterm-memory-study`](https://github.com/Rhein-Industries/qwen4-longterm-memory-study):** Dedicated standalone repository for **Long-Term Factual & Verbatim Web-Citation Memory Placement on `Qwen4-35B-A3B`** (Zero-Forgetting Cold-MoE Doc-Experts `72.67%` Exact URL / `0.00pp` forgetting, 40L Fact-vs-URL gradient heatmap, 278-row 2026 Knowledge-Frontier dataset, and `PEFT + GGUF + MLX` drop-in pack)
 
 ---

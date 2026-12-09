@@ -86,3 +86,12 @@ Surgically grafting all `EuroGEC-v2` candidates and winning `EuroMT-v2` onto `Ra
 |---|---:|---:|---:|---:|---:|---:|
 | [`Qwen4-35B-A3B-EuroGEC-v2-NVFP4`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroGEC-v2-NVFP4) (`Soup35`) | **`0.7779` (`2.22%`)** | **`0.7606`** (`99.2%` / `0.0%`) | `60.67` (`59.56` / `66.43`) | **`97.5%`** | **`305.2` / `297.4 tok/s`** GEC (`253.5` JSON, `261.7` MT) | `29.69 GiB` |
 | [`Qwen4-35B-A3B-EuroMT-v2-NVFP4`](https://huggingface.co/RheinIndustries/Qwen4-35B-A3B-EuroMT-v2-NVFP4) (`SFT`) | `0.6993` (`3.33%`) | `0.4938` (`47.5%`) | **`62.77` (`61.46` / `69.61`)** | **`97.5%`** | **`258.2` / `256.5 tok/s`** MT (`298.3` JSON, `294.8` GEC) | `29.67 GiB` |
+
+**Official `1207` MTP upgrade (Dec 7–8, 2026).** Both releases were re-grafted with Alibaba's updated `mtp.*` tensors (`26 + 5` per repo, `21,204 / 21,204` non-MTP tensors in rewritten shard 10 verified bit-exact with `torch.equal`, shards 1–9 untouched; `results/v3/mtp_1207_upgrade/nvfp4_mtp_1207_patch_report.json`). The backbone is unchanged, so quality was not re-evaluated; only speculative-decoding speed changes:
+
+| Release | Workload | Pre-`1207` `MTP3` p50 | **`1207` `MTP3` p50** | Δ | `τ` (accept length) | VRAM |
+|---|---|---:|---:|---:|---:|---:|
+| `EuroGEC-v2-NVFP4` | GEC | `305.18 tok/s` | **`429.84 tok/s`** | **`+40.8%`** | `2.35 → 3.45` | `30.15 GiB` |
+| `EuroMT-v2-NVFP4` | MT | `258.23 tok/s` | **`327.87 tok/s`** | **`+27.0%`** | `2.25 → 2.75` | `30.08 GiB` |
+
+SGLang needs the 4-field `qwen4_exp` config mirror for these runs (`architectures`, `model_type`, `text_config.model_type = "qwen4_exp_text"`, `vision_config.model_type`); see [`SERVING_AND_SGLANG_PATCHES.md`](SERVING_AND_SGLANG_PATCHES.md#exact-sglang-config-mirror-note-qwen4_exp).
